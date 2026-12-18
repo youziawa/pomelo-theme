@@ -1,22 +1,85 @@
 # Pomelo Theme
 
-Pomelo 是一个面向技术博客的 Hexo 主题。它使用深色亚克力质感、青绿色与洋红色点缀，提供首页文章卡片、Gallery、友链、标签云和文章阅读增强功能。
+Pomelo 是一个面向技术博客的 Hexo 主题：深色亚克力质感、青绿与品红点缀、克制的赛博朋克细节。
+它提供首页 Hero 与文章卡片、侧边栏资料卡、本地搜索、相册灯箱、友链、标签云，以及一整套文章阅读增强功能。
 
 ## 本地运行
 
 ```bash
 npm install
-npm run server
+npm run server   # 本地预览
+npm run build    # 生成静态文件
+npm run deploy   # 部署（hexo-deployer-git）
 ```
 
-生产构建与部署：
+主题的主要配置文件位于 `themes/pomelo/_config.yml`，所有选项都有中文注释。
 
-```bash
-npm run build
-npm run deploy
+## 功能一览
+
+| 区域 | 功能 |
+|------|------|
+| 全局 | 亚克力材质系统、霓虹配色、环境光晕、粒子背景、网格线、扫描线、噪点 |
+| 页头 | 导航高亮、搜索按钮（`Ctrl K` / `/`）、特效开关、移动端抽屉菜单 |
+| 首页 | Hero（打字机、站点统计、终端卡片）、头条大卡片、双列文章卡片 |
+| 侧边栏 | 资料卡、GitHub 状态（带缓存）、最新文章、标签云、分类列表 |
+| 文章页 | 面包屑、封面、吸顶目录（滚动高亮）、代码块工具栏、版权声明、上下篇、相关文章 |
+| 页面 | 归档时间轴、分类、标签、友链、相册（筛选 / 搜索 / 灯箱）、关于、404 |
+| 其他 | 本地搜索索引、阅读进度条、回到顶部、页脚运行时间、评论（Waline） |
+
+## 主题配置要点
+
+```yaml
+# 颜色与亚克力：构建期注入 CSS，改完重新生成即可生效
+theme_color:
+  primary: "#00FFC8"   # 链接、强调
+  accent: "#FF0088"    # 装饰、hover
+  background: "#08080F"
+acrylic:
+  card_blur: 20        # 模糊度 (px)
+  card_opacity: 0.80   # 面板不透明度
+  saturation: 130
+  noise_texture: true
+  edge_highlight: true
+
+effects:               # 每一项都真实生效
+  particles: true
+  ambient: true        # 环境光晕（让亚克力有可模糊的内容）
+  grid_lines: true
+  scanline: true
+  noise_bg: true
+  neon_glow: true
+  typing_effect: true
+  glassmorphism: true  # 关闭后退化为纯色面板
+
+hero:                  # 首页 Hero
+  enable: true
+  lines:               # 打字机轮播文案
+    - Code & Anime & Cyberpunk
+  terminal: []         # 右侧终端卡片内容，留空则按站点数据自动生成
+
+profile:               # 侧边栏资料卡
+  enable: true
+  name: Pomelo
+  links:
+    github: https://github.com/youziawa
+
+search:                # 本地搜索（生成 search-index.json）
+  enable: true
+
+post:
+  toc: true
+  related_posts: true
+  card_style: image    # 首页卡片默认样式：image / text
+  featured: true       # 首页第一篇使用横跨整行的大卡片
+
+code_highlight:
+  copy_button: true
+  lang_label: true
+  mac_style: true
 ```
 
-主题的主要配置文件位于 `themes/pomelo/_config.yml`。
+页头的「特效开关」会把当前状态写入 `localStorage`，一键关闭亚克力模糊、粒子、扫描线等效果；
+系统开启「减少动态效果」时，粒子与入场动画会自动停用。
 
 ## 首页文章卡片
 
@@ -67,4 +130,5 @@ gallery:
 
 - `source/_posts/pomelo-quick-start.md`：主题快速开始与首页卡片配置。
 - `source/_posts/pomelo-pages-and-components.md`：Gallery、友链与侧边栏组件配置。
+- `source/_posts/pomelo-customization.md`：用设计 Token 与主题配置定制视觉。
 - `PLAN.md`：主题的视觉与工程规范。

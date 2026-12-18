@@ -1,0 +1,9 @@
+<% if (tocHtml) { %>
+  <div class="pt-widget pt-widget--toc pt-glass pt-glass--card" id="pt-toc">
+    <h3 class="pt-widget__title">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
+      <%= __('toc') %>
+    </h3>
+    <nav class="pt-toc__nav" id="pt-toc-nav"><%- tocHtml %></nav>
+  </div>
+<% } %>

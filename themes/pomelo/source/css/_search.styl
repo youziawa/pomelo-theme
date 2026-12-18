@@ -1,0 +1,144 @@
+// ===================================
+// Pomelo Theme — Search Panel
+// ===================================
+// 依赖 _variables / _mixins / _acrylic（由 style.styl 统一引入）
+
+.pt-search
+  display: none
+  position: fixed
+  inset: 0
+  z-index: $z-modal
+  align-items: flex-start
+  justify-content: center
+  padding: "calc(%s + %s)" % ($header-height $space-xl) $space-lg $space-lg
+
+  &[aria-hidden="false"]
+    display: flex
+
+  &__backdrop
+    position: absolute
+    inset: 0
+    background: rgba($clr-bg, 0.62)
+    backdrop-filter: blur(6px)
+    -webkit-backdrop-filter: blur(6px)
+
+  &__panel
+    position: relative
+    z-index: 1
+    display: flex
+    flex-direction: column
+    width: min(680px, 100%)
+    max-height: min(72vh, 640px)
+    border-radius: $radius-xl
+    overflow: hidden
+    acrylic-modal()
+
+  &__field
+    display: flex
+    align-items: center
+    gap: $space-sm
+    height: 56px
+    padding: 0 $space-lg
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06)
+
+    svg
+      width: 18px
+      height: 18px
+      flex-shrink: 0
+      color: $clr-primary
+
+    input
+      flex: 1
+      min-width: 0
+      border: 0
+      outline: 0
+      background: transparent
+      color: $clr-text
+      font: inherit
+      font-size: $font-scale-base
+
+      &::placeholder
+        color: $clr-text-disabled
+
+      &:focus-visible
+        box-shadow: none
+
+    kbd
+      font-family: $font-code
+      font-size: 11px
+      padding: 2px 6px
+      border-radius: $radius-sm
+      border: 1px solid rgba(255, 255, 255, 0.12)
+      color: $clr-text-disabled
+
+  &__results
+    flex: 1
+    overflow-y: auto
+    padding: $space-sm
+    neon-scrollbar($clr-primary)
+
+  &__item
+    display: block
+    padding: $space-sm $space-md
+    border-radius: $radius-md
+    border: 1px solid transparent
+    color: inherit
+    text-decoration: none
+    transition: background $transition-fast, border-color $transition-fast
+
+    &:hover,
+    &.is-active
+      background: rgba($clr-primary, 0.08)
+      border-color: rgba($clr-primary, 0.18)
+      text-decoration: none
+
+  &__item-title
+    font-size: $font-scale-sm
+    font-weight: $font-wt-medium
+    color: $clr-text
+    line-clamp(1)
+
+    mark
+      background: transparent
+      color: $clr-primary
+
+  &__item-excerpt
+    margin-top: 2px
+    font-size: $font-scale-xs
+    color: $clr-text-secondary
+    line-clamp(2)
+
+    mark
+      background: transparent
+      color: $clr-primary
+
+  &__item-meta
+    display: flex
+    flex-wrap: wrap
+    gap: $space-sm
+    margin-top: 4px
+    font-family: $font-code
+    font-size: 11px
+    color: $clr-text-disabled
+
+  &__empty
+    padding: $space-xl
+    text-align: center
+    font-size: $font-scale-sm
+    color: $clr-text-secondary
+
+  &__footer
+    display: flex
+    flex-wrap: wrap
+    gap: $space-md
+    padding: $space-sm $space-lg
+    border-top: 1px solid rgba(255, 255, 255, 0.06)
+    font-size: 11px
+    color: $clr-text-disabled
+
+    kbd
+      font-family: $font-code
+      padding: 1px 5px
+      margin-right: 3px
+      border-radius: $radius-sm
+      border: 1px solid rgba(255, 255, 255, 0.12)

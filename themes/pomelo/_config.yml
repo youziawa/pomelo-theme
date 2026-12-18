@@ -1,45 +1,94 @@
 # ──────────────────────────────────────
 # Pomelo Theme Configuration
 # ──────────────────────────────────────
+# 标注「预留」的选项尚未实现，改动它们不会产生任何效果。
 
 # ── 基础信息 ──
-avatar: /images/avatar.png
+avatar: /images/favicon.svg
 favicon: /images/favicon.svg
 logo: /images/favicon.svg
 
+# ── 首页 Hero ──
+hero:
+  enable: true
+  eyebrow: "> hello, world"
+  title: "" # 留空则使用站点标题
+  lines: # 打字机轮播文案；留空则使用站点副标题
+    - Code & Anime & Cyberpunk
+    - 记录编程与技术学习的个人笔记
+  primary_url: /archives/
+  primary_label: "" # 留空则使用语言文件中的 hero_primary
+  secondary_url: https://github.com/youziawa
+  secondary_label: GitHub
+  terminal_title: "" # 右侧终端卡片标题，留空则使用站点标题
+  # 右侧终端卡片内容；留空则根据站点数据自动生成
+  # 每项为 { type: cmd | out, text: 文本 }
+  terminal: []
+
+# ── 侧边栏资料卡 ──
+profile:
+  enable: true
+  name: Pomelo
+  bio: Code & Anime & Cyberpunk
+  location: ""
+  links:
+    github: https://github.com/youziawa
+    email: ""
+    rss: ""
+    bilibili: ""
+    twitter: ""
+
+# ── 本地搜索 ──
+search:
+  enable: true
+  path: search-index.json
+  max_results: 8
+  content_length: 3000 # 每篇文章进入索引的纯文本长度
+
+# ── 页头特效开关按钮 ──
+effects_toggle: true
+
 # ── 色彩主题 ──
 theme_color:
-  primary: "#00FFC8"
-  accent: "#FF0088"
-  highlight: "#FFD700"
-  terminal_green: "#00FF41"
-  background: "#08080F"
+  primary: "#00FFC8" # 霓虹青 — 链接、强调
+  accent: "#FF0088" # 品红 — 装饰、hover
+  highlight: "#FFD700" # 金色 — 重要提示
+  terminal_green: "#00FF41" # 终端绿 — 代码
+  warning: "#FF6B35"
+  info: "#5BC0EB"
+  background: "#08080F" # 深色基底
+  background_elevated: "#0E0E18"
   text: "#D8D8E0"
   text_secondary: "#9A9AB0"
-  acrylic_tint: cyber
+  text_disabled: "#5A5A6E"
+  acrylic_surface: "#161623" # 亚克力卡片底色
+  acrylic_tint: cyber # 预留
 
 # ── 亚克力材质 ──
 acrylic:
-  card_blur: 20
+  card_blur: 20 # 卡片模糊度 (px)
   header_blur: 28
+  drawer_blur: 36
   modal_blur: 48
   card_opacity: 0.80
   header_opacity: 0.82
-  saturation: 130
-  noise_texture: true
-  edge_highlight: true
+  modal_opacity: 0.92
+  saturation: 130 # backdrop 饱和度 (%)
+  noise_texture: true # 噪声纹理叠加
+  edge_highlight: true # 边框高光（上亮下暗）
 
 # ── 视觉效果 ──
 effects:
-  particles: true
-  grid_lines: true
-  scanline: true
-  neon_cursor: true
-  neon_glow: true
-  typing_effect: true
-  glassmorphism: true
-  sakura_fall: false
-  noise_bg: true
+  particles: true # 粒子背景
+  ambient: true # 环境光晕（让亚克力有可模糊的内容）
+  grid_lines: true # 网格线背景
+  scanline: true # 扫描线
+  noise_bg: true # 背景噪点纹理
+  neon_glow: true # 标题霓虹发光
+  typing_effect: true # 首页打字机效果
+  glassmorphism: true # 全局亚克力（关闭则退化为纯色面板）
+  neon_cursor: false # 预留
+  sakura_fall: false # 预留
 
 # ── 导航 ──
 menu:
@@ -53,8 +102,9 @@ menu:
 
 # ── 侧边栏 ──
 sidebar:
-  position: right
+  position: right # left / right
   widgets:
+    - profile
     - github-status
     - recent-posts
     - tag-cloud
@@ -63,15 +113,15 @@ sidebar:
 # ── GitHub 状态 ──
 github:
   username: youziawa
-  show_pinned: true
-  show_heatmap: true
-  cache_time: 3600
+  cache_time: 3600 # 浏览器缓存时间（秒）
+  show_pinned: false # 预留
+  show_heatmap: false # 预留
 
 # ── 相册 ──
 gallery:
   enable: true
   title: 相册
-  layout: masonry
+  layout: masonry # 预留（当前为自适应网格）
   # 每张图片除 src 外，还可选配置 title、caption、category、date、location、description、featured
   # featured: true 会在桌面网格中占用更大的展示面积
   images: []
@@ -86,17 +136,19 @@ friends:
 # ── 评论系统 ──
 comments:
   enable: false
-  type: waline
+  type: waline # waline / twikoo / gitalk（后两者预留）
   waline:
     serverURL: ""
+    lang: zh-CN
+    dark: true
 
 # ── 代码高亮 ──
 code_highlight:
-  theme: neon
-  line_number: true
+  theme: neon # 预留（当前仅 neon）
+  line_number: true # 隐藏行号需同时关闭站点 _config.yml 的 highlight.line_number
   copy_button: true
   lang_label: true
-  mac_style: true
+  mac_style: true # 终端三色圆点
 
 # ── 文章设置 ──
 post:
@@ -105,18 +157,28 @@ post:
   related_posts: true
   reading_time: true
   word_count: true
+  words_per_minute: 300
+  cover: true # 文章页显示封面图
+  featured: true # 首页第一篇文章使用横跨整行的大卡片
   # 首页文章卡片默认样式：image（图片型）/ text（纯文本型）
   # 单篇文章可在 Front Matter 通过 card_style: image 或 text 覆盖
   card_style: image
 
+# ── 关于页 ──
+about:
+  # 可选技能条；留空则只渲染 Markdown 内容
+  skills: []
+  # - name: JavaScript
+  #   level: 80
+
 # ── 二次元模块 ──
 anime:
-  live2d: false
+  live2d: false # 预留
   live2d_model: ""
-  random_bg: false
+  random_bg: false # 预留
   bg_source: local
-  hitokoto: true
-  ow_emoji: false
+  hitokoto: false # 预留
+  ow_emoji: false # 预留
 
 # ── 页脚 ──
 footer:
@@ -128,14 +190,14 @@ footer:
 
 # ── CDN / 性能 ──
 cdn:
-  enable: false
+  enable: false # 预留
   base_url: ""
 
 pjax:
-  enable: false
+  enable: false # 预留
 
 # ── 自定义注入 ──
 custom:
-  css: ""
-  js: ""
-  head: ""
+  css: "" # 注入 <head> 的样式（文件路径或 <style> 内容）
+  js: "" # 注入 </body> 前的脚本（文件路径或 <script> 内容）
+  head: "" # 注入 <head> 的任意内容

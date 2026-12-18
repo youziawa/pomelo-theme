@@ -1,49 +1,86 @@
 // ===================================
 // Pomelo Theme — Footer
 // ===================================
-@import '_variables'
+// 依赖 _variables / _mixins / _acrylic（由 style.styl 统一引入）
 
 .pt-footer
-  border-top: 1px solid rgba(255, 255, 255, 0.05)
-  padding: $space-2xl 0 $space-xl
   margin-top: auto
-  background: rgba(8, 8, 15, 0.6)
+  border-top: 1px solid rgba(255, 255, 255, 0.06)
+  background: rgba($clr-bg, 0.72)
+  backdrop-filter: blur(12px)
+  -webkit-backdrop-filter: blur(12px)
 
   &__inner
     container()
-    display: flex
-    flex-direction: column
-    gap: $space-md
-    align-items: center
-    text-align: center
+    display: grid
+    gap: $space-lg
+    padding-top: $space-2xl
+    padding-bottom: $space-xl
 
   &__brand
-    .pt-footer__title
-      font-size: $font-scale-base
-      font-weight: $font-wt-semibold
-
-    .pt-footer__desc
-      font-size: $font-scale-sm
-      color: $clr-text-secondary
-      margin-top: $space-xs
-
-  &__links
     display: flex
-    gap: $space-lg
+    align-items: center
+    gap: $space-md
+
+    img
+      width: 40px
+      height: 40px
+      border-radius: $radius-md
+
+  &__title
+    font-size: $font-scale-base
+    font-weight: $font-wt-semibold
+
+  &__desc
     font-size: $font-scale-sm
-
-  &__runtime
     color: $clr-text-secondary
+    margin-top: 2px
+    max-width: 46ch
 
-  &__bottom
+  &__nav
     display: flex
     flex-wrap: wrap
-    justify-content: center
-    gap: $space-md
+    gap: $space-sm $space-lg
+    font-size: $font-scale-sm
+
+    a
+      color: $clr-text-secondary
+      text-decoration: none
+      transition: color $transition-fast
+
+      &:hover
+        color: $clr-primary
+        text-decoration: none
+
+  &__meta
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    gap: $space-sm $space-lg
+    padding-top: $space-lg
+    border-top: 1px solid rgba(255, 255, 255, 0.05)
     font-size: $font-scale-xs
     color: $clr-text-disabled
 
     a
       color: $clr-text-secondary
+      text-decoration: none
+
       &:hover
         color: $clr-primary
+
+  &__runtime
+    font-family: $font-code
+    color: $clr-text-secondary
+
+    &::before
+      content: ""
+      display: inline-block
+      width: 6px
+      height: 6px
+      margin-right: $space-sm
+      border-radius: 50%
+      background: $clr-terminal
+      box-shadow: 0 0 8px rgba($clr-terminal, 0.7)
+      animation: ptPulse 2s ease-in-out infinite
+      vertical-align: middle

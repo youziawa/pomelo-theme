@@ -1,0 +1,19 @@
+<div class="pt-search" id="pt-search" aria-hidden="true" role="dialog" aria-modal="true" aria-label="<%= __('search') %>" data-index="<%= url_for('/' + ((theme.search && theme.search.path) || 'search-index.json')) %>" data-max="<%= (theme.search && theme.search.max_results) || 8 %>">
+  <div class="pt-search__backdrop" data-search-close></div>
+
+  <div class="pt-search__panel pt-glass pt-glass--modal">
+    <div class="pt-search__field">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <input type="search" id="pt-search-input" placeholder="<%= __('search_placeholder') %>" autocomplete="off" spellcheck="false" aria-label="<%= __('search') %>">
+      <kbd>Esc</kbd>
+    </div>
+
+    <div class="pt-search__results" id="pt-search-results" role="listbox" aria-label="<%= __('search') %>"></div>
+
+    <div class="pt-search__footer">
+      <span><kbd>↑</kbd><kbd>↓</kbd><%= __('search_hint_move') %></span>
+      <span><kbd>Enter</kbd><%= __('search_hint_open') %></span>
+      <span><kbd>Esc</kbd><%= __('search_hint_close') %></span>
+    </div>
+  </div>
+</div>

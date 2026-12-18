@@ -1,0 +1,57 @@
+<%
+  const configuredStyle = (theme.post && theme.post.card_style) || 'image'
+  const cardStyle = (post.card_style === 'text' || post.card_style === 'image') ? post.card_style : configuredStyle
+  const style = cardStyle === 'text' ? 'text' : 'image'
+  const cover = pt_cover(post)
+  const categories = post.categories && post.categories.length ? post.categories.toArray() : []
+  const tags = post.tags && post.tags.length ? post.tags.toArray() : []
+  const primaryCategory = categories[0]
+  const excerpt = pt_excerpt(post, style === 'text' ? 180 : 140)
+  const showReading = !(theme.post && theme.post.reading_time === false)
+  const showWords = !!(theme.post && theme.post.word_count)
+%>
+<article class="pt-post-card pt-post-card--<%= style %><%= (style === 'image' && cover) ? ' pt-post-card--has-cover' : '' %><%= featured ? ' pt-post-card--featured' : '' %> pt-glass pt-glass--card pt-glass--interactive">
+  <a class="pt-post-card__link" href="<%= url_for(post.path) %>">
+    <% if (style === 'image' && cover) { %>
+      <div class="pt-post-card__cover">
+        <img src="<%= url_for(cover) %>" alt="<%= post.title %>" loading="lazy">
+        <% if (primaryCategory) { %>
+          <span class="pt-post-card__badge"><%= primaryCategory.name %></span>
+        <% } %>
+      </div>
+    <% } %>
+
+    <div class="pt-post-card__body">
+      <% if (style === 'text' || !cover) { %>
+        <div class="pt-post-card__section">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"></path></svg>
+          <span><%= primaryCategory ? primaryCategory.name : __('uncategorized') %></span>
+        </div>
+      <% } %>
+
+      <h2 class="pt-post-card__title"><%= post.title %></h2>
+
+      <% if (excerpt) { %>
+        <p class="pt-post-card__excerpt"><%= excerpt %></p>
+      <% } %>
+
+      <div class="pt-post-card__meta">
+        <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
+        <% if (showReading) { %>
+          <span><%= __('min_read', reading_time(post.content)) %></span>
+        <% } %>
+        <% if (showWords) { %>
+          <span><%= wordcount(post.content) %> <%= __('words') %></span>
+        <% } %>
+      </div>
+
+      <% if (tags.length) { %>
+        <div class="pt-post-card__tags">
+          <% tags.slice(0, 4).forEach(function (tag) { %>
+            <span class="pt-tag"><%= tag.name %></span>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+  </a>
+</article>

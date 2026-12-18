@@ -1,8 +1,7 @@
 // ===================================
 // Pomelo Theme — Pagination
 // ===================================
-@import '_variables'
-@import '_acrylic'
+// 依赖 _variables / _mixins / _acrylic（由 style.styl 统一引入）
 
 .pt-pagination
   display: flex
@@ -23,11 +22,16 @@
     color: $clr-text-secondary
     text-decoration: none
     acrylic-card()
-    transition: all $transition-fast
+    transition: color $transition-fast, border-color $transition-fast, transform $transition-fast
+
+    svg
+      width: 16px
+      height: 16px
 
     &:hover
       color: $clr-primary
-      border-color: rgba($clr-primary, 0.2)
+      border-color: rgba($clr-primary, 0.25)
+      transform: translateY(-1px)
       text-decoration: none
 
     &[aria-disabled="true"]
@@ -38,3 +42,7 @@
     font-size: $font-scale-sm
     color: $clr-text-secondary
     font-family: $font-code
+
+    strong
+      color: $clr-primary
+      font-weight: $font-wt-semibold

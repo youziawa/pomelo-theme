@@ -1,7 +1,7 @@
 // ===================================
 // Pomelo Theme — Tag & Category
 // ===================================
-@import '_variables'
+// 依赖 _variables / _mixins（由 style.styl 统一引入）
 
 .pt-tag
   display: inline-flex
@@ -15,24 +15,26 @@
   line-height: 1
   vertical-align: middle
   color: $clr-primary
-  background: rgba(0, 255, 200, 0.08)
-  border: 1px solid rgba(0, 255, 200, 0.12)
+  background: rgba($clr-primary, 0.08)
+  border: 1px solid rgba($clr-primary, 0.12)
   transition: color $transition-fast, background $transition-fast, border-color $transition-fast
   text-decoration: none
 
   &:hover
-    background: rgba(0, 255, 200, 0.15)
-    border-color: rgba(0, 255, 200, 0.3)
+    background: rgba($clr-primary, 0.15)
+    border-color: rgba($clr-primary, 0.3)
     color: $clr-primary
     text-decoration: none
 
   &--category
     color: $clr-accent
-    background: rgba(255, 0, 136, 0.08)
-    border-color: rgba(255, 0, 136, 0.12)
+    background: rgba($clr-accent, 0.08)
+    border-color: rgba($clr-accent, 0.12)
+
     &:hover
-      background: rgba(255, 0, 136, 0.15)
-      border-color: rgba(255, 0, 136, 0.3)
+      background: rgba($clr-accent, 0.15)
+      border-color: rgba($clr-accent, 0.3)
+      color: $clr-accent
 
 .pt-tag-cloud
   display: flex
@@ -40,3 +42,11 @@
   gap: 6px
   align-items: center
   padding: 0
+
+  &--panel
+    padding: $space-xl
+    border-radius: $radius-lg
+    panel()
+
+.pt-tag-cloud__item
+  line-height: 1

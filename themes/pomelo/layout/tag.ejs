@@ -1,37 +1,34 @@
-<div class="pt-layout pt-layout--right-sidebar">
+<% const sidebarPos = (theme.sidebar && theme.sidebar.position === 'left') ? 'left' : 'right' %>
+<div class="pt-layout pt-layout--<%= sidebarPos %>-sidebar">
   <div class="pt-layout__content">
     <div class="pt-page-header">
+      <p class="pt-page-header__eyebrow"><%= __('tags') %></p>
       <h1 class="pt-page-header__title">
-        <% if (page.tag) { %>
-          #<%= page.tag %>
-        <% } else { %>
-          <%= __('tags') %>
-        <% } %>
+        <% if (page.tag) { %>#<%= page.tag %><% } else { %><%= __('tags') %><% } %>
       </h1>
+      <% if (page.tag) { %>
+        <p class="pt-page-header__subtitle"><%= page.posts.length %> <%= __('posts_count') %></p>
+      <% } %>
     </div>
 
     <% if (page.tag) { %>
-      <!-- Posts for this tag -->
-      <div class="pt-card-grid">
-        <% page.posts.each(function(post){ %>
-          <article class="pt-post-card pt-glass pt-glass--card pt-glass--interactive">
-            <a class="pt-post-card__link" href="<%= url_for(post.path) %>">
-              <div class="pt-post-card__body">
-                <h2 class="pt-post-card__title"><%= post.title %></h2>
-                <div class="pt-post-card__meta">
-                  <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
-                </div>
-              </div>
-            </a>
-          </article>
-        <% }) %>
-      </div>
+      <% if (page.posts && page.posts.length) { %>
+        <div class="pt-card-grid">
+          <% page.posts.each(function (post) { %>
+            <%- partial('_partial/post-card', { post: post, featured: false, theme: theme }) %>
+          <% }) %>
+        </div>
+      <% } else { %>
+        <div class="pt-empty">
+          <strong><%= __('no_posts') %></strong>
+        </div>
+      <% } %>
       <%- partial('_partial/pagination', { page: page }) %>
     <% } else { %>
-      <!-- Tag Cloud -->
-      <div class="pt-tag-cloud pt-glass pt-glass--card">
-        <% site.tags.each(function(tag){ %>
-          <a class="pt-tag" href="<%= url_for(tag.path) %>" style="font-size: <%= 0.75 + tag.posts.length / site.tags.reduce((max, t) => Math.max(max, t.posts.length), 0) * 1 %>rem;">
+      <% const maxCount = site.tags.reduce(function (max, tag) { return Math.max(max, tag.posts.length) }, 0) || 1 %>
+      <div class="pt-tag-cloud pt-tag-cloud--panel pt-glass pt-glass--card">
+        <% site.tags.each(function (tag) { %>
+          <a class="pt-tag pt-tag-cloud__item" href="<%= url_for(tag.path) %>" style="font-size: <%= (0.8 + (tag.posts.length / maxCount) * 0.5).toFixed(3) %>rem">
             <%= tag.name %>
           </a>
         <% }) %>

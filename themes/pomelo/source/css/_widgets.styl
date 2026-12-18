@@ -1,19 +1,17 @@
 // ===================================
-// Pomelo Theme — Sidebar & Widgets
+// Pomelo Theme — Sidebar Widgets
 // ===================================
-@import '_variables'
-@import '_acrylic'
+// 依赖 _variables / _mixins / _acrylic（由 style.styl 统一引入）
 
 .pt-widget
   margin-bottom: $space-lg
   padding: $space-lg
-  border-radius: $radius-lg
-  acrylic-card()
-  acrylic-edge-highlight()
-  position: relative
-  acrylic-noise()
+  panel()
 
   &__title
+    display: flex
+    align-items: center
+    gap: $space-sm
     font-size: $font-scale-base
     font-weight: $font-wt-semibold
     margin-bottom: $space-md
@@ -22,34 +20,236 @@
     color: $clr-primary
     neon-text($clr-primary)
 
+    svg
+      width: 16px
+      height: 16px
+      flex-shrink: 0
+
   &__list
     display: flex
     flex-direction: column
-    gap: $space-sm
+    gap: 2px
 
     li a
       display: flex
       justify-content: space-between
       align-items: center
-      padding: $space-xs 0
+      gap: $space-sm
+      padding: $space-xs $space-xs
+      margin: 0 (- $space-xs)
+      border-radius: $radius-md
       color: $clr-text-secondary
       text-decoration: none
       font-size: $font-scale-sm
-      transition: color $transition-fast
+      transition: color $transition-fast, background $transition-fast
 
       &:hover
         color: $clr-primary
+        background: $acrylic-cyan-tint
         text-decoration: none
 
   &__post-title
     text-ellipsis()
     flex: 1
+    min-width: 0
 
   &__count
     font-size: $font-scale-xs
+    font-family: $font-code
     color: $clr-text-disabled
     background: rgba(255, 255, 255, 0.05)
     padding: 1px $space-xs
     border-radius: $radius-sm
     flex-shrink: 0
-    margin-left: $space-sm
+
+  &__date
+    font-size: $font-scale-xs
+    font-family: $font-code
+    color: $clr-text-disabled
+    flex-shrink: 0
+
+// ── Profile Card ──
+.pt-profile
+  text-align: center
+
+  &__avatar
+    display: block
+    width: 76px
+    height: 76px
+    margin: 0 auto $space-md
+    border-radius: 50%
+    border: 2px solid rgba($clr-primary, 0.35)
+    box-shadow: 0 0 28px rgba($clr-primary, 0.18)
+    object-fit: cover
+
+  &__name
+    font-size: $font-scale-md
+    font-weight: $font-wt-semibold
+
+  &__bio
+    font-size: $font-scale-sm
+    color: $clr-text-secondary
+    margin-top: $space-xs
+
+  &__location
+    display: inline-flex
+    align-items: center
+    gap: $space-xs
+    margin-top: $space-sm
+    font-size: $font-scale-xs
+    color: $clr-text-disabled
+
+    svg
+      width: 12px
+      height: 12px
+
+  &__stats
+    display: grid
+    grid-template-columns: repeat(3, 1fr)
+    gap: $space-xs
+    margin-top: $space-lg
+    padding-top: $space-md
+    border-top: 1px solid rgba(255, 255, 255, 0.06)
+
+    a
+      display: grid
+      gap: 2px
+      padding: $space-xs
+      border-radius: $radius-md
+      color: inherit
+      text-decoration: none
+      transition: background $transition-fast
+
+      &:hover
+        background: $acrylic-cyan-tint
+        text-decoration: none
+
+    strong
+      font-family: $font-code
+      font-size: $font-scale-md
+      color: $clr-primary
+
+    span
+      font-size: $font-scale-xs
+      color: $clr-text-secondary
+
+  &__links
+    display: flex
+    justify-content: center
+    gap: $space-sm
+    margin-top: $space-md
+
+    a
+      flex-center()
+      width: 34px
+      height: 34px
+      border-radius: $radius-md
+      border: 1px solid rgba(255, 255, 255, 0.08)
+      color: $clr-text-secondary
+      transition: all $transition-fast
+
+      &:hover
+        color: $clr-primary
+        border-color: rgba($clr-primary, 0.35)
+        background: rgba($clr-primary, 0.08)
+        text-decoration: none
+
+      svg
+        width: 16px
+        height: 16px
+
+// ── GitHub Widget ──
+.pt-gh
+  &__loading,
+  &__error
+    font-size: $font-scale-sm
+    color: $clr-text-disabled
+
+  &__head
+    display: flex
+    align-items: center
+    gap: $space-md
+    margin-bottom: $space-md
+
+  &__avatar
+    width: 48px
+    height: 48px
+    border-radius: 50%
+    border: 2px solid rgba($clr-primary, 0.2)
+    flex-shrink: 0
+
+  &__id
+    min-width: 0
+
+  &__login
+    display: block
+    font-size: $font-scale-sm
+    font-weight: $font-wt-semibold
+    color: $clr-primary
+    text-decoration: none
+    text-ellipsis()
+
+    &:hover
+      text-decoration: underline
+
+  &__bio
+    margin-top: 2px
+    font-size: $font-scale-xs
+    color: $clr-text-secondary
+    line-clamp(2)
+
+  &__stats
+    display: grid
+    grid-template-columns: repeat(2, 1fr)
+    gap: $space-xs
+
+  &__stat
+    padding: $space-sm
+    border-radius: $radius-md
+    background: rgba(255, 255, 255, 0.03)
+    text-align: center
+
+    strong
+      display: block
+      font-family: $font-code
+      font-size: $font-scale-md
+      color: $clr-primary
+      line-height: 1.2
+
+    span
+      font-size: 11px
+      color: $clr-text-disabled
+
+// ── TOC Widget (文章页侧边栏) ──
+.pt-widget--toc
+  .pt-toc__nav
+    max-height: none
+    font-size: $font-scale-sm
+
+    ol
+      list-style: none
+      padding-left: 0
+
+    ol ol
+      padding-left: $space-md
+
+    li
+      margin-bottom: 2px
+
+    a
+      display: block
+      padding: 4px $space-sm
+      border-left: 2px solid transparent
+      border-radius: 0 $radius-sm $radius-sm 0
+      color: $clr-text-secondary
+      text-decoration: none
+      transition: color $transition-fast, border-color $transition-fast, background $transition-fast
+
+      &:hover
+        color: $clr-primary
+        text-decoration: none
+
+      &.is-active
+        color: $clr-primary
+        border-left-color: $clr-primary
+        background: rgba($clr-primary, 0.06)

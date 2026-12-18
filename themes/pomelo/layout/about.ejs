@@ -1,13 +1,29 @@
-<div class="pt-layout pt-layout--right-sidebar">
-  <div class="pt-layout__content">
-    <div class="pt-about pt-glass pt-glass--card">
-      <div class="pt-post__content">
-        <%- page.content %>
-      </div>
-    </div>
-  </div>
+<%
+  const about = theme.about || {}
+  const skills = about.skills || []
+%>
+<div class="pt-page">
+  <article class="pt-article pt-about pt-glass pt-glass--card">
+    <header class="pt-post__header">
+      <h1 class="pt-post__title"><%= page.title %></h1>
+    </header>
 
-  <aside class="pt-layout__sidebar">
-    <%- partial('_partial/sidebar', { config: config, theme: theme, site: site }) %>
-  </aside>
+    <div class="pt-post__content" data-copy="<%= (theme.code_highlight && theme.code_highlight.copy_button) !== false %>" data-lang="<%= (theme.code_highlight && theme.code_highlight.lang_label) !== false %>" data-mac="<%= (theme.code_highlight && theme.code_highlight.mac_style) !== false %>"><%- page.content %></div>
+
+    <% if (skills.length) { %>
+      <div class="pt-skills">
+        <% skills.forEach(function (skill) { %>
+          <div class="pt-skill">
+            <div class="pt-skill__label">
+              <span><%= skill.name %></span>
+              <span><%= skill.level %>%</span>
+            </div>
+            <div class="pt-skill__bar">
+              <div class="pt-skill__fill" style="width: <%= Math.max(0, Math.min(100, Number(skill.level) || 0)) %>%"></div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </article>
 </div>

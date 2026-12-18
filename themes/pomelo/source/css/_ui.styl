@@ -1,0 +1,84 @@
+// ===================================
+// Pomelo Theme — UI Chrome (进度条 / 回到顶部)
+// ===================================
+// 依赖 _variables / _mixins（由 style.styl 统一引入）
+
+// ── 阅读进度条 ──
+.pt-progress-bar
+  position: fixed
+  top: 0
+  left: 0
+  z-index: $z-toast
+  width: 100%
+  height: 2px
+  transform-origin: left center
+  transform: scaleX(0)
+  background: linear-gradient(90deg, $clr-primary, $clr-accent)
+  box-shadow: 0 0 12px rgba($clr-primary, 0.5)
+  pointer-events: none
+
+// ── 回到顶部 ──
+.pt-back-to-top
+  position: fixed
+  right: $space-lg
+  bottom: $space-lg
+  z-index: $z-toast
+  display: flex
+  align-items: center
+  justify-content: center
+  width: 44px
+  height: 44px
+  padding: 0
+  border-radius: 50%
+  border: 1px solid rgba($clr-primary, 0.25)
+  background: rgba($acrylic-surface, 0.85)
+  backdrop-filter: blur(12px)
+  -webkit-backdrop-filter: blur(12px)
+  color: $clr-primary
+  cursor: pointer
+  opacity: 0
+  visibility: hidden
+  transform: translateY(8px)
+  transition: opacity $transition-base, transform $transition-base, visibility $transition-base, box-shadow $transition-fast, border-color $transition-fast
+
+  svg
+    width: 18px
+    height: 18px
+    position: relative
+    z-index: 1
+
+  &__ring
+    position: absolute
+    inset: -1px
+    width: calc(100% + 2px)
+    height: calc(100% + 2px)
+    transform: rotate(-90deg)
+
+    circle
+      fill: none
+      stroke: $clr-primary
+      stroke-width: 2
+      stroke-linecap: round
+      opacity: 0.9
+      transition: stroke-dashoffset 120ms linear
+
+  &.is-visible
+    opacity: 1
+    visibility: visible
+    transform: none
+
+  &:hover
+    border-color: rgba($clr-primary, 0.5)
+    box-shadow: 0 0 24px rgba($clr-primary, 0.35)
+
+// ── 评论容器 ──
+.pt-comments
+  margin-top: $space-2xl
+  padding-top: $space-xl
+  border-top: 1px solid rgba(255, 255, 255, 0.06)
+
+  &__title
+    margin-bottom: $space-lg
+    font-size: $font-scale-md
+    font-weight: $font-wt-semibold
+    neon-text($clr-primary)

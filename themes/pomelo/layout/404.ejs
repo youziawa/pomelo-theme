@@ -1,6 +1,15 @@
 <div class="pt-404">
   <div class="pt-404__glitch" data-text="404">404</div>
   <p class="pt-404__subtitle"><%= __('page_not_found') %></p>
-  <p class="pt-404__hint">The page you're looking for has vanished into the void.</p>
-  <a class="pt-404__home" href="<%= url_for('/') %>">Back to Home</a>
+  <p class="pt-404__hint"><%= __('page_not_found_hint') %></p>
+
+  <div class="pt-404__actions">
+    <a class="pt-404__home" href="<%= url_for('/') %>"><%= __('back_to_home') %></a>
+    <% if (theme.search && theme.search.enable !== false) { %>
+      <button class="pt-404__search" type="button" data-search-open>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <%= __('search') %>
+      </button>
+    <% } %>
+  </div>
 </div>

@@ -1,6 +1,8 @@
 // ===================================
 // Pomelo Theme — Main Stylesheet
 // ===================================
+// 基础层只在这里引入一次：各模块不要再 @import '_variables' / '_mixins' / '_acrylic'，
+// 否则同一条规则会在产物里重复输出多次。
 
 // ── Foundation ──
 @import '_variables'
@@ -10,12 +12,15 @@
 @import '_typography'
 
 // ── Layout ──
+@import '_ambient'
 @import '_layout'
 @import '_header'
 @import '_footer'
 @import '_sidebar'
+@import '_widgets'
 
 // ── Content ──
+@import '_hero'
 @import '_post'
 @import '_code'
 @import '_tag'
@@ -25,7 +30,8 @@
 @import '_about'
 @import '_gallery'
 @import '_pagination'
-@import '_widgets'
+@import '_search'
+@import '_ui'
 
 // ── Pages ──
 @import '_404'

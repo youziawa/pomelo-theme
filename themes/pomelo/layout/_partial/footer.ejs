@@ -1,27 +1,40 @@
 <footer class="pt-footer">
   <div class="pt-footer__inner">
     <div class="pt-footer__brand">
-      <span class="pt-footer__title"><%= config.title %></span>
-      <% if (config.description) { %>
-        <p class="pt-footer__desc"><%= config.description %></p>
+      <% if (theme.logo) { %>
+        <img src="<%= url_for(theme.logo) %>" alt="<%= config.title %>" width="40" height="40" loading="lazy">
       <% } %>
+      <div>
+        <div class="pt-footer__title"><%= config.title %></div>
+        <% if (config.description) { %>
+          <p class="pt-footer__desc"><%= config.description %></p>
+        <% } %>
+      </div>
     </div>
 
-    <div class="pt-footer__links">
-      <% if (theme.footer.runtime) { %>
-        <span class="pt-footer__runtime" id="pt-runtime"></span>
+    <nav class="pt-footer__nav" aria-label="Footer navigation">
+      <% for (const [name, path] of Object.entries(theme.menu || {})) { %>
+        <% const translated = __('menu.' + name) %>
+        <a href="<%= url_for(path) %>"><%= translated === 'menu.' + name ? name : translated %></a>
       <% } %>
-    </div>
+    </nav>
 
-    <div class="pt-footer__bottom">
-      <span>&copy; <%= theme.footer.since ? `${theme.footer.since}-` : '' %><%= date(Date.now(), 'YYYY') %> <%= config.author %></span>
-      <% if (theme.footer.powered_by) { %>
+    <div class="pt-footer__meta">
+      <span>&copy; <%= theme.footer && theme.footer.since ? theme.footer.since + '-' : '' %><%= date(Date.now(), 'YYYY') %> <%= config.author %></span>
+
+      <% if (theme.footer && theme.footer.runtime && theme.footer.since) { %>
+        <span class="pt-footer__runtime" id="pt-runtime" data-since="<%= theme.footer.since %>-01-01"></span>
+      <% } %>
+
+      <% if (theme.footer && theme.footer.powered_by) { %>
         <span>Powered by <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a></span>
       <% } %>
-      <% if (theme.footer.theme_name) { %>
-        <span>Theme <a href="#" target="_blank">Pomelo</a></span>
+
+      <% if (theme.footer && theme.footer.theme_name) { %>
+        <span>Theme <a href="https://github.com/youziawa/pomelo-theme" target="_blank" rel="noopener">Pomelo</a></span>
       <% } %>
-      <% if (theme.footer.icp) { %>
+
+      <% if (theme.footer && theme.footer.icp) { %>
         <span><%= theme.footer.icp %></span>
       <% } %>
     </div>

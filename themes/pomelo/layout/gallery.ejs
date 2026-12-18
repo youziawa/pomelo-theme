@@ -6,14 +6,15 @@
     var category = img.category || __('gallery_uncategorized');
     if (categories.indexOf(category) === -1) categories.push(category);
   });
+  var sidebarPos = (theme.sidebar && theme.sidebar.position === 'left') ? 'left' : 'right';
 %>
 
-<div class="pt-layout pt-layout--right-sidebar">
+<div class="pt-layout pt-layout--<%= sidebarPos %>-sidebar">
   <div class="pt-layout__content">
     <header class="pt-gallery-header">
       <div>
         <p class="pt-gallery-header__eyebrow"><%= __('gallery_collection') %></p>
-        <h1 class="pt-page-header__title"><%= page.title || gallery.title || __('gallery') %></h1>
+        <h1 class="pt-page-header__title"><%= gallery.title || page.title || __('gallery') %></h1>
         <% if (page.content) { %>
           <div class="pt-gallery-header__intro"><%- page.content %></div>
         <% } else { %>
@@ -41,22 +42,25 @@
         </label>
       </section>
 
-      <p class="pt-gallery-results" id="pt-gallery-results" aria-live="polite"><%= __('gallery_showing_all', images.length) %></p>
+      <p class="pt-gallery-results" id="pt-gallery-results" aria-live="polite" data-showing-all="<%= __('gallery_showing_all', images.length) %>" data-showing-filtered="<%= __('gallery_showing_filtered') %>"><%= __('gallery_showing_all', images.length) %></p>
 
       <div class="pt-gallery-grid" id="pt-gallery-grid">
         <% images.forEach(function (img, index) {
           var title = img.title || img.caption || __('gallery_untitled');
           var category = img.category || __('gallery_uncategorized');
-          var searchText = [title, img.caption, category, img.location, img.date, img.description].filter(Boolean).join(' ').toLowerCase();
+          // YAML 里的 2026-08-24 会被解析成 Date 对象，需要统一格式化
+          var imageDate = img.date ? date(img.date, 'YYYY-MM-DD') : '';
+          var src = url_for(img.src);
+          var searchText = [title, img.caption, category, img.location, imageDate, img.description].filter(Boolean).join(' ').toLowerCase();
         %>
-          <a class="pt-gallery-item<%= img.featured ? ' pt-gallery-item--featured' : '' %>" href="<%= img.src %>" data-gallery-item data-index="<%= index %>" data-title="<%= title %>" data-caption="<%= img.caption || '' %>" data-category="<%= category %>" data-date="<%= img.date || '' %>" data-location="<%= img.location || '' %>" data-description="<%= img.description || '' %>" data-search="<%= searchText %>">
-            <img src="<%= img.src %>" alt="<%= title %>" loading="lazy">
+          <a class="pt-gallery-item<%= img.featured ? ' pt-gallery-item--featured' : '' %>" href="<%= src %>" data-gallery-item data-index="<%= index %>" data-title="<%= title %>" data-caption="<%= img.caption || '' %>" data-category="<%= category %>" data-date="<%= imageDate %>" data-location="<%= img.location || '' %>" data-description="<%= img.description || '' %>" data-search="<%= searchText %>">
+            <img src="<%= src %>" alt="<%= title %>" loading="lazy">
             <span class="pt-gallery-item__shade"></span>
             <span class="pt-gallery-item__content">
               <span class="pt-gallery-item__category"><%= category %></span>
               <strong class="pt-gallery-item__title"><%= title %></strong>
-              <% if (img.date || img.location) { %>
-                <span class="pt-gallery-item__meta"><%= [img.date, img.location].filter(Boolean).join(' · ') %></span>
+              <% if (imageDate || img.location) { %>
+                <span class="pt-gallery-item__meta"><%= [imageDate, img.location].filter(Boolean).join(' · ') %></span>
               <% } %>
             </span>
             <span class="pt-gallery-item__open" aria-hidden="true">

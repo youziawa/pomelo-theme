@@ -1,19 +1,7 @@
 // ===================================
 // Pomelo Theme — Gallery
 // ===================================
-@import '_variables'
-@import '_acrylic'
-
-.pt-visually-hidden
-  position: absolute
-  width: 1px
-  height: 1px
-  padding: 0
-  margin: -1px
-  overflow: hidden
-  clip: rect(0, 0, 0, 0)
-  white-space: nowrap
-  border: 0
+// 依赖 _variables / _mixins / _acrylic（由 style.styl 统一引入）
 
 .pt-gallery-header
   display: flex
@@ -202,7 +190,7 @@
     position: absolute
     inset: 0
     z-index: 1
-    background: linear-gradient(180deg, rgba(8, 8, 15, 0.02) 32%, rgba(8, 8, 15, 0.84) 100%)
+    background: linear-gradient(180deg, rgba($clr-bg, 0.02) 32%, rgba($clr-bg, 0.84) 100%)
 
   &__content
     position: absolute
@@ -245,7 +233,7 @@
     height: 34px
     border: 1px solid rgba(255, 255, 255, 0.16)
     border-radius: $radius-md
-    background: rgba(8, 8, 15, 0.55)
+    background: rgba($clr-bg, 0.55)
     backdrop-filter: blur(10px)
     opacity: 0
     transform: translateY(-4px)
@@ -264,6 +252,9 @@
   border-radius: $radius-lg
   color: $clr-text-secondary
   text-align: center
+
+  &[hidden]
+    display: none
 
   strong
     color: $clr-text
@@ -291,7 +282,7 @@
     overflow: hidden
     border: 1px solid rgba(255, 255, 255, 0.12)
     border-radius: $radius-xl
-    background: rgba(8, 8, 15, 0.7)
+    background: rgba($clr-bg, 0.7)
     box-shadow: $shadow-modal
 
   &__img
@@ -305,7 +296,7 @@
     flex-direction: column
     min-width: 0
     padding: $space-xl
-    background: rgba(22, 22, 35, 0.86)
+    background: rgba($acrylic-surface, 0.86)
 
     strong
       color: $clr-text
@@ -402,7 +393,7 @@
     width: 42px
     height: 42px
     border-radius: $radius-full
-    background: rgba(8, 8, 15, 0.64)
+    background: rgba($clr-bg, 0.64)
 
     svg
       width: 20px
@@ -422,9 +413,6 @@
 
   &__next
     right: $space-lg
-
-.pt-lightbox-open
-  overflow: hidden
 
 @media (max-width: 768px)
   .pt-gallery-header

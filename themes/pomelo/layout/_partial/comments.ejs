@@ -1,0 +1,24 @@
+<%
+  const comments = theme.comments || {}
+  const waline = comments.waline || {}
+  const enabled = comments.enable && comments.type === 'waline' && waline.serverURL
+%>
+<% if (enabled) { %>
+  <section class="pt-comments" id="pt-comments">
+    <h2 class="pt-comments__title"><%= __('comments') %></h2>
+    <div id="waline-container"></div>
+  </section>
+
+  <link rel="stylesheet" href="https://unpkg.com/@waline/client@3/dist/waline.css">
+  <script type="module">
+    import { init } from 'https://unpkg.com/@waline/client@3/dist/waline.js'
+
+    init({
+      el: '#waline-container',
+      serverURL: '<%= waline.serverURL %>',
+      lang: '<%= waline.lang || config.language %>',
+      dark: '<%= waline.dark === false ? 'false' : 'html.pt-fx-off' %>',
+      path: window.location.pathname
+    })
+  </script>
+<% } %>

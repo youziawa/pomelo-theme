@@ -1,8 +1,7 @@
 // ===================================
 // Pomelo Theme — 404 Page
 // ===================================
-@import '_variables'
-@import '_acrylic'
+// 依赖 _variables / _mixins（由 style.styl 统一引入）
 
 .pt-404
   display: flex
@@ -11,7 +10,7 @@
   justify-content: center
   min-height: 60vh
   text-align: center
-  padding: $space-3xl
+  padding: $space-3xl $space-lg
 
   &__glitch
     position: relative
@@ -20,9 +19,8 @@
     line-height: 1
     font-family: $font-code
     color: $clr-primary
-    text-shadow: 0 0 20px rgba(0, 255, 200, 0.5), 0 0 60px rgba(0, 255, 200, 0.2)
+    text-shadow: 0 0 20px rgba($clr-primary, 0.5), 0 0 60px rgba($clr-primary, 0.2)
 
-    // Glitch pseudo-elements
     &::before, &::after
       content: attr(data-text)
       position: absolute
@@ -33,15 +31,15 @@
 
     &::before
       color: $clr-accent
-      animation: glitch-1 2s infinite linear alternate-reverse
+      animation: ptGlitch1 2s infinite linear alternate-reverse
       clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%)
-      text-shadow: 0 0 20px rgba(255, 0, 136, 0.5)
+      text-shadow: 0 0 20px rgba($clr-accent, 0.5)
 
     &::after
       color: $clr-primary
-      animation: glitch-2 3s infinite linear alternate-reverse
+      animation: ptGlitch2 3s infinite linear alternate-reverse
       clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%)
-      text-shadow: 0 0 20px rgba(0, 255, 200, 0.5)
+      text-shadow: 0 0 20px rgba($clr-primary, 0.5)
 
   &__subtitle
     font-size: $font-scale-md
@@ -53,24 +51,52 @@
     color: $clr-text-secondary
     margin-top: $space-sm
 
-  &__home
-    display: inline-block
+  &__actions
+    display: flex
+    flex-wrap: wrap
+    justify-content: center
+    gap: $space-sm
     margin-top: $space-xl
+
+  &__home
+    display: inline-flex
+    align-items: center
+    gap: $space-sm
     padding: $space-sm $space-xl
     border-radius: $radius-md
     font-size: $font-scale-base
+    font-weight: $font-wt-semibold
     color: $clr-bg
     background: $clr-primary
     text-decoration: none
-    transition: all $transition-fast
-    font-weight: $font-wt-semibold
+    transition: box-shadow $transition-fast, transform $transition-fast
 
     &:hover
-      box-shadow: 0 0 20px rgba(0, 255, 200, 0.4)
+      box-shadow: 0 0 24px rgba($clr-primary, 0.45)
+      transform: translateY(-1px)
       text-decoration: none
       color: $clr-bg
 
-@keyframes glitch-1
+  &__search
+    display: inline-flex
+    align-items: center
+    gap: $space-sm
+    padding: $space-sm $space-xl
+    border-radius: $radius-md
+    border: 1px solid rgba(255, 255, 255, 0.14)
+    background: rgba(255, 255, 255, 0.03)
+    color: $clr-text
+    font: inherit
+    font-size: $font-scale-base
+    cursor: pointer
+    transition: border-color $transition-fast, color $transition-fast, background $transition-fast
+
+    &:hover
+      border-color: rgba($clr-primary, 0.4)
+      background: rgba($clr-primary, 0.08)
+      color: $clr-primary
+
+@keyframes ptGlitch1
   0%
     transform: none
   92%
@@ -82,7 +108,7 @@
   96%
     transform: none
 
-@keyframes glitch-2
+@keyframes ptGlitch2
   0%
     transform: none
   90%

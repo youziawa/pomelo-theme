@@ -1,15 +1,9 @@
 // ===================================
 // Pomelo Theme — About Page
 // ===================================
-@import '_variables'
-@import '_acrylic'
+// 依赖 _variables / _mixins / _acrylic（由 style.styl 统一引入）
 
 .pt-about
-  padding: $space-xl
-  border-radius: $radius-lg
-  acrylic-card()
-  acrylic-edge-highlight()
-
   .pt-post__content
     max-width: none
     margin: 0
@@ -37,12 +31,15 @@
   a
     color: $clr-primary
     text-decoration: underline
-    text-decoration-color: rgba(0, 255, 200, 0.2)
+    text-decoration-color: rgba($clr-primary, 0.2)
 
 // ── About: Skill Bars ──
-.pt-skill
-  margin-bottom: $space-md
+.pt-skills
+  display: grid
+  gap: $space-md
+  margin-top: $space-lg
 
+.pt-skill
   &__label
     display: flex
     justify-content: space-between
@@ -50,15 +47,19 @@
     margin-bottom: $space-xs
     color: $clr-text-secondary
 
+    span:last-child
+      font-family: $font-code
+      color: $clr-primary
+
   &__bar
-    height: 4px
-    border-radius: 2px
+    height: 6px
+    border-radius: 3px
     background: rgba(255, 255, 255, 0.06)
     overflow: hidden
 
   &__fill
     height: 100%
-    border-radius: 2px
+    border-radius: 3px
     background: linear-gradient(90deg, $clr-primary, $clr-accent)
-    box-shadow: 0 0 8px rgba(0, 255, 200, 0.3)
-    transition: width 800ms cubic-bezier(0.34, 1.56, 0.64, 1)
+    box-shadow: 0 0 8px rgba($clr-primary, 0.3)
+    transition: width 800ms $ease-out

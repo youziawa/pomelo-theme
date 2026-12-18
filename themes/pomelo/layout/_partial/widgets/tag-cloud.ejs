@@ -1,8 +1,14 @@
-<div class="pt-widget pt-glass pt-glass--card pt-widget--tags">
-  <h3 class="pt-widget__title"><%= __('widget.tag_cloud') %></h3>
+<%
+  const maxCount = site.tags.reduce(function (max, tag) { return Math.max(max, tag.posts.length) }, 0) || 1
+%>
+<div class="pt-widget pt-widget--tags pt-glass pt-glass--card">
+  <h3 class="pt-widget__title">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41 13.42 20.6a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/><circle cx="7" cy="7" r="1.5"/></svg>
+    <%= __('widget.tag_cloud') %>
+  </h3>
   <div class="pt-tag-cloud">
-    <% site.tags.each(function(tag){ %>
-      <a class="pt-tag" href="<%= url_for(tag.path) %>" style="font-size: <%= 0.7 + tag.posts.length / site.tags.reduce((max, t) => Math.max(max, t.posts.length), 0) * 0.25 %>rem">
+    <% site.tags.each(function (tag) { %>
+      <a class="pt-tag pt-tag-cloud__item" href="<%= url_for(tag.path) %>" style="font-size: <%= (0.72 + (tag.posts.length / maxCount) * 0.28).toFixed(3) %>rem">
         <%= tag.name %>
       </a>
     <% }) %>

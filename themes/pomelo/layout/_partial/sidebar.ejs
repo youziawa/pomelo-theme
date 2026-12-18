@@ -1,18 +1,21 @@
 <% if (theme.sidebar && theme.sidebar.widgets) {
-  theme.sidebar.widgets.forEach(function(widget) {
-    switch(widget) {
+  theme.sidebar.widgets.forEach(function (widget) {
+    switch (widget) {
+      case 'profile': %>
+        <%- partial('_partial/widgets/profile', { config: config, theme: theme, site: site }) %>
+        <% break;
       case 'github-status': %>
         <%- partial('_partial/widgets/github-status', { theme: theme }) %>
-      <% break;
+        <% break;
       case 'recent-posts': %>
         <%- partial('_partial/widgets/recent-posts', { site: site }) %>
-      <% break;
+        <% break;
       case 'tag-cloud': %>
         <%- partial('_partial/widgets/tag-cloud', { site: site }) %>
-      <% break;
+        <% break;
       case 'category-list': %>
         <%- partial('_partial/widgets/category-list', { site: site }) %>
-      <% break;
+        <% break;
     }
   });
 } %>

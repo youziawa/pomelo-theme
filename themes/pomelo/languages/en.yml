@@ -1,3 +1,4 @@
+# ── Navigation & common ──
 home: Home
 archives: Archives
 categories: Categories
@@ -8,16 +9,80 @@ gallery: Gallery
 search: Search
 prev: Previous
 next: Next
-copyright: Copyright
+skip_to_content: Skip to content
+toggle_menu: Toggle menu
+toggle_effects: Toggle visual effects
+effects_on: Effects on
+effects_off: Effects off
+
+menu:
+  Home: Home
+  Archives: Archives
+  Categories: Categories
+  Tags: Tags
+  Friends: Friends
+  Gallery: Gallery
+  About: About
+  Search: Search
+
+# ── Homepage ──
+hero_primary: Start reading
+posts_count: Posts
+categories_count: Categories
+tags_count: Tags
+no_posts: No posts yet
+no_friends: No friends yet
+uncategorized: Uncategorized
+
+# ── Post ──
 toc: Table of Contents
-read_more: Read More
-min_read: min read
+copyright: Copyright
+author: Author
+permalink: Permalink
+license: License
+words: words
+min_read: "%d min read"
 updated: Updated
 posted: Posted
-back_to_top: Back to Top
+read_more: Read More
+related_posts: Related posts
+previous_post: Previous
+next_post: Next
+comments: Comments
+back_to_top: Back to top
 
+# ── Code blocks ──
+code_copy: Copy
+code_copied: Copied
+code_collapse: Collapse code
+code_expand: Expand code
+
+# ── Search ──
+search_placeholder: Search titles, content or tags
+search_no_results: No matching posts
+search_loading: Loading index…
+search_error: Failed to load the search index
+search_hint_move: move
+search_hint_open: open
+search_hint_close: close
+
+# ── Status ──
+loading: Loading
+load_failed: Failed to load
+runtime: Running
+
+# ── 404 ──
+page_not_found: Page Not Found
+page_not_found_hint: The page you are looking for has vanished into the void.
+back_to_home: Back to Home
+
+# ── Widgets ──
 github:
   placeholder: Configure GitHub username to display status
+  repos: Repos
+  followers: Followers
+  following: Following
+  gists: Gists
 
 widget:
   recent_posts: Recent Posts
@@ -26,8 +91,8 @@ widget:
   github: GitHub Status
 
 comment: Comments
-no_posts: No posts yet
-page_not_found: Page Not Found
+
+# ── Gallery ──
 gallery_collection: Image Collection
 gallery_subtitle: Keep every scene worth revisiting with categories, search, and full-screen preview.
 gallery_image_count: "%d images"
@@ -38,6 +103,7 @@ gallery_all: All
 gallery_search: Search images
 gallery_search_placeholder: Search title, place, or category
 gallery_showing_all: "%d images collected"
+gallery_showing_filtered: Filtered results
 gallery_uncategorized: Uncategorized
 gallery_untitled: Untitled image
 gallery_no_results: No matching images found

@@ -1,3 +1,4 @@
+# ── 导航与通用 ──
 home: 首页
 archives: 归档
 categories: 分类
@@ -8,16 +9,80 @@ gallery: 相册
 search: 搜索
 prev: 上一页
 next: 下一页
-copyright: 版权声明
+skip_to_content: 跳到正文
+toggle_menu: 打开菜单
+toggle_effects: 切换视觉效果
+effects_on: 特效已开启
+effects_off: 特效已关闭
+
+menu:
+  Home: 首页
+  Archives: 归档
+  Categories: 分类
+  Tags: 标签
+  Friends: 友链
+  Gallery: 相册
+  About: 关于
+  Search: 搜索
+
+# ── 首页 ──
+hero_primary: 开始阅读
+posts_count: 文章
+categories_count: 分类
+tags_count: 标签
+no_posts: 暂无文章
+no_friends: 还没有友链
+uncategorized: 未分类
+
+# ── 文章 ──
 toc: 文章目录
-read_more: 阅读更多
-min_read: 分钟阅读
+copyright: 版权声明
+author: 作者
+permalink: 永久链接
+license: 许可协议
+words: 字
+min_read: 约 %d 分钟阅读
 updated: 更新于
 posted: 发布于
+read_more: 阅读更多
+related_posts: 相关文章
+previous_post: 上一篇
+next_post: 下一篇
+comments: 评论
 back_to_top: 回到顶部
 
+# ── 代码块 ──
+code_copy: 复制
+code_copied: 已复制
+code_collapse: 折叠代码
+code_expand: 展开代码
+
+# ── 搜索 ──
+search_placeholder: 搜索文章标题、内容或标签
+search_no_results: 没有找到相关文章
+search_loading: 正在加载索引…
+search_error: 索引加载失败，请稍后重试
+search_hint_move: 移动
+search_hint_open: 打开
+search_hint_close: 关闭
+
+# ── 状态 ──
+loading: 加载中
+load_failed: 加载失败
+runtime: 已运行
+
+# ── 404 ──
+page_not_found: 页面未找到
+page_not_found_hint: 你访问的页面已经消失在虚空中。
+back_to_home: 返回首页
+
+# ── 组件 ──
 github:
   placeholder: 配置 GitHub 用户名以显示状态
+  repos: 仓库
+  followers: 关注者
+  following: 关注中
+  gists: 代码片段
 
 widget:
   recent_posts: 最新文章
@@ -26,8 +91,8 @@ widget:
   github: GitHub 状态
 
 comment: 评论
-no_posts: 暂无文章
-page_not_found: 页面未找到
+
+# ── 相册 ──
 gallery_collection: 图像收藏
 gallery_subtitle: 用分类、关键词和全屏预览，留住每一段值得回看的光线。
 gallery_image_count: 共 %d 张图片
@@ -38,6 +103,7 @@ gallery_all: 全部
 gallery_search: 搜索图片
 gallery_search_placeholder: 搜索标题、地点或分类
 gallery_showing_all: 已收录 %d 张图片
+gallery_showing_filtered: 筛选结果
 gallery_uncategorized: 未分类
 gallery_untitled: 未命名图片
 gallery_no_results: 没有找到匹配的图片

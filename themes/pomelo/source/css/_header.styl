@@ -1,8 +1,7 @@
 // ===================================
 // Pomelo Theme — Header
 // ===================================
-@import '_variables'
-@import '_acrylic'
+// 依赖 _variables / _mixins / _acrylic（由 style.styl 统一引入）
 
 .pt-header
   position: fixed
@@ -12,60 +11,135 @@
   z-index: $z-header
   height: $header-height
   acrylic-header()
+  transition: box-shadow $transition-base
+
+  &.is-scrolled
+    box-shadow: 0 6px 32px rgba(0, 0, 0, 0.55)
 
   &__inner
     container()
     height: 100%
     flex-between()
+    gap: $space-md
 
   &__logo
     flex-center()
     gap: $space-sm
+    flex-shrink: 0
     color: $clr-text
     text-decoration: none
     font-weight: $font-wt-semibold
+
     &:hover
       text-decoration: none
       color: $clr-primary
 
     img
-      height: 28px
+      height: 30px
       width: auto
+      border-radius: $radius-md
 
   &__title
     font-size: $font-scale-base
     white-space: nowrap
+    letter-spacing: 0.02em
+
+  &__actions
+    display: flex
+    align-items: center
+    gap: $space-xs
+    flex-shrink: 0
+
+  &__kbd
+    font-family: $font-code
+    font-size: 11px
+    line-height: 1
+    padding: 3px 6px
+    border-radius: $radius-sm
+    border: 1px solid rgba(255, 255, 255, 0.12)
+    color: $clr-text-disabled
 
   &__menu-btn
     display: none
     flex-direction: column
+    justify-content: center
     gap: 4px
+    width: 34px
+    height: 34px
+    padding: 0 7px
+    border: 1px solid transparent
+    border-radius: $radius-md
     background: none
-    border: none
     cursor: pointer
-    padding: $space-xs
+    transition: background $transition-fast, border-color $transition-fast
 
     span
       display: block
-      width: 20px
+      width: 100%
       height: 1.5px
       background: $clr-text
       border-radius: 1px
-      transition: all $transition-fast
+      transition: transform $transition-fast, opacity $transition-fast
 
+    &:hover
+      background: $acrylic-cyan-tint
+      border-color: rgba($clr-primary, 0.18)
+
+    &[aria-expanded="true"]
+      span:nth-child(1)
+        transform: translateY(5.5px) rotate(45deg)
+      span:nth-child(2)
+        opacity: 0
+      span:nth-child(3)
+        transform: translateY(-5.5px) rotate(-45deg)
+
+// ── Icon Button (搜索 / 特效开关) ──
+.pt-icon-btn
+  display: inline-flex
+  align-items: center
+  gap: $space-xs
+  height: 34px
+  padding: 0 $space-sm
+  border: 1px solid transparent
+  border-radius: $radius-md
+  background: transparent
+  color: $clr-text-secondary
+  cursor: pointer
+  transition: color $transition-fast, background $transition-fast, border-color $transition-fast
+
+  svg
+    width: 18px
+    height: 18px
+    flex-shrink: 0
+
+  &:hover
+    color: $clr-primary
+    background: $acrylic-cyan-tint
+    border-color: rgba($clr-primary, 0.18)
+
+  &[aria-pressed="false"]
+    color: $clr-text-disabled
+
+// ── Desktop Nav ──
 .pt-nav
   display: flex
   align-items: center
-  gap: $space-xs
+  gap: 2px
+  min-width: 0
+  overflow-x: auto
+  hide-scrollbar()
 
   &__link
+    position: relative
     display: inline-flex
     align-items: center
-    padding: $space-xs $space-sm
+    height: 34px
+    padding: 0 $space-sm
     border-radius: $radius-md
     font-size: $font-scale-sm
     color: $clr-text-secondary
     text-decoration: none
+    white-space: nowrap
     transition: color $transition-fast, background $transition-fast
 
     &:hover
@@ -73,10 +147,21 @@
       background: $acrylic-cyan-tint
       text-decoration: none
 
-    &.active
+    &.is-active
       color: $clr-primary
 
-// ── Mobile Nav ──
+      &::after
+        content: ""
+        position: absolute
+        left: $space-sm
+        right: $space-sm
+        bottom: 2px
+        height: 2px
+        border-radius: 2px
+        background: $clr-primary
+        box-shadow: 0 0 8px rgba($clr-primary, 0.6)
+
+// ── Mobile Nav Drawer ──
 .pt-mobile-nav
   display: none
   position: fixed
@@ -86,23 +171,34 @@
   bottom: 0
   z-index: $z-drawer
   acrylic-drawer()
-  padding: $space-xl
+  padding: $space-xl $space-lg
   flex-direction: column
-  gap: $space-sm
+  gap: $space-xs
+  overflow-y: auto
+
+  &[aria-hidden="false"]
+    display: flex
 
   &__link
-    display: block
+    display: flex
+    align-items: center
+    justify-content: space-between
     padding: $space-md
     font-size: $font-scale-md
     color: $clr-text
     text-decoration: none
     border-radius: $radius-md
+    border: 1px solid transparent
     transition: all $transition-fast
 
-    &:hover
+    &:hover,
+    &.is-active
       background: $acrylic-cyan-tint
+      border-color: rgba($clr-primary, 0.18)
       color: $clr-primary
       text-decoration: none
 
-  &[aria-hidden="false"]
-    display: flex
+  &__divider
+    height: 1px
+    margin: $space-md 0
+    background: rgba(255, 255, 255, 0.06)

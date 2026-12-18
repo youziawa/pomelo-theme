@@ -1,23 +1,24 @@
 // ===================================
 // Pomelo Theme — Category List
 // ===================================
-@import '_variables'
-@import '_acrylic'
+// 依赖 _variables / _mixins / _acrylic（由 style.styl 统一引入）
 
 .pt-category-list
   display: grid
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr))
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr))
   gap: $space-md
 
 .pt-category-card
   display: flex
   justify-content: space-between
   align-items: center
+  gap: $space-md
   padding: $space-md $space-lg
   border-radius: $radius-lg
   text-decoration: none
   acrylic-card()
-  transition: all $transition-fast
+  acrylic-edge-highlight()
+  transition: transform $transition-fast, box-shadow $transition-fast, border-color $transition-fast
 
   &:hover
     transform: translateY(-2px)
@@ -33,6 +34,7 @@
     font-weight: $font-wt-semibold
     color: $clr-text
     transition: color $transition-fast
+    text-ellipsis()
 
   &__count
     font-size: $font-scale-xs
@@ -41,3 +43,4 @@
     background: rgba(255, 255, 255, 0.05)
     padding: 1px $space-sm
     border-radius: $radius-sm
+    flex-shrink: 0

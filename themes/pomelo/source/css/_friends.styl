@@ -1,8 +1,7 @@
 // ===================================
 // Pomelo Theme — Friends Links
 // ===================================
-@import '_variables'
-@import '_acrylic'
+// 依赖 _variables / _mixins / _acrylic（由 style.styl 统一引入）
 
 .pt-friends-grid
   display: grid
@@ -28,25 +27,40 @@
     border-color: rgba($clr-primary, 0.2)
     text-decoration: none
 
+    .pt-friend-card__avatar
+      border-color: rgba($clr-primary, 0.45)
+
+    .pt-friend-card__name
+      color: $clr-primary
+
   &__avatar
     width: 48px
     height: 48px
     border-radius: 50%
     flex-shrink: 0
+    object-fit: cover
     border: 2px solid rgba(255, 255, 255, 0.06)
+    transition: border-color $transition-fast
+
+  &__body
+    min-width: 0
 
   &__name
     font-weight: $font-wt-semibold
     font-size: $font-scale-sm
     color: $clr-text
     transition: color $transition-fast
-
-    .pt-friend-card:hover &
-      color: $clr-primary
+    text-ellipsis()
 
   &__desc
     font-size: $font-scale-xs
     color: $clr-text-secondary
     margin-top: 2px
+    line-clamp(2)
+
+  &__url
+    margin-top: 4px
+    font-family: $font-code
+    font-size: 11px
+    color: $clr-text-disabled
     text-ellipsis()
-    max-width: 180px

@@ -1,11 +1,14 @@
-<div class="pt-widget pt-glass pt-glass--card pt-widget--recent">
-  <h3 class="pt-widget__title"><%= __('widget.recent_posts') %></h3>
+<div class="pt-widget pt-widget--recent pt-glass pt-glass--card">
+  <h3 class="pt-widget__title">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>
+    <%= __('widget.recent_posts') %>
+  </h3>
   <ul class="pt-widget__list">
-    <% site.posts.sort('date', -1).limit(5).each(function(post){ %>
+    <% site.posts.sort('date', -1).limit(5).each(function (post) { %>
       <li>
         <a href="<%= url_for(post.path) %>">
           <span class="pt-widget__post-title"><%= post.title %></span>
-          <time class="pt-text-xs" datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
+          <time class="pt-widget__date" datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'MM-DD') %></time>
         </a>
       </li>
     <% }) %>

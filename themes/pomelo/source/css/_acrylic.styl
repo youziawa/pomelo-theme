@@ -1,133 +1,149 @@
 // ===================================
 // Pomelo Theme — Acrylic Material System
 // ===================================
-@import '_variables'
+// 依赖 _variables（由 style.styl 统一引入，不要在本文件重复 @import）
+
+// ── Runtime-tunable surfaces ──
+// 构建期由 _config.yml 注入；运行时可被 html.pt-fx-off 与媒体查询覆盖，
+// 因此「关闭亚克力」「移动端降级」都不需要重写组件样式。
+:root
+  --pt-primary: $clr-primary
+  --pt-accent: $clr-accent
+  --pt-blur-card: $blur-card
+  --pt-blur-header: $blur-header
+  --pt-blur-drawer: $blur-drawer
+  --pt-blur-modal: $blur-modal
+  --pt-saturate: $saturate-acrylic
+  --pt-surface-card: rgba($acrylic-surface, $acrylic-card-opacity)
+  --pt-surface-header: rgba($acrylic-header-base, $acrylic-header-opacity)
+  --pt-surface-drawer: rgba($acrylic-header-base, $acrylic-drawer-opacity)
+  --pt-surface-modal: rgba($acrylic-modal-base, $acrylic-modal-opacity)
 
 // ── Core Acrylic Surface ──
-// Base mixin: all acrylic surfaces share this
-acrylic-base($blur = $blur-card, $opacity = 0.80, $bg = rgba(22, 22, 35, $opacity), $border = $acrylic-border)
-  background: $bg
-  backdrop-filter: blur($blur) saturate($saturate-acrylic)
-  -webkit-backdrop-filter: blur($blur) saturate($saturate-acrylic)
-  border: 1px solid $border
-
-// ── Acrylic Depth Tiers ──
+// 注意：Stylus 无法在 var() 内使用 {} 插值，因此各层级直接写出变量名。
 acrylic-card()
-  acrylic-base($blur-card, 0.80)
+  background: var(--pt-surface-card)
+  if $glass-enabled
+    backdrop-filter: blur(var(--pt-blur-card)) saturate(var(--pt-saturate))
+    -webkit-backdrop-filter: blur(var(--pt-blur-card)) saturate(var(--pt-saturate))
+  border: 1px solid $acrylic-border
   box-shadow: inset 0 1px 0 $acrylic-highlight-top, $shadow-card
 
-acrylic-card-interactive()
-  acrylic-card()
-  transition: transform $transition-base, box-shadow $transition-base, border-color $transition-base
-  &:hover
-    transform: translateY(-2px)
-    box-shadow: inset 0 1px 0 $acrylic-highlight-top, $shadow-card-hover
-    border-color: rgba($clr-primary, 0.15)
-
 acrylic-header()
-  acrylic-base($blur-header, 0.70, rgba(18, 18, 30, 0.70), $acrylic-border-header)
-  // Top edge lighter, bottom darker — glass thickness illusion
-  border-top: 1px solid $acrylic-border-header
+  background: var(--pt-surface-header)
+  if $glass-enabled
+    backdrop-filter: blur(var(--pt-blur-header)) saturate(var(--pt-saturate))
+    -webkit-backdrop-filter: blur(var(--pt-blur-header)) saturate(var(--pt-saturate))
+  border: 1px solid $acrylic-border-header
   border-bottom: 1px solid rgba(0, 0, 0, 0.25)
   box-shadow: $shadow-header
 
 acrylic-drawer()
-  acrylic-base($blur-drawer, 0.82, rgba(18, 18, 30, 0.82), $acrylic-border-header)
+  background: var(--pt-surface-drawer)
+  if $glass-enabled
+    backdrop-filter: blur(var(--pt-blur-drawer)) saturate(var(--pt-saturate))
+    -webkit-backdrop-filter: blur(var(--pt-blur-drawer)) saturate(var(--pt-saturate))
+  border: 1px solid $acrylic-border-header
   box-shadow: 0 0 48px rgba(0, 0, 0, 0.5)
 
 acrylic-modal()
-  acrylic-base($blur-modal, 0.88, rgba(8, 8, 15, 0.88), $acrylic-border-modal)
+  background: var(--pt-surface-modal)
+  if $glass-enabled
+    backdrop-filter: blur(var(--pt-blur-modal)) saturate(var(--pt-saturate))
+    -webkit-backdrop-filter: blur(var(--pt-blur-modal)) saturate(var(--pt-saturate))
+  border: 1px solid $acrylic-border-modal
   box-shadow: $shadow-modal
 
 // ── Acrylic Tinting (low-opacity color overlays) ──
-acrylic-tint-cyan()
+acrylic-tint($color = $acrylic-cyan-tint)
   position: relative
   &::before
     content: ""
     position: absolute
     inset: 0
-    background: $acrylic-cyan-tint
-    pointer-events: none
-    border-radius: inherit
-
-acrylic-tint-magenta()
-  position: relative
-  &::before
-    content: ""
-    position: absolute
-    inset: 0
-    background: $acrylic-magenta-tint
+    background: $color
     pointer-events: none
     border-radius: inherit
 
 acrylic-tint-terminal()
-  position: relative
-  &::before
-    content: ""
-    position: absolute
-    inset: 0
-    background: $acrylic-green-tint
-    pointer-events: none
-    border-radius: inherit
+  acrylic-tint($acrylic-green-tint)
 
 // ── Noise Texture Overlay ──
-// Uses inline SVG data URI for zero-network-request noise
+// 内联 SVG，零网络请求
 acrylic-noise()
-  &::after
-    content: ""
-    position: absolute
-    inset: 0
-    opacity: 0.03
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E")
-    background-repeat: repeat
-    pointer-events: none
-    border-radius: inherit
+  if $acrylic-noise
+    &::after
+      content: ""
+      position: absolute
+      inset: 0
+      opacity: 0.03
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E")
+      background-repeat: repeat
+      pointer-events: none
+      border-radius: inherit
 
 // ── Edge Highlight (top-light, bottom-dark glass illusion) ──
 acrylic-edge-highlight()
-  border-top: 1px solid rgba(255, 255, 255, 0.08)
-  border-left: 1px solid rgba(255, 255, 255, 0.05)
-  border-right: 1px solid rgba(255, 255, 255, 0.05)
-  border-bottom: 1px solid rgba(0, 0, 0, 0.3)
+  if $acrylic-edge
+    border-top: 1px solid rgba(255, 255, 255, 0.08)
+    border-left: 1px solid rgba(255, 255, 255, 0.05)
+    border-right: 1px solid rgba(255, 255, 255, 0.05)
+    border-bottom: 1px solid rgba(0, 0, 0, 0.3)
 
-// ── Full Acrylic Card (with noise + edge highlight) ──
-acrylic-card-full()
-  acrylic-card()
-  acrylic-edge-highlight()
+// ── Interactive Lift ──
+acrylic-interactive()
+  transition: transform $transition-base, box-shadow $transition-base, border-color $transition-base
+  &:hover
+    transform: translateY(-2px)
+    box-shadow: inset 0 1px 0 $acrylic-highlight-top, $shadow-card-hover
+    border-color: rgba($clr-primary, 0.2)
+
+// ── Public Glass Classes (模板里使用的 pt-glass--*) ──
+.pt-glass
   position: relative
+
+.pt-glass--card
+  acrylic-card()
+  border-radius: $radius-lg
+  acrylic-edge-highlight()
   acrylic-noise()
 
-// ── Acrylic Fallback (no backdrop-filter, for low-end devices) ──
-acrylic-fallback()
-  background: rgba(18, 18, 30, 0.92)
-  border: 1px solid $acrylic-border
+.pt-glass--header
+  acrylic-header()
 
-// Apply fallback when glassmorphism is disabled or device can't handle it
-.glass-disabled
-  .pt-glass
-    acrylic-fallback()
+.pt-glass--modal
+  acrylic-modal()
 
-// ── CRT Scanline Overlay ──
-crt-scanlines($opacity = 0.03)
-  position: relative
-  &::before
-    content: ""
-    position: absolute
-    inset: 0
-    pointer-events: none
-    z-index: $z-modal
-    background: repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 2px,
-      rgba(0, 0, 0, $opacity) 2px,
-      rgba(0, 0, 0, $opacity) 4px
-    )
-    border-radius: inherit
+.pt-glass--interactive
+  acrylic-interactive()
+
+// ── Effects Off (页头开关 / prefers-reduced-motion) ──
+html.pt-fx-off
+  --pt-surface-card: rgba($acrylic-surface, 0.94)
+  --pt-surface-header: rgba($acrylic-header-base, 0.96)
+  --pt-surface-drawer: rgba($acrylic-header-base, 0.96)
+  --pt-surface-modal: rgba($acrylic-modal-base, 0.97)
+
+  *,
+  *::before,
+  *::after
+    backdrop-filter: none !important
+    -webkit-backdrop-filter: none !important
+
+  .pt-ambient,
+  #pt-particles
+    display: none
+
+  body.has-grid
+    background-image: none
+
+  body.has-noise::after,
+  body.has-scanline::before
+    display: none
 
 // ── Grid Background ──
 grid-background($size = 40px, $opacity = 0.03)
   background-image:
-    linear-gradient(rgba(0, 255, 200, $opacity) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 255, 200, $opacity) 1px, transparent 1px)
+    linear-gradient(rgba($clr-primary, $opacity) 1px, transparent 1px),
+    linear-gradient(90deg, rgba($clr-primary, $opacity) 1px, transparent 1px)
   background-size: $size $size

@@ -53,12 +53,35 @@ friends:
 
 ```yaml
 sidebar:
-  position: right
+  position: right # left / right
   widgets:
+    - profile
     - github-status
     - recent-posts
     - tag-cloud
     - category-list
 ```
 
-在窄屏下，侧边栏会自动排到内容下方，不会挤压文章和相册网格。页面保持一列时，图片卡片也会随可用宽度调整展示面积。
+`profile` 是资料卡：头像、昵称、简介、文章 / 分类 / 标签数量与社交链接，内容来自 `profile` 配置：
+
+```yaml
+profile:
+  enable: true
+  name: Pomelo
+  bio: Code & Anime & Cyberpunk
+  links:
+    github: https://github.com/youziawa
+    email: ""
+```
+
+`sidebar.position` 决定侧边栏在左还是在右；桌面端侧边栏会随页面吸顶，窄屏下自动排到内容下方，不会挤压文章和相册网格。页面保持一列时，图片卡片也会随可用宽度调整展示面积。
+
+## 文章页目录
+
+文章页右侧是吸顶目录，会随阅读进度高亮当前章节；窄屏下目录会折叠到正文顶部，点开即可查看。目录由文章标题自动生成，无需额外配置：
+
+```yaml
+post:
+  toc: true
+  related_posts: true # 文章底部按共同标签与分类推荐相关文章
+```

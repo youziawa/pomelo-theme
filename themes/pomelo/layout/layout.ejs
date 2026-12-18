@@ -3,19 +3,63 @@
 <head>
   <%- partial('_partial/head', { page: page, config: config, theme: theme }) %>
 </head>
-<body class="<%= theme.effects ? (theme.effects.grid_lines ? 'has-grid' : '') : '' %> <%= theme.effects && theme.effects.noise_bg ? 'has-noise' : '' %> <%= theme.effects && theme.effects.scanline ? 'has-scanline' : '' %>">
-  <div class="pt-site">
-    <%- partial('_partial/header', { config: config, theme: theme }) %>
+<%
+  const fx = theme.effects || {}
+  const bodyClasses = [
+    fx.grid_lines ? 'has-grid' : '',
+    fx.noise_bg ? 'has-noise' : '',
+    fx.scanline ? 'has-scanline' : '',
+    (theme.code_highlight && theme.code_highlight.line_number === false) ? 'pt-no-line-number' : ''
+  ].filter(Boolean).join(' ')
+%>
+<body class="<%= bodyClasses %>">
+  <!-- 页面切换遮罩：进入时淡出、离开时淡入，避免切换页面时闪白 -->
+  <div class="pt-page-veil" aria-hidden="true"></div>
 
-    <main class="pt-main">
+  <a class="pt-skip-link" href="#pt-main"><%= __('skip_to_content') %></a>
+
+  <% if (fx.ambient !== false) { %>
+    <div class="pt-ambient" aria-hidden="true">
+      <span class="pt-ambient__blob pt-ambient__blob--primary"></span>
+      <span class="pt-ambient__blob pt-ambient__blob--accent"></span>
+      <span class="pt-ambient__blob pt-ambient__blob--violet"></span>
+    </div>
+  <% } %>
+
+  <div class="pt-site">
+    <%- partial('_partial/header', { config: config, theme: theme, page: page }) %>
+
+    <main class="pt-main" id="pt-main">
       <%- body %>
     </main>
 
     <%- partial('_partial/footer', { config: config, theme: theme }) %>
   </div>
 
-  <!-- Theme JS -->
+  <% if (theme.search && theme.search.enable !== false) { %>
+    <%- partial('_partial/search-modal', { theme: theme }) %>
+  <% } %>
+
+  <script type="application/json" id="pt-i18n"><%- JSON.stringify({
+    copy: __('code_copy'),
+    copied: __('code_copied'),
+    collapse: __('code_collapse'),
+    expand: __('code_expand'),
+    searchLoading: __('search_loading'),
+    searchError: __('search_error'),
+    searchNoResults: __('search_no_results'),
+    effectsOn: __('effects_on'),
+    effectsOff: __('effects_off'),
+    runtime: __('runtime'),
+    backToTop: __('back_to_top'),
+    loading: __('loading'),
+    loadFailed: __('load_failed')
+  }) %></script>
+
   <%- js('js/main') %>
+  <% if (theme.search && theme.search.enable !== false) { %><%- js('js/search') %><% } %>
+  <%- js('js/gallery') %>
+  <%- js('js/github-status') %>
 
   <%- partial('_partial/after_body', { config: config, theme: theme }) %>
 </body>

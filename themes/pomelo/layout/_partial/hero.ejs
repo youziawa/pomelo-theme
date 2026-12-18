@@ -1,0 +1,70 @@
+<%
+  const hero = theme.hero || {}
+  const profile = theme.profile || {}
+  const lines = (hero.lines && hero.lines.length) ? hero.lines : [config.subtitle || config.description || '']
+  const typed = !(theme.effects && theme.effects.typing_effect === false)
+  const terminalLines = (hero.terminal && hero.terminal.length) ? hero.terminal : [
+    { type: 'cmd', text: 'whoami' },
+    { type: 'out', text: (profile.name || config.author || config.title) + (config.subtitle ? ' · ' + config.subtitle : '') },
+    { type: 'cmd', text: 'ls ~/posts' },
+    { type: 'out', text: site.posts.length + ' posts · ' + site.categories.length + ' categories · ' + site.tags.length + ' tags' },
+    { type: 'cmd', text: '' }
+  ]
+%>
+<section class="pt-hero pt-glass pt-glass--card">
+  <div class="pt-hero__main">
+    <% if (hero.eyebrow) { %>
+      <p class="pt-hero__eyebrow"><%= hero.eyebrow %></p>
+    <% } %>
+
+    <h1 class="pt-hero__title"><%= hero.title || config.title %></h1>
+
+    <p class="pt-hero__typed<%= typed ? '' : ' is-static' %>" id="pt-typed"><%= lines[0] %></p>
+    <script type="application/json" id="pt-hero-lines"><%- JSON.stringify(lines) %></script>
+
+    <div class="pt-hero__stats">
+      <a class="pt-hero__stat" href="<%= url_for('/archives/') %>">
+        <strong><%= site.posts.length %></strong>
+        <span><%= __('posts_count') %></span>
+      </a>
+      <a class="pt-hero__stat" href="<%= url_for('/categories/') %>">
+        <strong><%= site.categories.length %></strong>
+        <span><%= __('categories_count') %></span>
+      </a>
+      <a class="pt-hero__stat" href="<%= url_for('/tags/') %>">
+        <strong><%= site.tags.length %></strong>
+        <span><%= __('tags_count') %></span>
+      </a>
+    </div>
+
+    <div class="pt-hero__actions">
+      <a class="pt-hero__btn pt-hero__btn--primary" href="<%= url_for(hero.primary_url || '/archives/') %>">
+        <span><%= hero.primary_label || __('hero_primary') %></span>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+      </a>
+
+      <% if (hero.secondary_url) { %>
+        <a class="pt-hero__btn pt-hero__btn--ghost" href="<%= hero.secondary_url %>" target="_blank" rel="noopener">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.46-1.19-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+          <span><%= hero.secondary_label || 'GitHub' %></span>
+        </a>
+      <% } %>
+    </div>
+  </div>
+
+  <div class="pt-hero__terminal" aria-hidden="true">
+    <div class="pt-hero__terminal-bar">
+      <i></i><i></i><i></i>
+      <span><%= (hero.terminal_title || config.title) %></span>
+    </div>
+    <div class="pt-hero__terminal-body">
+      <% terminalLines.forEach(function (line) { %>
+        <% if (line.type === 'cmd') { %>
+          <p class="pt-hero__terminal-line pt-hero__terminal-line--cmd"><span class="pt-hero__prompt">❯</span><%= line.text %><% if (!line.text) { %><span class="pt-hero__cursor"></span><% } %></p>
+        <% } else { %>
+          <p class="pt-hero__terminal-line"><%= line.text %></p>
+        <% } %>
+      <% }) %>
+    </div>
+  </div>
+</section>

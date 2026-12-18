@@ -1,39 +1,37 @@
 // ===================================
 // Pomelo Theme — Code Block (Terminal Style)
 // ===================================
-@import '_variables'
-@import '_acrylic'
+// 依赖 _variables / _mixins / _acrylic（由 style.styl 统一引入）
+//
+// 两种形态：
+//   1. 无 JS：外壳自带三色点顶栏，内容区横向滚动
+//   2. JS 增强（.pt-code）：独立工具栏（语言标识 / 复制 / 折叠）+ 独立滚动区，
+//      工具栏不会随横向滚动移走
 
-// Outer container mixin (shared by both simple pre and .highlight)
 code-block-shell()
   position: relative
-  margin: $space-md 0 0
-  padding-top: 28px
+  margin: $space-lg 0
   border-radius: $radius-lg
-  overflow-x: auto
-  overflow-y: hidden
+  overflow: hidden
   acrylic-card()
   acrylic-tint-terminal()
   acrylic-edge-highlight()
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05)
 
-  &::after
+  // 无 JS 时的顶栏（三色点）
+  &::before
     content: ""
-    position: absolute
-    top: 0
-    left: 0
-    right: 0
-    height: 28px
-    background: rgba(8, 8, 15, 0.5)
+    display: block
+    height: 32px
+    background-color: rgba($clr-bg, 0.55)
     background-image:
-      radial-gradient(circle, #FF5F57 6px, transparent 6px),
-      radial-gradient(circle, #FEBC2E 6px, transparent 6px),
-      radial-gradient(circle, #28C840 6px, transparent 6px)
-    background-size: 12px 12px
-    background-position: 8px center, 28px center, 48px center
+      radial-gradient(circle, #FF5F57 5px, transparent 5px),
+      radial-gradient(circle, #FEBC2E 5px, transparent 5px),
+      radial-gradient(circle, #28C840 5px, transparent 5px)
+    background-size: 10px 10px
+    background-position: 12px center, 30px center, 48px center
     background-repeat: no-repeat
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05)
 
-// Code text styling
 code-block-text()
   font-family: $font-code
   font-size: 14px
@@ -41,44 +39,26 @@ code-block-text()
   color: $clr-text
   background: transparent
   white-space: pre
+  tab-size: 2
 
 // ── Simple code blocks (no language / no line numbers) ──
 .pt-post__content > pre
   code-block-shell()
+  overflow-x: auto
 
   > code
     display: block
-    position: relative
-    z-index: 1
-    padding: $space-md $space-lg $space-xs
+    padding: $space-md $space-lg
     code-block-text()
 
-// ── Highlighted code blocks (with language → line numbers) ──
+// ── Highlighted code blocks (Hexo highlight.js 输出) ──
 .pt-post__content .highlight
   code-block-shell()
 
-  .code-lang
-    position: absolute
-    top: -1px
-    right: $space-lg
-    font-size: 11px
-    font-family: $font-code
-    color: $clr-primary
-    background: rgba(0, 255, 200, 0.08)
-    border: 1px solid rgba(0, 255, 200, 0.2)
-    border-top: none
-    border-radius: 0 0 $radius-sm $radius-sm
-    padding: 2px $space-sm
-    z-index: 2
-    letter-spacing: 0.5px
-    text-transform: uppercase
-
   table
-    position: relative
-    z-index: 1
+    width: 100%
     margin: 0
     border-collapse: collapse
-    width: 100%
 
   td
     padding: 0
@@ -96,7 +76,7 @@ code-block-text()
 
     pre
       margin: 0
-      padding: $space-md 0 $space-sm
+      padding: $space-md 0
       code-block-text()
 
   .code
@@ -104,94 +84,114 @@ code-block-text()
 
     pre, code
       margin: 0
-      padding: $space-md $space-lg $space-sm
+      padding: $space-md $space-lg
       code-block-text()
 
-// Copy button
-.code-copy-btn
-  position: absolute
-  top: 2px
-  right: 48px
-  height: 24px
-  padding: 0 $space-sm
-  font-size: 11px
-  line-height: 1
-  color: $clr-text-secondary
-  background: rgba(255, 255, 255, 0.06)
-  border: 1px solid rgba(255, 255, 255, 0.08)
-  border-radius: $radius-sm
-  cursor: pointer
-  opacity: 0.72
-  transition: all $transition-fast
-  z-index: 1
-  font-family: $font-body
+// 关闭行号
+body.pt-no-line-number
+  .pt-post__content .highlight .gutter
+    display: none
 
-  .highlight:hover &,
-  .pt-post__content > pre:hover &
-    opacity: 1
+// ── JS 增强形态 ──
+.pt-code
+  overflow: hidden
 
-  &:hover
-    background: rgba(255, 255, 255, 0.12)
-    color: $clr-text
+  &::before
+    display: none
 
-  &.copied
+  &__bar
+    display: flex
+    align-items: center
+    gap: $space-sm
+    height: 36px
+    padding: 0 $space-sm 0 $space-md
+    background: rgba($clr-bg, 0.55)
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05)
+
+  &__dots
+    display: flex
+    gap: 6px
+
+    i
+      width: 10px
+      height: 10px
+      border-radius: 50%
+
+      &:nth-child(1)
+        background: #FF5F57
+      &:nth-child(2)
+        background: #FEBC2E
+      &:nth-child(3)
+        background: #28C840
+
+  &__lang
+    margin-left: $space-xs
+    font-family: $font-code
+    font-size: 11px
+    letter-spacing: 0.08em
+    text-transform: uppercase
     color: $clr-primary
-    border-color: rgba(0, 255, 200, 0.3)
-    background: rgba(0, 255, 200, 0.1)
+    opacity: 0.85
 
-.code-collapse-btn
-  position: absolute
-  top: 2px
-  right: $space-md
-  display: flex
-  align-items: center
-  justify-content: center
-  width: 24px
-  height: 24px
-  padding: 0
-  border: 1px solid rgba(255, 255, 255, 0.08)
-  border-radius: $radius-sm
-  color: $clr-text-secondary
-  background: rgba(255, 255, 255, 0.06)
-  cursor: pointer
-  opacity: 0.72
-  transition: background $transition-fast, border-color $transition-fast, color $transition-fast, transform $transition-fast, opacity $transition-fast
-  z-index: 1
+  &__spacer
+    flex: 1
 
-  svg
-    width: 15px
-    height: 15px
+  &__btn
+    display: inline-flex
+    align-items: center
+    gap: 4px
+    height: 24px
+    padding: 0 $space-sm
+    border-radius: $radius-sm
+    border: 1px solid rgba(255, 255, 255, 0.08)
+    background: rgba(255, 255, 255, 0.04)
+    color: $clr-text-secondary
+    font-family: $font-body
+    font-size: 11px
+    line-height: 1
+    cursor: pointer
+    transition: color $transition-fast, background $transition-fast, border-color $transition-fast
 
-  .highlight:hover &,
-  .pt-post__content > pre:hover &
-    opacity: 1
+    svg
+      width: 14px
+      height: 14px
+      transition: transform $transition-fast
 
-  &:hover,
-  &:focus-visible
-    border-color: rgba($clr-primary, 0.35)
-    background: rgba($clr-primary, 0.1)
-    color: $clr-primary
-    outline: none
+    &:hover,
+    &:focus-visible
+      color: $clr-primary
+      border-color: rgba($clr-primary, 0.35)
+      background: rgba($clr-primary, 0.08)
+      outline: none
+
+    &.is-copied
+      color: $clr-primary
+      border-color: rgba($clr-primary, 0.4)
+
+    &--collapse.is-collapsed svg
+      transform: rotate(-90deg)
+
+  &__body
+    overflow-x: auto
+    neon-scrollbar($clr-primary)
+
+    > code
+      display: block
+      padding: $space-md $space-lg
+      code-block-text()
 
   &.is-collapsed
-    transform: rotate(-90deg)
+    .pt-code__body
+      display: none
 
-.pt-post__content .highlight.is-collapsed table,
-.pt-post__content > pre.is-collapsed > code
-  display: none
-
-.pt-post__content .highlight.is-collapsed,
-.pt-post__content > pre.is-collapsed
-  min-height: 28px
-
-// Inline code in content
+// ── Inline code in content ──
 .pt-post__content
   code:not(pre code)
     font-family: $font-code
     font-size: 0.875em
     padding: 0.15em 0.5em
     border-radius: $radius-sm
-    background: rgba(0, 255, 200, 0.08)
+    background: rgba($clr-primary, 0.08)
     color: $clr-primary
     font-feature-settings: "liga" 1
-    border: 1px solid rgba(0, 255, 200, 0.1)
+    border: 1px solid rgba($clr-primary, 0.1)

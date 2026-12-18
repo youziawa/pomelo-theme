@@ -1,0 +1,118 @@
+# ── ナビゲーション・共通 ──
+home: ホーム
+archives: アーカイブ
+categories: カテゴリー
+tags: タグ
+friends: リンク
+about: 概要
+gallery: ギャラリー
+search: 検索
+prev: 前へ
+next: 次へ
+skip_to_content: 本文へスキップ
+toggle_menu: メニューを開く
+toggle_effects: エフェクトを切り替え
+effects_on: エフェクト ON
+effects_off: エフェクト OFF
+
+menu:
+  Home: ホーム
+  Archives: アーカイブ
+  Categories: カテゴリー
+  Tags: タグ
+  Friends: リンク
+  Gallery: ギャラリー
+  About: 概要
+  Search: 検索
+
+# ── ホーム ──
+hero_primary: 読み始める
+posts_count: 記事
+categories_count: カテゴリー
+tags_count: タグ
+no_posts: 記事がまだありません
+no_friends: リンクがまだありません
+uncategorized: 未分類
+
+# ── 記事 ──
+toc: 目次
+copyright: 著作権
+author: 作者
+permalink: パーマリンク
+license: ライセンス
+words: 文字
+min_read: 約 %d 分で読めます
+updated: 更新
+posted: 投稿
+read_more: 続きを読む
+related_posts: 関連記事
+previous_post: 前の記事
+next_post: 次の記事
+comments: コメント
+back_to_top: トップへ戻る
+
+# ── コードブロック ──
+code_copy: コピー
+code_copied: コピーしました
+code_collapse: コードを折りたたむ
+code_expand: コードを展開する
+
+# ── 検索 ──
+search_placeholder: タイトル・本文・タグを検索
+search_no_results: 該当する記事がありません
+search_loading: インデックスを読み込み中…
+search_error: インデックスの読み込みに失敗しました
+search_hint_move: 移動
+search_hint_open: 開く
+search_hint_close: 閉じる
+
+# ── ステータス ──
+loading: 読み込み中
+load_failed: 読み込みに失敗しました
+runtime: 稼働中
+
+# ── 404 ──
+page_not_found: ページが見つかりません
+page_not_found_hint: お探しのページは虚空に消えてしまいました。
+back_to_home: ホームに戻る
+
+# ── ウィジェット ──
+github:
+  placeholder: GitHub ユーザー名を設定すると状態を表示します
+  repos: リポジトリ
+  followers: フォロワー
+  following: フォロー中
+  gists: Gist
+
+widget:
+  recent_posts: 最新記事
+  tag_cloud: タグクラウド
+  categories: カテゴリー
+  github: GitHub ステータス
+
+comment: コメント
+
+# ── ギャラリー ──
+gallery_collection: 画像コレクション
+gallery_subtitle: カテゴリー・キーワード・全画面プレビューで、見返したい光を記録します。
+gallery_image_count: 全 %d 枚
+gallery_images: 枚
+gallery_controls: ギャラリーの絞り込みと検索
+gallery_categories: 画像カテゴリー
+gallery_all: すべて
+gallery_search: 画像を検索
+gallery_search_placeholder: タイトル・場所・カテゴリーを検索
+gallery_showing_all: "%d 枚を収録"
+gallery_showing_filtered: 絞り込み結果
+gallery_uncategorized: 未分類
+gallery_untitled: 無題の画像
+gallery_no_results: 該当する画像がありません
+gallery_empty_title: ギャラリーを準備中です
+gallery_empty_description: テーマ設定の gallery.images に画像を追加すると、コレクションが始まります。
+gallery_preview: 画像プレビュー
+gallery_close: プレビューを閉じる
+gallery_previous: 前の画像
+gallery_next: 次の画像
+gallery_open_original: 元画像を開く
+gallery_copy_link: 画像リンクをコピー
+gallery_copied: コピーしました

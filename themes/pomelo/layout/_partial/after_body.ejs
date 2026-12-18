@@ -1,6 +1,12 @@
 <!-- Custom JS injection -->
-<%- theme.custom?.js || '' %>
+<% if (theme.custom && theme.custom.js) { %>
+  <% if (/^\s*<script/i.test(theme.custom.js)) { %>
+    <%- theme.custom.js %>
+  <% } else { %>
+    <script src="<%= url_for(theme.custom.js) %>"></script>
+  <% } %>
+<% } %>
 
 <% if (theme.effects && theme.effects.particles) { %>
-<script src="<%= url_for('/js/particles.js') %>"></script>
+  <script src="<%= url_for('/js/particles.js') %>" defer></script>
 <% } %>

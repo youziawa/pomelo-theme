@@ -1,0 +1,46 @@
+// ===================================
+// Pomelo Theme — Ambient Glow
+// ===================================
+// 纯 CSS 径向渐变光斑：给亚克力提供「可模糊的内容」，不用 filter，移动端也负担得起。
+
+.pt-ambient
+  position: fixed
+  inset: 0
+  z-index: -2
+  overflow: hidden
+  pointer-events: none
+
+  &__blob
+    position: absolute
+    border-radius: 50%
+    animation: ptDrift 26s ease-in-out infinite alternate
+    will-change: transform
+
+    &--primary
+      width: min(62vw, 760px)
+      height: min(62vw, 760px)
+      top: -20%
+      left: -12%
+      background: radial-gradient(circle, rgba($clr-primary, 0.20) 0%, rgba($clr-primary, 0) 68%)
+
+    &--accent
+      width: min(56vw, 680px)
+      height: min(56vw, 680px)
+      right: -14%
+      bottom: -22%
+      background: radial-gradient(circle, rgba($clr-accent, 0.18) 0%, rgba($clr-accent, 0) 68%)
+      animation-duration: 32s
+      animation-delay: -9s
+
+    &--violet
+      width: min(46vw, 540px)
+      height: min(46vw, 540px)
+      top: 28%
+      left: 36%
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.15) 0%, rgba(124, 58, 237, 0) 70%)
+      animation-duration: 38s
+      animation-delay: -16s
+
+@media (prefers-reduced-motion: reduce)
+  .pt-ambient__blob
+    animation: none

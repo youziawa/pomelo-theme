@@ -1,7 +1,7 @@
 // ===================================
 // Pomelo Theme — Typography System
 // ===================================
-@import '_variables'
+// 依赖 _variables / _mixins（由 style.styl 统一引入）
 
 // ── Type Scale Classes ──
 .pt-text-xs
@@ -23,9 +23,23 @@
 .pt-text-xl
   font-size: $font-scale-xl
 
+.pt-visually-hidden
+  sr-only()
+
 // ── Article Content Typography ──
 .pt-post__content
   content-width()
+  overflow-wrap: break-word
+
+  > :first-child
+    margin-top: 0
+
+  > :last-child
+    margin-bottom: 0
+
+  h1, h2, h3, h4, h5, h6
+    scroll-margin-top: "calc(%s + %s)" % ($header-height $space-lg)
+    color: $clr-text
 
   h1
     font-size: $font-scale-lg
@@ -35,12 +49,20 @@
 
   h2
     font-size: $font-scale-md
-    margin: $space-lg 0 $space-md
+    margin: $space-xl 0 $space-md
+    padding-left: $space-sm
+    border-left: 3px solid rgba($clr-primary, 0.6)
 
   h3
     font-size: $font-scale-base
     font-weight: $font-wt-semibold
     margin: $space-lg 0 $space-sm
+
+  h4, h5, h6
+    font-size: $font-scale-sm
+    font-weight: $font-wt-semibold
+    margin: $space-lg 0 $space-sm
+    color: $clr-text-secondary
 
   p
     margin-bottom: 1em
@@ -60,6 +82,9 @@
   li
     margin-bottom: $space-xs
 
+    &::marker
+      color: rgba($clr-primary, 0.6)
+
   strong
     font-weight: $font-wt-semibold
     color: $clr-text
@@ -70,23 +95,43 @@
   del
     color: $clr-text-secondary
 
-  // Inline links within post content
+  // 行内链接
   a
     color: $clr-primary
     text-decoration: underline
-    text-decoration-color: rgba(0, 255, 200, 0.3)
+    text-decoration-color: rgba($clr-primary, 0.3)
     text-underline-offset: 3px
     &:hover
       text-decoration-color: $clr-primary
       color: $clr-primary
 
-  // Images in posts
+  // 图片
   img
     display: block
     margin: $space-lg auto
     border-radius: $radius-md
+    border: 1px solid rgba(255, 255, 255, 0.06)
 
-  // Keyboard shortcuts
+  // 表格：窄屏可横向滚动
+  table
+    display: block
+    overflow-x: auto
+    border-collapse: collapse
+    font-size: $font-scale-sm
+
+    th
+      background: rgba($clr-primary, 0.06)
+      white-space: nowrap
+
+    td
+      vertical-align: top
+
+  // 任务列表
+  input[type="checkbox"]
+    accent-color: $clr-primary
+    margin-right: $space-xs
+
+  // 键盘快捷键
   kbd
     font-family: $font-code
     font-size: 0.85em
@@ -96,7 +141,14 @@
     border-radius: $radius-sm
     border-bottom-width: 2px
 
-  // Footnotes
+  // 脚注
+  .footnotes
+    margin-top: $space-2xl
+    padding-top: $space-lg
+    border-top: 1px solid rgba(255, 255, 255, 0.06)
+    font-size: $font-scale-sm
+    color: $clr-text-secondary
+
   .footnote
     font-size: $font-scale-sm
     color: $clr-text-secondary

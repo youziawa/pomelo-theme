@@ -1,117 +1,161 @@
 // ===================================
 // Pomelo Theme — Responsive (imported LAST to override all)
 // ===================================
-@import '_variables'
+// 依赖 _variables / _mixins（由 style.styl 统一引入）
 
-// ▼ Narrow (≤1024px): sidebar drops below, cards fill viewport
-@media (max-width: 1024px)
+// ▼ Narrow (≤1024px)：侧栏落到内容下方，文章页目录改用内嵌折叠
+@media (max-width: $bp-desktop)
   .pt-main
-    width: 100% !important
-    max-width: 100% !important
-    padding-left: 0 !important
-    padding-right: 0 !important
-
-  .pt-header__inner,
-  .pt-footer__inner
-    padding-left: $space-md !important
-    padding-right: $space-md !important
-
-  .pt-layout
-    grid-template-columns: 1fr !important
-    gap: $space-lg
-    width: 100%
-    max-width: none
-    margin-left: 0
-    margin-right: 0
     padding-left: $space-md
     padding-right: $space-md
 
+  .pt-layout,
   .pt-layout--right-sidebar,
-  .pt-layout--left-sidebar
-    grid-template-columns: 1fr !important
-
-  .pt-layout__content
-    max-width: none !important
-    width: 100% !important
-    min-width: 0
-
-  .pt-card-grid
-    width: 100% !important
-    max-width: none !important
+  .pt-layout--left-sidebar,
+  .pt-layout--post
     grid-template-columns: minmax(0, 1fr)
+    gap: $space-lg
 
-  .pt-post-card
-    width: 100% !important
-    max-width: none !important
-    min-width: 0 !important
-    box-sizing: border-box
+  .pt-layout--left-sidebar .pt-layout__sidebar
+    order: 0
 
-  .pt-layout__sidebar
-    width: 100% !important
-    max-width: 100% !important
+  .pt-layout__sidebar,
+  .pt-layout--post .pt-layout__sidebar
+    width: 100%
+    max-width: 100%
+    position: static
+    max-height: none
+    overflow: visible
     display: grid
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr))
     gap: $space-md
 
-// ▼ Tablet (≤768px): tighter spacing, mobile header
+  // 文章页：隐藏侧边栏目录，改用文章内嵌目录
+  .pt-layout--post .pt-layout__sidebar
+    display: none
+
+  .pt-toc--inline
+    display: block
+
+  .pt-hero
+    grid-template-columns: minmax(0, 1fr)
+
+  .pt-hero__terminal
+    display: none
+
+  .pt-post-card--featured
+    .pt-post-card__link
+      flex-direction: column
+
+    .pt-post-card__cover
+      width: 100%
+      aspect-ratio: 16 / 9
+      min-height: 0
+
+// ▼ Tablet (≤768px)：单列卡片、收起导航、亚克力降级
 +mq-tablet()
+  :root
+    --pt-blur-card: 10px
+    --pt-blur-header: 16px
+    --pt-blur-drawer: 18px
+    --pt-blur-modal: 20px
+    --pt-saturate: 115%
+
   .pt-main
     padding-top: "calc(%s + %s)" % ($header-height $space-lg)
 
-  .pt-layout
-    gap: $space-lg
-    padding-left: $space-md
-    padding-right: $space-md
-
-  .pt-layout__sidebar
-    grid-template-columns: 1fr
-
-  // Header
   .pt-nav
     display: none
 
   .pt-header__menu-btn
     display: flex
 
-// ▼ Mobile (≤640px): minimal
+  .pt-header__kbd
+    display: none
+
+  .pt-card-grid,
+  .pt-related .pt-card-grid
+    grid-template-columns: minmax(0, 1fr)
+
+  .pt-layout__sidebar
+    grid-template-columns: minmax(0, 1fr)
+
+  .pt-hero
+    padding: $space-xl $space-lg
+
+    &__stats
+      gap: $space-lg
+
+  .pt-article
+    padding: $space-lg
+
+  .pt-post__nav
+    grid-template-columns: minmax(0, 1fr)
+
+    &-prev,
+    &-next
+      grid-column: 1
+
+    &-next
+      text-align: left
+
+    &-next &-label
+      justify-content: flex-start
+
+// ▼ Mobile (≤640px)：更紧凑的间距与字号
 +mq-mobile()
   .pt-main
-    padding-top: "calc(%s + %s)" % ($header-height $space-md)
-    padding-left: 0 !important
-    padding-right: 0 !important
+    padding: "calc(%s + %s)" % ($header-height $space-md) $space-sm $space-2xl
 
   .pt-header__inner,
   .pt-footer__inner
-    padding-left: $space-sm !important
-    padding-right: $space-sm !important
+    padding-left: $space-md
+    padding-right: $space-md
+
+  .pt-hero
+    padding: $space-lg $space-md
+    margin-bottom: $space-lg
+
+    &__title
+      font-size: 1.75rem
+
+    &__typed
+      font-size: $font-scale-sm
+
+  .pt-article
+    padding: $space-md
+    border-radius: $radius-lg
+
+  .pt-post__header
+    margin-bottom: $space-lg
+
+  .pt-post__cover
+    aspect-ratio: 16 / 9
+    margin-bottom: $space-lg
 
   .pt-post-card
-    border-radius: $radius-lg !important
-
-    &__cover
-      height: 180px
-
     &__body
       padding: $space-md
 
-    &--text
-      min-height: 220px
-
-      .pt-post-card__title
-        font-size: $font-scale-md
-        margin: $space-md 0
-
-  .pt-page-header__title
-    font-size: $font-scale-md
-
-  .pt-layout
-    gap: $space-md
-    padding-left: $space-sm
-    padding-right: $space-sm
+    &--text .pt-post-card__body,
+    &--featured .pt-post-card__body
+      padding: $space-lg
 
   .pt-card-grid
     gap: $space-md
 
+  .pt-page-header__title
+    font-size: $font-scale-md
+
+  .pt-search
+    padding: $space-md
+
+  .pt-lightbox
+    padding: $space-lg $space-md
+
 @media (max-width: 420px)
-  .pt-post-card__cover
-    height: 160px
+  .pt-hero__stats
+    gap: $space-md
+
+  .pt-post__meta
+    font-size: 11px

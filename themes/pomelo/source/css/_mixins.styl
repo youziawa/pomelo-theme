@@ -1,7 +1,7 @@
 // ===================================
 // Pomelo Theme — Mixins
 // ===================================
-@import '_variables'
+// 依赖 _variables（由 style.styl 统一引入）
 
 // ── Media Queries ──
 mq-mobile()
@@ -12,16 +12,8 @@ mq-tablet()
   @media (max-width: $bp-tablet)
     {block}
 
-mq-tablet-up()
-  @media (min-width: $bp-tablet + 1)
-    {block}
-
 mq-desktop()
-  @media (min-width: $bp-desktop)
-    {block}
-
-mq-wide()
-  @media (min-width: $bp-wide)
+  @media (min-width: $bp-desktop + 1)
     {block}
 
 // ── Container ──
@@ -52,26 +44,26 @@ text-ellipsis()
   text-overflow: ellipsis
   white-space: nowrap
 
+// 多行截断
+line-clamp($lines = 2)
+  display: -webkit-box
+  -webkit-line-clamp: $lines
+  -webkit-box-orient: vertical
+  overflow: hidden
+
 // ── Neon Glow Text ──
 neon-text($color = $clr-primary)
-  text-shadow: 0 0 7px rgba($color, 0.5), 0 0 20px rgba($color, 0.2)
+  if $neon-enabled
+    text-shadow: 0 0 7px rgba($color, 0.5), 0 0 20px rgba($color, 0.2)
 
 neon-text-strong($color = $clr-primary)
-  text-shadow: 0 0 10px rgba($color, 0.6), 0 0 40px rgba($color, 0.3), 0 0 80px rgba($color, 0.1)
-
-// ── Neon Border ──
-neon-border($color = $clr-primary, $intensity = 'md')
-  if $intensity == 'sm'
-    box-shadow: 0 0 4px rgba($color, 0.3), inset 0 0 4px rgba($color, 0.1)
-  else if $intensity == 'md'
-    box-shadow: 0 0 8px rgba($color, 0.35), 0 0 30px rgba($color, 0.1)
-  else
-    box-shadow: 0 0 15px rgba($color, 0.4), 0 0 50px rgba($color, 0.2), 0 0 100px rgba($color, 0.05)
+  if $neon-enabled
+    text-shadow: 0 0 10px rgba($color, 0.55), 0 0 40px rgba($color, 0.28), 0 0 80px rgba($color, 0.12)
 
 // ── Focus Ring ──
 focus-ring($color = $clr-primary)
   outline: none
-  box-shadow: 0 0 0 2px rgba($color, 0.4)
+  box-shadow: 0 0 0 2px rgba($color, 0.45)
 
 // ── Hide Scrollbar ──
 hide-scrollbar()
@@ -83,13 +75,13 @@ hide-scrollbar()
 // ── Custom Scrollbar (Neon) ──
 neon-scrollbar($thumb-color = $clr-primary)
   &::-webkit-scrollbar
-    width: 4px
-    height: 4px
+    width: 6px
+    height: 6px
   &::-webkit-scrollbar-track
     background: transparent
   &::-webkit-scrollbar-thumb
     background: rgba($thumb-color, 0.3)
-    border-radius: 2px
+    border-radius: 3px
     &:hover
       background: rgba($thumb-color, 0.6)
 
@@ -104,3 +96,11 @@ sr-only()
   clip: rect(0, 0, 0, 0)
   white-space: nowrap
   border: 0
+
+// ── Card Shell (面板通用外观) ──
+panel()
+  border-radius: $radius-lg
+  acrylic-card()
+  acrylic-edge-highlight()
+  position: relative
+  acrylic-noise()

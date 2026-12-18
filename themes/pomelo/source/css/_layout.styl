@@ -1,8 +1,7 @@
 // ===================================
 // Pomelo Theme — Layout System
 // ===================================
-@import '_variables'
-@import '_acrylic'
+// 依赖 _variables / _mixins / _acrylic（由 style.styl 统一引入）
 
 // ── Site Wrapper ──
 .pt-site
@@ -13,6 +12,7 @@
 // ── Main Content Area ──
 .pt-main
   flex: 1
+  width: 100%
   container()
   padding-top: "calc(%s + %s)" % ($header-height $space-xl)
   padding-bottom: $space-3xl
@@ -20,15 +20,22 @@
 // ── Two-Column Layout (main + sidebar) ──
 .pt-layout
   display: grid
-  grid-template-columns: minmax(0, 860px) $sidebar-width
-  gap: $space-xl                 // 32px gap
+  grid-template-columns: minmax(0, 1fr) $sidebar-width
+  gap: $space-xl
   margin-top: $space-lg
+  align-items: start
 
   &--right-sidebar
-    grid-template-columns: minmax(0, 860px) $sidebar-width
+    grid-template-columns: minmax(0, 1fr) $sidebar-width
 
   &--left-sidebar
-    grid-template-columns: $sidebar-width minmax(0, 860px)
+    grid-template-columns: $sidebar-width minmax(0, 1fr)
+
+    .pt-layout__sidebar
+      order: -1
+
+  &--post
+    grid-template-columns: minmax(0, 1fr) 280px
 
 .pt-layout__content
   min-width: 0
@@ -36,15 +43,29 @@
 
 .pt-layout__sidebar
   min-width: 0
-  overflow: hidden
   width: $sidebar-width
   max-width: $sidebar-width
-  flex-shrink: 0
+
+  .pt-layout--post &
+    width: 280px
+    max-width: 280px
+    position: sticky
+    top: "calc(%s + %s)" % ($header-height $space-lg)
+    max-height: "calc(100vh - %s)" % ($header-height + $space-2xl)
+    overflow-y: auto
+    hide-scrollbar()
 
 // ── Page Header (archive/category/tag title) ──
 .pt-page-header
   margin-bottom: $space-xl
-  text-align: center
+
+  &__eyebrow
+    font-family: $font-code
+    font-size: $font-scale-xs
+    color: $clr-primary
+    letter-spacing: 0.08em
+    text-transform: uppercase
+    margin-bottom: $space-sm
 
   &__title
     font-size: $font-scale-lg
@@ -56,10 +77,56 @@
     color: $clr-text-secondary
     margin-top: $space-xs
 
+  &--center
+    text-align: center
+
+// ── Breadcrumb ──
+.pt-breadcrumb
+  display: flex
+  flex-wrap: wrap
+  align-items: center
+  gap: $space-xs
+  margin-bottom: $space-md
+  font-size: $font-scale-xs
+  color: $clr-text-secondary
+
+  a
+    color: inherit
+    text-decoration: none
+    &:hover
+      color: $clr-primary
+      text-decoration: none
+
+  &__sep
+    opacity: 0.45
+
+  &__current
+    color: $clr-text
+    text-ellipsis()
+    max-width: 36ch
+
 // ── Card Grid ──
 .pt-card-grid
   display: grid
-  grid-template-columns: 1fr
+  grid-template-columns: repeat(2, minmax(0, 1fr))
   gap: $space-lg
   width: 100%
 
+  &--single
+    grid-template-columns: minmax(0, 1fr)
+
+// ── Empty State ──
+.pt-empty
+  display: grid
+  place-items: center
+  gap: $space-sm
+  padding: $space-2xl $space-xl
+  border-radius: $radius-lg
+  border: 1px dashed rgba(255, 255, 255, 0.10)
+  color: $clr-text-secondary
+  text-align: center
+  font-size: $font-scale-sm
+
+  strong
+    color: $clr-text
+    font-size: $font-scale-base

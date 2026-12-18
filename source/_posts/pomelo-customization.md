@@ -15,14 +15,25 @@ Pomelo 的颜色、间距、圆角、层级和动效都集中在设计 Token 中
 
 ## 颜色与材质
 
-基础颜色在 `themes/pomelo/source/css/_variables.styl`。主色用于链接、焦点和少量强调，品红更适合 hover 点缀，而不是大面积背景。
+颜色和亚克力参数直接写在主题配置里，重新生成站点后生效，不需要改样式文件：
 
-```stylus
-$clr-primary = #00FFC8
-$clr-accent = #FF0088
-$clr-bg = #08080F
-$clr-text = #D8D8E0
+```yaml
+# themes/pomelo/_config.yml
+theme_color:
+  primary: "#00FFC8"   # 主色：链接、焦点、少量强调
+  accent: "#FF0088"    # 品红：hover 点缀，不铺大面积
+  background: "#08080F"
+  text: "#D8D8E0"
+
+acrylic:
+  card_blur: 20        # 模糊度 (px)
+  card_opacity: 0.80   # 面板不透明度
+  saturation: 130
+  noise_texture: true
+  edge_highlight: true
 ```
+
+这些配置会在构建期注入样式：`themes/pomelo/source/css/_variables.styl` 里保留的是回退默认值，只有想调整设计体系本身时才需要动它。
 
 亚克力卡片并不是单纯的半透明背景，它还包含模糊、边框高光和阴影。保持这些层次，主题才能在深色背景中显得干净，而不是浑成一片。
 

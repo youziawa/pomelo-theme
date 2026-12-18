@@ -1,7 +1,7 @@
 // ===================================
 // Pomelo Theme — Animations
 // ===================================
-@import '_variables'
+// 依赖 _variables / _mixins（由 style.styl 统一引入）
 
 // ── Keyframes ──
 @keyframes ptFadeInUp
@@ -22,31 +22,19 @@
   0%, 100%
     opacity: 1
   50%
-    opacity: 0.5
-
-@keyframes ptGlowPulse
-  0%, 100%
-    box-shadow: $glow-cyan-sm
-  50%
-    box-shadow: $glow-cyan-md
-
-@keyframes ptTyping
-  from
-    width: 0
-  to
-    width: 100%
+    opacity: 0.45
 
 @keyframes ptCursorBlink
   0%, 100%
-    border-right-color: $clr-primary
+    opacity: 1
   50%
-    border-right-color: transparent
+    opacity: 0
 
-@keyframes ptScanline
-  0%
-    transform: translateY(0)
-  100%
-    transform: translateY(4px)
+@keyframes ptDrift
+  from
+    transform: translate3d(0, 0, 0) scale(1)
+  to
+    transform: translate3d(5%, 6%, 0) scale(1.1)
 
 // ── Utility Animation Classes ──
 .pt-animate-in
@@ -55,22 +43,19 @@
 .pt-animate-pulse
   animation: ptPulse 2s ease-in-out infinite
 
-.pt-animate-glow
-  animation: ptGlowPulse 3s ease-in-out infinite
+// ── Scroll Reveal ──
+// .pt-reveal 由 JS 添加（JS 不可用时元素保持可见），进入视口后加 .is-visible
+.pt-reveal
+  opacity: 0
+  transform: translateY(16px)
+  transition: opacity 500ms $ease-out, transform 500ms $ease-out
 
-// ── Typing Effect ──
-.pt-typewriter
-  display: inline-block
-  overflow: hidden
-  white-space: nowrap
-  border-right: 2px solid $clr-primary
-  animation: ptTyping 2s steps(30) 0.5s both, ptCursorBlink 0.75s step-end infinite
-  max-width: max-content
+  &.is-visible
+    opacity: 1
+    transform: none
 
-// ── Scan line animation ──
-body.has-scanline::before
-  animation: ptScanline 0.1s linear infinite
-
-// ── Page Transition (opt-in) ──
-.pt-page-transition
-  animation: ptFadeIn 0.3s ease
+@media (prefers-reduced-motion: reduce)
+  .pt-reveal
+    opacity: 1
+    transform: none
+    transition: none

@@ -1,8 +1,17 @@
 // ===================================
 // Pomelo Theme — Sidebar
 // ===================================
-@import '_variables'
+// 依赖 _variables / _mixins（由 style.styl 统一引入）
 
 .pt-layout__sidebar
   .pt-widget:last-child
     margin-bottom: 0
+
+// 桌面端：侧边栏随页面吸顶
++mq-desktop()
+  .pt-layout__sidebar
+    position: sticky
+    top: "calc(%s + %s)" % ($header-height $space-lg)
+    max-height: "calc(100vh - %s)" % ($header-height + $space-2xl)
+    overflow-y: auto
+    hide-scrollbar()

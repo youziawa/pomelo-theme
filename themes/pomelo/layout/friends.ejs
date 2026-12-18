@@ -1,26 +1,34 @@
-<div class="pt-layout pt-layout--right-sidebar">
+<% const sidebarPos = (theme.sidebar && theme.sidebar.position === 'left') ? 'left' : 'right' %>
+<div class="pt-layout pt-layout--<%= sidebarPos %>-sidebar">
   <div class="pt-layout__content">
     <div class="pt-page-header">
+      <p class="pt-page-header__eyebrow"><%= __('friends') %></p>
       <h1 class="pt-page-header__title"><%= __('friends') %></h1>
+      <% if (page.content) { %>
+        <div class="pt-page-header__subtitle"><%- page.content %></div>
+      <% } %>
     </div>
 
-    <div class="pt-friends-grid">
-      <% if (theme.friends && theme.friends.length) { %>
-        <% theme.friends.forEach(function(friend){ %>
-          <a class="pt-friend-card" href="<%= friend.url %>" target="_blank" rel="noopener">
-            <img class="pt-friend-card__avatar" src="<%= friend.avatar %>" alt="<%= friend.name %>" loading="lazy">
-            <div>
+    <% if (theme.friends && theme.friends.length) { %>
+      <div class="pt-friends-grid">
+        <% theme.friends.forEach(function (friend) { %>
+          <a class="pt-friend-card pt-glass pt-glass--card pt-glass--interactive" href="<%= friend.url %>" target="_blank" rel="noopener">
+            <img class="pt-friend-card__avatar" src="<%= friend.avatar %>" alt="<%= friend.name %>" width="48" height="48" loading="lazy">
+            <div class="pt-friend-card__body">
               <div class="pt-friend-card__name"><%= friend.name %></div>
               <% if (friend.description) { %>
                 <div class="pt-friend-card__desc"><%= friend.description %></div>
               <% } %>
+              <div class="pt-friend-card__url"><%= String(friend.url).replace(/^https?:\/\//, '').replace(/\/$/, '') %></div>
             </div>
           </a>
         <% }) %>
-      <% } else { %>
-        <p style="color:#9A9AB0;grid-column:1/-1;"><%= __('no_posts') %></p>
-      <% } %>
-    </div>
+      </div>
+    <% } else { %>
+      <div class="pt-empty">
+        <strong><%= __('no_friends') %></strong>
+      </div>
+    <% } %>
   </div>
 
   <aside class="pt-layout__sidebar">

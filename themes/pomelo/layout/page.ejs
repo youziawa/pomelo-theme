@@ -1,10 +1,9 @@
-<!-- Generic page template -->
-<article class="pt-page pt-post--single">
-  <header class="pt-post__header">
-    <h1 class="pt-post__title"><%= page.title %></h1>
-  </header>
+<div class="pt-page">
+  <article class="pt-article pt-glass pt-glass--card">
+    <header class="pt-post__header">
+      <h1 class="pt-post__title"><%= page.title %></h1>
+    </header>
 
-  <div class="pt-post__content">
-    <%- page.content %>
-  </div>
-</article>
+    <div class="pt-post__content" data-copy="<%= (theme.code_highlight && theme.code_highlight.copy_button) !== false %>" data-lang="<%= (theme.code_highlight && theme.code_highlight.lang_label) !== false %>" data-mac="<%= (theme.code_highlight && theme.code_highlight.mac_style) !== false %>"><%- page.content %></div>
+  </article>
+</div>
