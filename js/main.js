@@ -1,392 +1,581 @@
 /**
- * Pomelo Theme — Main Script
+ * Pomelo Theme — Core Script
  * Namespace: window.PT
  */
 ;(function () {
   'use strict'
 
+  const doc = document
+  const root = doc.documentElement
+  let isLeaving = false
+
+  function reducedMotion () {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  }
+
+  function readI18n () {
+    const el = doc.getElementById('pt-i18n')
+    if (!el) return {}
+    try {
+      return JSON.parse(el.textContent) || {}
+    } catch (err) {
+      return {}
+    }
+  }
+
+  function copyText (text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true }).catch(function () {
+        return legacyCopy(text)
+      })
+    }
+    return Promise.resolve(legacyCopy(text))
+  }
+
+  function legacyCopy (text) {
+    try {
+      const area = doc.createElement('textarea')
+      area.value = text
+      area.setAttribute('readonly', '')
+      area.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0'
+      doc.body.appendChild(area)
+      area.select()
+      const ok = doc.execCommand('copy')
+      doc.body.removeChild(area)
+      return ok
+    } catch (err) {
+      return false
+    }
+  }
+
   const PT = {
-    // ── Init ──
-    init() {
-      this.initMobileMenu()
-      this.initCodeCopy()
-      this.initBackToTop()
-      this.initReadingProgress()
-      this.initFooterRuntime()
-      this.initGitHubWidget()
-      this.initGalleryLightbox()
+    i18n: {},
+    util: { copyText: copyText, reducedMotion: reducedMotion },
+
+    init () {
+      this.i18n = readI18n()
+      this.scroll = this.initScroll()
+
+      // 逐个模块隔离执行：任何一个模块出错都不应影响其余功能
+      const self = this
+      const modules = [
+        'initHeader',
+        'initMobileMenu',
+        'initCodeBlocks',
+        'initReadingProgress',
+        'initBackToTop',
+        'initFooterRuntime',
+        'initEffectsToggle',
+        'initTypewriter',
+        'initReveal',
+        'initTocSpy',
+        'initPageTransition'
+      ]
+
+      modules.forEach(function (name) {
+        try {
+          self[name]()
+        } catch (err) {
+          if (window.console) console.error('[Pomelo] ' + name + ' failed:', err)
+        }
+      })
     },
 
-    // ── Mobile Menu Toggle ──
-    initMobileMenu() {
-      const btn = document.querySelector('.pt-header__menu-btn')
-      const nav = document.querySelector('.pt-mobile-nav')
+    // ── 统一的滚动调度：单个 passive 监听 + rAF 节流 ──
+    initScroll () {
+      const handlers = []
+      let ticking = false
+
+      function flush () {
+        ticking = false
+        for (let i = 0; i < handlers.length; i++) handlers[i]()
+      }
+
+      function onScroll () {
+        if (ticking) return
+        ticking = true
+        window.requestAnimationFrame(flush)
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true })
+      window.addEventListener('resize', onScroll, { passive: true })
+
+      return {
+        add: function (fn) {
+          handlers.push(fn)
+          fn()
+        }
+      }
+    },
+
+    scrollProgress: function () {
+      const scrollTop = window.scrollY || root.scrollTop || 0
+      const scrollable = root.scrollHeight - window.innerHeight
+      if (scrollable <= 0) return 0
+      return Math.min(1, Math.max(0, scrollTop / scrollable))
+    },
+
+    // ── 页头滚动状态 ──
+    initHeader () {
+      const header = doc.getElementById('pt-header')
+      if (!header) return
+      this.scroll.add(function () {
+        header.classList.toggle('is-scrolled', (window.scrollY || 0) > 12)
+      })
+    },
+
+    // ── 移动端菜单 ──
+    initMobileMenu () {
+      const btn = doc.getElementById('pt-menu-btn')
+      const nav = doc.getElementById('pt-mobile-nav')
       if (!btn || !nav) return
 
-      btn.addEventListener('click', () => {
-        const expanded = btn.getAttribute('aria-expanded') === 'true'
-        btn.setAttribute('aria-expanded', !expanded)
-        nav.setAttribute('aria-hidden', expanded)
+      function setOpen (open) {
+        btn.setAttribute('aria-expanded', String(open))
+        nav.setAttribute('aria-hidden', String(!open))
+        doc.body.classList.toggle('pt-scroll-lock', open)
+      }
+
+      function isOpen () {
+        return btn.getAttribute('aria-expanded') === 'true'
+      }
+
+      btn.addEventListener('click', function () { setOpen(!isOpen()) })
+
+      nav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () { setOpen(false) })
+      })
+
+      doc.addEventListener('click', function (event) {
+        if (!isOpen()) return
+        if (nav.contains(event.target) || btn.contains(event.target)) return
+        setOpen(false)
+      })
+
+      doc.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && isOpen()) {
+          setOpen(false)
+          btn.focus()
+        }
+      })
+
+      window.addEventListener('resize', function () {
+        if (isOpen() && window.innerWidth > 768) setOpen(false)
       })
     },
 
-    // ── Code Copy Button ──
-    initCodeCopy() {
-      // Only target outermost containers — NOT nested pre inside .highlight
-      document.querySelectorAll('.pt-post__content .highlight, .pt-post__content > pre').forEach(function (block) {
-        const collapseBtn = document.createElement('button')
-        collapseBtn.className = 'code-collapse-btn'
-        collapseBtn.type = 'button'
-        collapseBtn.setAttribute('aria-label', 'Collapse code block')
-        collapseBtn.setAttribute('aria-expanded', 'true')
-        collapseBtn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"></path></svg>'
-        collapseBtn.addEventListener('click', function () {
-          const isCollapsed = block.classList.toggle('is-collapsed')
-          collapseBtn.setAttribute('aria-expanded', String(!isCollapsed))
-          collapseBtn.setAttribute('aria-label', isCollapsed ? 'Expand code block' : 'Collapse code block')
-          collapseBtn.classList.toggle('is-collapsed', isCollapsed)
-        })
+    // ── 代码块：工具栏（语言标识 / 复制 / 折叠） ──
+    initCodeBlocks () {
+      const i18n = this.i18n
 
-        const btn = document.createElement('button')
-        btn.className = 'code-copy-btn'
-        btn.type = 'button'
-        btn.textContent = 'Copy'
-        btn.addEventListener('click', function () {
-          let code = ''
-          // Try to get text from code lines
-          const codeEl = block.querySelector('.code') || block.querySelector('code')
-          if (codeEl) {
-            code = codeEl.innerText
-          } else {
-            // Try table-style highlight
-            const lines = block.querySelectorAll('.line, .code-line')
-            code = Array.from(lines).map(l => l.textContent).join('\n')
+      doc.querySelectorAll('.pt-post__content').forEach(function (content) {
+        const config = {
+          copy: content.dataset.copy !== 'false',
+          lang: content.dataset.lang !== 'false',
+          mac: content.dataset.mac !== 'false'
+        }
+
+        // 注意：' > pre' 这类前导组合符必须写成 :scope > pre，否则 querySelectorAll 会抛异常
+        content.querySelectorAll(':scope > pre, .highlight').forEach(function (block) {
+          if (block.dataset.ptCode) return
+          block.dataset.ptCode = '1'
+          block.classList.add('pt-code')
+
+          const body = doc.createElement('div')
+          body.className = 'pt-code__body'
+          while (block.firstChild) body.appendChild(block.firstChild)
+
+          const bar = doc.createElement('div')
+          bar.className = 'pt-code__bar'
+
+          if (config.mac) {
+            const dots = doc.createElement('span')
+            dots.className = 'pt-code__dots'
+            dots.innerHTML = '<i></i><i></i><i></i>'
+            bar.appendChild(dots)
           }
-          if (!code) code = block.innerText
 
-          navigator.clipboard.writeText(code).then(function () {
-            btn.textContent = 'Copied!'
-            btn.classList.add('copied')
-            setTimeout(function () {
-              btn.textContent = 'Copy'
-              btn.classList.remove('copied')
-            }, 2000)
+          if (config.lang) {
+            const lang = detectLang(block, body)
+            if (lang) {
+              const label = doc.createElement('span')
+              label.className = 'pt-code__lang'
+              label.textContent = lang
+              bar.appendChild(label)
+            }
+          }
+
+          const spacer = doc.createElement('span')
+          spacer.className = 'pt-code__spacer'
+          bar.appendChild(spacer)
+
+          if (config.copy) {
+            const copyBtn = doc.createElement('button')
+            copyBtn.type = 'button'
+            copyBtn.className = 'pt-code__btn pt-code__btn--copy'
+            copyBtn.textContent = i18n.copy || 'Copy'
+            copyBtn.setAttribute('aria-label', i18n.copy || 'Copy')
+            copyBtn.addEventListener('click', function () {
+              copyText(extractCode(body)).then(function (ok) {
+                if (!ok) return
+                copyBtn.textContent = i18n.copied || 'Copied'
+                copyBtn.classList.add('is-copied')
+                window.setTimeout(function () {
+                  copyBtn.textContent = i18n.copy || 'Copy'
+                  copyBtn.classList.remove('is-copied')
+                }, 1800)
+              })
+            })
+            bar.appendChild(copyBtn)
+          }
+
+          const collapseBtn = doc.createElement('button')
+          collapseBtn.type = 'button'
+          collapseBtn.className = 'pt-code__btn pt-code__btn--collapse'
+          collapseBtn.setAttribute('aria-expanded', 'true')
+          collapseBtn.setAttribute('aria-label', i18n.collapse || 'Collapse code')
+          collapseBtn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"></path></svg>'
+          collapseBtn.addEventListener('click', function () {
+            const collapsed = block.classList.toggle('is-collapsed')
+            collapseBtn.classList.toggle('is-collapsed', collapsed)
+            collapseBtn.setAttribute('aria-expanded', String(!collapsed))
+            collapseBtn.setAttribute('aria-label', collapsed ? (i18n.expand || 'Expand code') : (i18n.collapse || 'Collapse code'))
           })
+          bar.appendChild(collapseBtn)
+
+          block.appendChild(bar)
+          block.appendChild(body)
         })
-        block.appendChild(collapseBtn)
-        block.appendChild(btn)
+      })
+
+      function detectLang (block, body) {
+        const blockClass = block.className || ''
+        const highlightMatch = /(?:^|\s)highlight\s+([\w+#.-]+)/.exec(blockClass)
+        if (highlightMatch) return highlightMatch[1]
+
+        const codeEl = body.querySelector('code')
+        if (codeEl) {
+          const langMatch = /(?:^|\s)(?:language|lang)-([\w+#.-]+)/.exec(codeEl.className || '')
+          if (langMatch) return langMatch[1]
+        }
+        return ''
+      }
+
+      function extractCode (body) {
+        const codeEl = body.querySelector('.code pre') || body.querySelector('code')
+        if (codeEl && codeEl.innerText) return codeEl.innerText
+        const lines = body.querySelectorAll('.line')
+        if (lines.length) {
+          return Array.prototype.map.call(lines, function (line) { return line.textContent }).join('\n')
+        }
+        return body.innerText || ''
+      }
+    },
+
+    // ── 阅读进度条 ──
+    initReadingProgress () {
+      if (!doc.getElementById('pt-content') && !doc.querySelector('.pt-post__content')) return
+      const bar = doc.createElement('div')
+      bar.className = 'pt-progress-bar'
+      bar.setAttribute('aria-hidden', 'true')
+      doc.body.appendChild(bar)
+
+      const self = this
+      this.scroll.add(function () {
+        bar.style.transform = 'scaleX(' + self.scrollProgress().toFixed(4) + ')'
       })
     },
 
-    // ── Back to Top ──
-    initBackToTop() {
-      const btn = document.createElement('button')
-      btn.className = 'pt-back-to-top pt-glass pt-glass--card'
-      btn.setAttribute('aria-label', 'Back to top')
-      btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>'
+    // ── 回到顶部（带进度环） ──
+    initBackToTop () {
+      const i18n = this.i18n
+      const btn = doc.createElement('button')
+      btn.type = 'button'
+      btn.className = 'pt-back-to-top'
+      btn.setAttribute('aria-label', i18n.backToTop || 'Back to top')
+      btn.innerHTML =
+        '<svg class="pt-back-to-top__ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"></circle></svg>' +
+        '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 15-6-6-6 6"/></svg>'
+      doc.body.appendChild(btn)
 
-      btn.style.cssText = 'position:fixed;bottom:24px;right:24px;z-index:50;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 250ms ease;'
+      const circle = btn.querySelector('circle')
+      const radius = 20
+      const circumference = 2 * Math.PI * radius
+      if (circle) {
+        circle.style.strokeDasharray = String(circumference)
+        circle.style.strokeDashoffset = String(circumference)
+      }
 
-      window.addEventListener('scroll', function () {
-        if (window.scrollY > 400) {
-          btn.style.opacity = '1'
-          btn.style.pointerEvents = 'auto'
-        } else {
-          btn.style.opacity = '0'
-          btn.style.pointerEvents = 'none'
+      const self = this
+      this.scroll.add(function () {
+        const progress = self.scrollProgress()
+        btn.classList.toggle('is-visible', (window.scrollY || 0) > 360)
+        if (circle) {
+          circle.style.strokeDashoffset = String(circumference * (1 - progress))
         }
       })
 
       btn.addEventListener('click', function () {
-        window.scrollTo({ top: 0, behavior: 'smooth' })
+        window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' })
       })
-
-      document.body.appendChild(btn)
     },
 
-    // ── Reading Progress Bar ──
-    initReadingProgress() {
-      const bar = document.createElement('div')
-      bar.className = 'pt-progress-bar'
-      bar.style.cssText = 'position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,#00FFC8,#FF0088);z-index:30;transition:width 100ms linear;border-radius:0 1px 1px 0;'
+    // ── 页脚运行时间 ──
+    initFooterRuntime () {
+      const el = doc.getElementById('pt-runtime')
+      if (!el || !el.dataset.since) return
 
-      window.addEventListener('scroll', function () {
-        const h = document.documentElement
-        const scrollTop = h.scrollTop || document.body.scrollTop
-        const scrollHeight = h.scrollHeight || document.body.scrollHeight
-        const clientHeight = h.clientHeight
-        const scrolled = (scrollTop / (scrollHeight - clientHeight)) * 100
-        bar.style.width = Math.min(scrolled, 100) + '%'
-      })
+      const since = new Date(el.dataset.since)
+      if (isNaN(since.getTime())) return
 
-      document.body.appendChild(bar)
-    },
+      const label = this.i18n.runtime || 'Running'
 
-    // ── Gallery Lightbox ──
-    initGalleryLightbox() {
-      const lightbox = document.getElementById('pt-lightbox')
-      const img = document.getElementById('pt-lightbox-img')
-      const prevBtn = lightbox && lightbox.querySelector('.pt-lightbox__prev')
-      const nextBtn = lightbox && lightbox.querySelector('.pt-lightbox__next')
-      const closeBtn = lightbox && lightbox.querySelector('.pt-lightbox__close')
-      const title = document.getElementById('pt-lightbox-title')
-      const category = document.getElementById('pt-lightbox-category')
-      const description = document.getElementById('pt-lightbox-description')
-      const meta = document.getElementById('pt-lightbox-meta')
-      const counter = document.getElementById('pt-lightbox-counter')
-      const original = document.getElementById('pt-lightbox-original')
-      const copyBtn = document.getElementById('pt-lightbox-copy')
-      const search = document.getElementById('pt-gallery-search')
-      const results = document.getElementById('pt-gallery-results')
-      const empty = document.getElementById('pt-gallery-empty')
-
-      if (!lightbox || !img) return
-
-      let items = []
-      let currentIdx = 0
-      let lastTrigger = null
-      let activeCategory = 'all'
-      let touchStartX = 0
-      let isOpen = false
-
-      const allItems = Array.from(document.querySelectorAll('[data-gallery-item]'))
-      const filters = Array.from(document.querySelectorAll('[data-gallery-filter]'))
-
-      function visibleItems() {
-        return allItems.filter(function (item) { return !item.hidden })
-      }
-
-      function updateResults() {
-        const count = visibleItems().length
-        if (results) results.textContent = count + ' / ' + allItems.length
-        if (empty) empty.hidden = count !== 0
-      }
-
-      function filterItems() {
-        const query = search ? search.value.trim().toLowerCase() : ''
-        allItems.forEach(function (item) {
-          const matchesCategory = activeCategory === 'all' || item.dataset.category === activeCategory
-          const matchesSearch = !query || item.dataset.search.indexOf(query) !== -1
-          item.hidden = !(matchesCategory && matchesSearch)
-        })
-        items = visibleItems()
-        updateResults()
-      }
-
-      function show(idx) {
-        items = visibleItems()
-        if (!items.length) return
-        currentIdx = (idx + items.length) % items.length
-        var item = items[currentIdx]
-        img.src = item.href
-        img.alt = item.dataset.title || ''
-        title.textContent = item.dataset.title || ''
-        category.textContent = item.dataset.category || ''
-        description.textContent = item.dataset.description || item.dataset.caption || ''
-        meta.replaceChildren()
-        ;[item.dataset.date, item.dataset.location].filter(Boolean).forEach(function (value) {
-          const tag = document.createElement('span')
-          tag.textContent = value
-          meta.appendChild(tag)
-        })
-        counter.textContent = (currentIdx + 1) + ' / ' + items.length
-        original.href = item.href
-        original.textContent = lightbox.dataset.originalLabel
-        copyBtn.textContent = lightbox.dataset.copyLabel
-        const wasOpen = isOpen
-        lightbox.setAttribute('aria-hidden', 'false')
-        document.body.classList.add('pt-lightbox-open')
-        isOpen = true
-        if (!wasOpen && window.history && window.history.pushState) {
-          window.history.pushState({ ptLightbox: true }, '', window.location.href)
-        }
-        closeBtn.focus()
-      }
-
-      function close() {
-        if (!isOpen) return
-        lightbox.setAttribute('aria-hidden', 'true')
-        document.body.classList.remove('pt-lightbox-open')
-        isOpen = false
-        if (lastTrigger) lastTrigger.focus()
-      }
-
-      filterItems()
-
-      allItems.forEach(function (item) {
-        item.addEventListener('click', function (e) {
-          e.preventDefault()
-          lastTrigger = item
-          show(visibleItems().indexOf(item))
-        })
-      })
-
-      filters.forEach(function (filter) {
-        filter.addEventListener('click', function () {
-          activeCategory = filter.dataset.galleryFilter
-          filters.forEach(function (button) {
-            const isActive = button === filter
-            button.classList.toggle('is-active', isActive)
-            button.setAttribute('aria-pressed', String(isActive))
-          })
-          filterItems()
-        })
-      })
-
-      if (search) search.addEventListener('input', filterItems)
-
-      if (closeBtn) {
-        closeBtn.addEventListener('click', close)
-        closeBtn.addEventListener('pointerup', function (e) {
-          e.preventDefault()
-          close()
-        })
-      }
-
-      if (prevBtn) {
-        prevBtn.addEventListener('click', function (e) {
-          e.stopPropagation()
-          show(currentIdx - 1)
-        })
-      }
-
-      if (nextBtn) {
-        nextBtn.addEventListener('click', function (e) {
-          e.stopPropagation()
-          show(currentIdx + 1)
-        })
-      }
-
-      // Close on background click
-      lightbox.addEventListener('click', function (e) {
-        if (e.target === lightbox) close()
-      })
-
-      // Close on Escape
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && lightbox.getAttribute('aria-hidden') === 'false') {
-          close()
-        }
-        if (e.key === 'ArrowLeft' && lightbox.getAttribute('aria-hidden') === 'false') {
-          show(currentIdx - 1)
-        }
-        if (e.key === 'ArrowRight' && lightbox.getAttribute('aria-hidden') === 'false') {
-          show(currentIdx + 1)
-        }
-      })
-
-      window.addEventListener('popstate', function () {
-        if (isOpen) close()
-      })
-
-      if (copyBtn) {
-        copyBtn.addEventListener('click', function () {
-          const source = img.src
-          if (!navigator.clipboard || !source) return
-          navigator.clipboard.writeText(source).then(function () {
-            copyBtn.textContent = lightbox.dataset.copiedLabel
-            setTimeout(function () { copyBtn.textContent = lightbox.dataset.copyLabel }, 1600)
-          })
-        })
-      }
-
-      lightbox.addEventListener('touchstart', function (e) {
-        touchStartX = e.changedTouches[0].screenX
-      }, { passive: true })
-
-      lightbox.addEventListener('touchend', function (e) {
-        const distance = e.changedTouches[0].screenX - touchStartX
-        if (Math.abs(distance) < 48 || lightbox.getAttribute('aria-hidden') === 'true') return
-        show(currentIdx + (distance > 0 ? -1 : 1))
-      }, { passive: true })
-    },
-
-    // ── GitHub Status Widget ──
-    initGitHubWidget() {
-      const widget = document.querySelector('.pt-widget--github')
-      if (!widget) return
-
-      const username = widget.dataset.githubUser
-      if (!username) return
-
-      const content = widget.querySelector('.pt-widget__content')
-      if (!content) return
-
-      // Show loading
-      content.innerHTML = '<p class="pt-text-sm" style="color:#9A9AB0">Loading...</p>'
-
-      // Fetch user profile
-      fetch('https://api.github.com/users/' + encodeURIComponent(username))
-        .then(function (res) {
-          if (!res.ok) throw new Error('GitHub API error: ' + res.status)
-          return res.json()
-        })
-        .then(function (user) {
-          var stats = [
-            { label: 'Repos', value: user.public_repos },
-            { label: 'Followers', value: user.followers },
-            { label: 'Following', value: user.following },
-            { label: 'Gists', value: user.public_gists }
-          ]
-
-          var html = ''
-          // Avatar + name
-          html += '<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">'
-          html += '<img src="' + user.avatar_url + '" alt="" style="width:48px;height:48px;border-radius:50%;border:2px solid rgba(0,255,200,0.2)" loading="lazy">'
-          html += '<div>'
-          html += '<a href="https://github.com/' + user.login + '" target="_blank" rel="noopener" style="color:#00FFC8;font-weight:600;text-decoration:none;font-size:15px">@' + user.login + '</a>'
-          if (user.bio) {
-            html += '<p style="font-size:12px;color:#9A9AB0;margin-top:2px">' + user.bio + '</p>'
-          }
-          html += '</div></div>'
-
-          // Stats grid
-          html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">'
-          stats.forEach(function (s) {
-            html += '<div style="background:rgba(255,255,255,0.03);border-radius:8px;padding:8px;text-align:center">'
-            html += '<div style="font-size:18px;font-weight:700;color:#00FFC8">' + (s.value || 0) + '</div>'
-            html += '<div style="font-size:11px;color:#5A5A6E">' + s.label + '</div>'
-            html += '</div>'
-          })
-          html += '</div>'
-
-          content.innerHTML = html
-        })
-        .catch(function (err) {
-          console.error('GitHub widget error:', err)
-          content.innerHTML = '<p class="pt-text-sm" style="color:#5A5A6E">Could not load GitHub data.</p>'
-        })
-    },
-
-    // ── Footer Runtime Counter ──
-    initFooterRuntime() {
-      const el = document.getElementById('pt-runtime')
-      if (!el) return
-
-      const sinceStr = el.dataset.since
-      if (!sinceStr) return
-
-      const since = new Date(sinceStr)
-      function update() {
-        const now = new Date()
-        const diff = Math.floor((now - since) / 1000)
+      function update () {
+        const diff = Math.max(0, Math.floor((Date.now() - since.getTime()) / 1000))
         const days = Math.floor(diff / 86400)
         const hours = Math.floor((diff % 86400) / 3600)
         const minutes = Math.floor((diff % 3600) / 60)
         const seconds = diff % 60
-        el.textContent = 'Running: ' + days + 'd ' + hours + 'h ' + minutes + 'm ' + seconds + 's'
+        el.textContent = label + ' ' + days + 'd ' + hours + 'h ' + minutes + 'm ' + seconds + 's'
       }
 
       update()
-      setInterval(update, 1000)
+      window.setInterval(update, 1000)
+    },
+
+    // ── 特效开关（亚克力 / 粒子 / 扫描线） ──
+    initEffectsToggle () {
+      const btn = doc.getElementById('pt-fx-toggle')
+      if (!btn) return
+
+      const KEY = 'pt-fx'
+      const i18n = this.i18n
+
+      function apply (off, persist) {
+        root.classList.toggle('pt-fx-off', off)
+        btn.setAttribute('aria-pressed', String(!off))
+        const label = off ? (i18n.effectsOff || '') : (i18n.effectsOn || '')
+        if (label) btn.title = label
+        if (persist) {
+          try {
+            window.localStorage.setItem(KEY, off ? 'off' : 'on')
+          } catch (err) {}
+        }
+        window.dispatchEvent(new CustomEvent('pt:fx', { detail: { off: off } }))
+      }
+
+      let off = false
+      try {
+        off = window.localStorage.getItem(KEY) === 'off'
+      } catch (err) {}
+
+      apply(off, false)
+
+      btn.addEventListener('click', function () {
+        apply(!root.classList.contains('pt-fx-off'), true)
+      })
+    },
+
+    // ── 首页打字机 ──
+    initTypewriter () {
+      const el = doc.getElementById('pt-typed')
+      const data = doc.getElementById('pt-hero-lines')
+      if (!el || !data || el.classList.contains('is-static')) return
+
+      let lines = []
+      try {
+        lines = JSON.parse(data.textContent) || []
+      } catch (err) {
+        lines = []
+      }
+      if (!lines.length) return
+      if (reducedMotion()) {
+        el.textContent = lines[0]
+        return
+      }
+
+      let lineIndex = 0
+      let charIndex = 0
+      let deleting = false
+
+      function tick () {
+        const current = lines[lineIndex]
+        if (!deleting) {
+          charIndex += 1
+          el.textContent = current.slice(0, charIndex)
+          if (charIndex >= current.length) {
+            deleting = true
+            return window.setTimeout(tick, 2200)
+          }
+          return window.setTimeout(tick, 70)
+        }
+
+        charIndex -= 1
+        el.textContent = current.slice(0, Math.max(0, charIndex))
+        if (charIndex <= 0) {
+          deleting = false
+          lineIndex = (lineIndex + 1) % lines.length
+          return window.setTimeout(tick, 320)
+        }
+        return window.setTimeout(tick, 34)
+      }
+
+      tick()
+    },
+
+    // ── 滚动入场动画 ──
+    initReveal () {
+      const targets = Array.prototype.slice.call(
+        doc.querySelectorAll('.pt-post-card, .pt-widget, .pt-hero, .pt-article, .pt-friend-card, .pt-category-card')
+      )
+      if (!targets.length) return
+      if (reducedMotion() || !('IntersectionObserver' in window)) return
+
+      let observer
+      try {
+        observer = new window.IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return
+            entry.target.classList.add('is-visible')
+            observer.unobserve(entry.target)
+          })
+        }, { rootMargin: '0px 0px -40px 0px', threshold: 0.05 })
+      } catch (err) {
+        return
+      }
+
+      targets.forEach(function (el) {
+        el.classList.add('pt-reveal')
+        observer.observe(el)
+
+        // 兜底：首屏元素立即入场，避免观察器回调延迟时内容不可见
+        const rect = el.getBoundingClientRect()
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          window.requestAnimationFrame(function () {
+            el.classList.add('is-visible')
+          })
+        }
+      })
+    },
+
+    // ── 目录高亮当前章节 ──
+    initTocSpy () {
+      const navs = Array.prototype.slice.call(doc.querySelectorAll('.pt-toc__nav'))
+      if (!navs.length) return
+
+      const groups = []
+      navs.forEach(function (nav) {
+        const map = new Map()
+        nav.querySelectorAll('a[href^="#"]').forEach(function (link) {
+          const href = link.getAttribute('href')
+          if (!href || href.length < 2) return
+          let id = href.slice(1)
+          try {
+            id = decodeURIComponent(id)
+          } catch (err) {}
+          const heading = doc.getElementById(id)
+          if (heading) map.set(heading, link)
+        })
+        if (map.size) groups.push(map)
+      })
+      if (!groups.length) return
+
+      const headings = Array.from(groups[0].keys())
+      const header = doc.getElementById('pt-header')
+      const offset = (header ? header.offsetHeight : 60) + 28
+
+      this.scroll.add(function () {
+        let current = headings[0]
+        for (let i = 0; i < headings.length; i++) {
+          if (headings[i].getBoundingClientRect().top <= offset) current = headings[i]
+          else break
+        }
+        groups.forEach(function (map) {
+          map.forEach(function (link, heading) {
+            link.classList.toggle('is-active', heading === current)
+          })
+        })
+      })
+    },
+
+    // ── 页面切换：站内链接先淡出再跳转，配合遮罩层避免闪白 ──
+    initPageTransition () {
+      if (reducedMotion()) return
+
+      // 加载与滚动恢复期间关闭平滑滚动，避免回退时出现滚动动画
+      const previousBehavior = root.style.scrollBehavior
+      root.style.scrollBehavior = 'auto'
+      window.requestAnimationFrame(function () {
+        window.setTimeout(function () {
+          root.style.scrollBehavior = previousBehavior
+        }, 260)
+      })
+
+      doc.addEventListener('click', function (event) {
+        if (isLeaving || event.defaultPrevented) return
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+
+        const link = event.target && event.target.closest ? event.target.closest('a[href]') : null
+        if (!link) return
+        if (link.target && link.target !== '_self') return
+        if (link.hasAttribute('download')) return
+
+        const rawHref = link.getAttribute('href') || ''
+        if (!rawHref || rawHref.charAt(0) === '#') return
+
+        let url
+        try {
+          url = new URL(link.href, window.location.href)
+        } catch (err) {
+          return
+        }
+
+        if (url.origin !== window.location.origin) return
+        // 同一页面（含锚点）交给浏览器默认行为
+        if (url.pathname === window.location.pathname && url.search === window.location.search) return
+        // 非页面资源直接放行
+        if (/\.(png|jpe?g|gif|svg|webp|avif|ico|pdf|zip|rar|7z|mp[34]|json|xml|txt|js|css)$/i.test(url.pathname)) return
+
+        event.preventDefault()
+        PT.leave(url.href)
+      })
+
+      // 从 bfcache 恢复时清除离场状态
+      window.addEventListener('pageshow', function (event) {
+        if (!event.persisted) return
+        isLeaving = false
+        root.classList.remove('pt-leaving')
+      })
+    },
+
+    // 统一的离场入口（搜索面板的回车跳转也走这里）
+    leave (url) {
+      if (isLeaving) return
+      isLeaving = true
+      root.classList.add('pt-leaving')
+      window.setTimeout(function () {
+        window.location.href = url
+      }, 150)
     }
   }
 
   // ── Boot ──
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { PT.init() })
+  function boot () {
+    try {
+      PT.init()
+    } catch (err) {
+      // 任何模块出错都不应该让页面不可用：移除入场动画的隐藏状态
+      doc.querySelectorAll('.pt-reveal').forEach(function (el) {
+        el.classList.add('is-visible')
+      })
+      if (window.console) console.error('[Pomelo] init failed:', err)
+    }
+  }
+
+  if (doc.readyState === 'loading') {
+    doc.addEventListener('DOMContentLoaded', boot)
   } else {
-    PT.init()
+    boot()
   }
 
   window.PT = PT
