@@ -236,7 +236,7 @@
       avatar.alt = ''
       avatar.width = 52
       avatar.height = 52
-      avatar.loading = 'lazy'
+      avatar.loading = 'eager'
       avatar.decoding = 'async'
       avatar.referrerPolicy = 'no-referrer'
       head.appendChild(avatar)
@@ -321,18 +321,43 @@
     monthsRow.appendChild(spacer)
     const months = el('div', 'pt-gh__months')
     months.setAttribute('aria-hidden', 'true')
+
+    // 月份标签直接落在「包含当月 1 号」的那一列上，和当月第一格严格对齐。
+    // 之前按每周周四归属月份，月初落在周五/周六时（如 5 月、8 月）会整体右移一周。
+    const monthEntries = []
     let lastMonth = -1
     weeks.forEach(function (week, weekIndex) {
-      let reference = week[4] || week.find(Boolean)
-      if (!reference) return
-      const month = parseIsoDate(reference.date).getUTCMonth()
+      const datedDays = week.filter(Boolean)
+      if (!datedDays.length) return
+      let monthStart = null
+      datedDays.forEach(function (day) {
+        if (parseIsoDate(day.date).getUTCDate() === 1) monthStart = day
+      })
+
+      if (weekIndex === 0) {
+        const reference = monthStart || datedDays[0]
+        lastMonth = parseIsoDate(reference.date).getUTCMonth()
+        monthEntries.push({ index: 0, date: reference.date })
+        return
+      }
+
+      if (!monthStart) return
+      const month = parseIsoDate(monthStart.date).getUTCMonth()
       if (month === lastMonth) return
       if (weeks.length - weekIndex >= 2) {
-        const label = el('span', '', dateLabel(reference.date, { month: 'short' }))
-        label.style.gridColumn = (weekIndex + 1) + ' / span ' + Math.min(4, weeks.length - weekIndex)
-        months.appendChild(label)
+        monthEntries.push({ index: weekIndex, date: monthStart.date })
       }
       lastMonth = month
+    })
+
+    monthEntries.forEach(function (entry, entryIndex) {
+      const nextIndex = entryIndex + 1 < monthEntries.length
+        ? monthEntries[entryIndex + 1].index
+        : weeks.length
+      const span = Math.max(1, Math.min(4, nextIndex - entry.index, weeks.length - entry.index))
+      const label = el('span', '', dateLabel(entry.date, { month: 'short' }))
+      label.style.gridColumn = (entry.index + 1) + ' / span ' + span
+      months.appendChild(label)
     })
     monthsRow.appendChild(months)
 
@@ -481,7 +506,10 @@
 
   function render (widget, content, labels, data, showHeatmap) {
     const isPanel = widget.dataset.variant === 'panel'
-    const root = el('div', 'pt-gh' + (isPanel ? ' pt-gh--panel' : ' pt-gh--compact'))
+    const root = el(
+      'div',
+      'pt-gh' + (isPanel ? ' pt-gh--panel' : ' pt-gh--compact') + (!showHeatmap ? ' pt-gh--solo' : '')
+    )
     const username = widget.dataset.githubUser || ''
     root.appendChild(buildProfile(data.user, username, data.calendar, labels))
     if (showHeatmap) {

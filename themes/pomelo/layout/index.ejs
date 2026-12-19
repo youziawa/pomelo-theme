@@ -2,16 +2,16 @@
   const sidebarPos = (theme.sidebar && theme.sidebar.position === 'left') ? 'left' : 'right'
   const featuredEnabled = !(theme.post && theme.post.featured === false)
   const isFirstPage = !page.current || page.current === 1
-  const widgets = (theme.sidebar && Array.isArray(theme.sidebar.widgets)) ? theme.sidebar.widgets : []
   const github = theme.github || {}
-  const showContributionPanel = isFirstPage && widgets.indexOf('github-status') !== -1 && !!github.username && github.show_heatmap !== false
+  const githubEnabled = github.enable !== false && !!github.username
+  const showHomePanel = isFirstPage && githubEnabled && github.home_panel !== false
 %>
 
 <% if (theme.hero && theme.hero.enable !== false && isFirstPage) { %>
   <%- partial('_partial/hero', { config: config, theme: theme, site: site }) %>
 <% } %>
 
-<% if (showContributionPanel) { %>
+<% if (showHomePanel) { %>
   <%- partial('_partial/widgets/github-status', { theme: theme, variant: 'panel' }) %>
 <% } %>
 
@@ -41,7 +41,7 @@
       config: config,
       theme: theme,
       site: site,
-      skip: showContributionPanel ? ['github-status'] : []
+      skip: showHomePanel ? ['github-status'] : []
     }) %>
   </aside>
 </div>

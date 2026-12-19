@@ -52,9 +52,12 @@ effects:               # 每一项都真实生效
   glassmorphism: true  # 关闭后退化为纯色面板
 
 github:                # GitHub 状态与贡献热力图
+  enable: true         # 总开关
   username: youziawa
   cache_time: 3600     # 浏览器缓存时间（秒）
-  show_heatmap: true   # 首页全宽展示，其余页面显示在侧栏
+  show_heatmap: true   # 显示贡献热力图；关闭后只显示头像与统计
+  home_panel: true     # 首页全宽面板
+  sidebar_card: false  # 侧栏紧凑卡片，默认关闭，只在首页显示全宽面板
 
 hero:                  # 首页 Hero
   enable: true

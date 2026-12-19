@@ -1,5 +1,7 @@
 <%
   const skipped = (typeof skip !== 'undefined' && Array.isArray(skip)) ? skip : []
+  const github = theme.github || {}
+  const showGithubCard = github.enable !== false && !!github.username && github.sidebar_card === true
 %>
 <% if (theme.sidebar && theme.sidebar.widgets) {
   theme.sidebar.widgets.forEach(function (widget) {
@@ -9,7 +11,9 @@
         <%- partial('_partial/widgets/profile', { config: config, theme: theme, site: site }) %>
         <% break;
       case 'github-status': %>
-        <%- partial('_partial/widgets/github-status', { theme: theme }) %>
+        <% if (showGithubCard) { %>
+          <%- partial('_partial/widgets/github-status', { theme: theme }) %>
+        <% } %>
         <% break;
       case 'recent-posts': %>
         <%- partial('_partial/widgets/recent-posts', { site: site }) %>
