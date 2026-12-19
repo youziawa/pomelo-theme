@@ -83,6 +83,20 @@ github:
   followers: Followers
   following: Following
   gists: Gists
+  last_year: Contributions in the last year
+  graph: Contribution graph
+  period: Last 12 months
+  less: Less
+  more: More
+  active_days: "{count} active days"
+  longest_streak: "Longest streak: {count} days"
+  contribution_unit: contributions
+  contributions_unavailable: Contribution data is unavailable right now. Open GitHub to view the full graph.
+  load_failed: GitHub data is unavailable right now. Please try again later.
+  weekday_mon: Mon
+  weekday_wed: Wed
+  weekday_fri: Fri
+  scroll_hint: Swipe to explore the year →
 
 widget:
   recent_posts: Recent Posts

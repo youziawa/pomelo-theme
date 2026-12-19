@@ -83,6 +83,20 @@ github:
   followers: 关注者
   following: 关注中
   gists: 代码片段
+  last_year: 近一年贡献
+  graph: 贡献热力图
+  period: 过去 12 个月
+  less: 少
+  more: 多
+  active_days: "{count} 天有贡献"
+  longest_streak: "最长连续 {count} 天"
+  contribution_unit: 次贡献
+  contributions_unavailable: 贡献数据暂时未取到，可前往 GitHub 查看完整热力图。
+  load_failed: GitHub 数据暂时未取到，请稍后再试。
+  weekday_mon: 一
+  weekday_wed: 三
+  weekday_fri: 五
+  scroll_hint: 左右滑动查看全年 →
 
 widget:
   recent_posts: 最新文章

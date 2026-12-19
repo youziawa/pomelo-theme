@@ -6,119 +6,89 @@
 .pt-hero
   position: relative
   display: grid
-  grid-template-columns: minmax(0, 1fr) minmax(0, 400px)
-  gap: $space-xl
+  grid-template-columns: minmax(0, 1.12fr) minmax(320px, 0.78fr)
+  gap: clamp(32px, 5vw, 64px)
   align-items: center
-  margin-bottom: $space-xl
-  padding: $space-2xl $space-xl
+  margin-bottom: $space-lg
+  padding: clamp(36px, 5vw, 62px) clamp(24px, 4.4vw, 58px) clamp(36px, 4.5vw, 54px)
   border-radius: $radius-xl
   overflow: hidden
   panel()
+  background:
+    radial-gradient(560px 360px at 92% -8%, rgba($clr-primary, 0.16), transparent 68%),
+    linear-gradient(135deg, rgba($acrylic-surface, 0.97) 0%, rgba($clr-bg, 0.92) 100%)
+  box-shadow: 0 50px 110px -64px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.06)
+  min-height: 440px
 
-  // 顶部霓虹细线
+  // 右上角同心「信号环」：给首屏一个远看就能记住的图形锚点
   &::before
     content: ""
     position: absolute
-    top: 0
-    left: 8%
-    right: 8%
-    height: 1px
-    background: linear-gradient(90deg, transparent, rgba($clr-primary, 0.65), transparent)
+    width: 640px
+    height: 640px
+    right: -250px
+    top: -370px
+    border-radius: 50%
+    border: 1px solid rgba($clr-primary, 0.16)
+    box-shadow:
+      0 0 0 72px rgba($clr-primary, 0.028),
+      0 0 0 144px rgba($clr-primary, 0.02),
+      0 0 0 216px rgba($clr-primary, 0.014)
+    pointer-events: none
 
   &__main
+    position: relative
+    z-index: 2
     min-width: 0
 
   &__eyebrow
+    display: inline-flex
+    align-items: center
+    gap: $space-sm
+    padding: 6px 12px 6px 10px
+    border-radius: $radius-full
+    border: 1px solid rgba($clr-primary, 0.24)
+    background: rgba($clr-primary, 0.06)
     font-family: $font-code
-    font-size: $font-scale-sm
+    font-size: $font-scale-xs
+    line-height: 1.3
     color: $clr-primary
     letter-spacing: 0.06em
 
-  &__title
-    margin: $space-md 0 $space-sm
-    font-size: clamp(2rem, 4.6vw, $font-scale-2xl)
-    font-weight: $font-wt-bold
-    line-height: 1.15
-    letter-spacing: -0.01em
-    background: linear-gradient(100deg, $clr-primary 0%, $clr-text 46%, $clr-accent 100%)
-    -webkit-background-clip: text
-    background-clip: text
-    -webkit-text-fill-color: transparent
-    color: transparent
-
-  // ── 右侧终端卡片（装饰，内容来自站点数据） ──
-  &__terminal
-    border-radius: $radius-lg
-    overflow: hidden
-    border: 1px solid rgba(255, 255, 255, 0.08)
-    background: rgba($clr-bg, 0.72)
-    font-family: $font-code
-    font-size: $font-scale-xs
-    box-shadow: $shadow-card
-
-  &__terminal-bar
-    display: flex
-    align-items: center
-    gap: 6px
-    height: 32px
-    padding: 0 $space-md
-    background: rgba(255, 255, 255, 0.04)
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05)
-
-    i
-      width: 9px
-      height: 9px
+    &::before
+      content: ""
+      width: 6px
+      height: 6px
       border-radius: 50%
+      background: $clr-primary
+      box-shadow: 0 0 10px rgba($clr-primary, 0.7)
+      animation: ptPulse 2.4s ease-in-out infinite
 
-      &:nth-child(1)
-        background: #FF5F57
-      &:nth-child(2)
-        background: #FEBC2E
-      &:nth-child(3)
-        background: #28C840
+  &__title
+    margin: 22px 0 12px
+    font-family: $font-display
+    font-size: clamp(4rem, 8.4vw, 7rem)
+    font-weight: 800
+    line-height: 0.9
+    letter-spacing: -0.065em
+    color: $clr-text
 
-    span
-      margin-left: $space-sm
-      font-size: 11px
-      color: $clr-text-disabled
-
-  &__terminal-body
-    display: grid
-    gap: 6px
-    padding: $space-md
-
-  &__terminal-line
-    color: $clr-text-secondary
-    line-height: 1.7
-    overflow-wrap: anywhere
-
-    &--cmd
-      color: $clr-text
-
-  &__prompt
-    margin-right: $space-sm
+  &__title-dot
     color: $clr-primary
-
-  &__cursor
-    display: inline-block
-    width: 8px
-    height: 1em
     margin-left: 2px
-    vertical-align: text-bottom
-    background: $clr-primary
-    animation: ptCursorBlink 1s step-end infinite
 
   &__typed
     display: flex
     align-items: center
     min-height: 1.9em
     font-family: $font-code
-    font-size: $font-scale-md
+    font-size: $font-scale-base
     color: $clr-text-secondary
+    letter-spacing: -0.01em
 
     &::after
       content: "▍"
-      margin-left: 2px
+      margin-left: 4px
       color: $clr-primary
       animation: ptCursorBlink 1s step-end infinite
 
@@ -128,65 +98,80 @@
   &__stats
     display: flex
     flex-wrap: wrap
-    gap: $space-xl
-    margin-top: $space-xl
+    margin-top: clamp(24px, 3vw, 36px)
 
   &__stat
     display: grid
     gap: 2px
+    padding: 0 28px
+    border-left: 1px solid rgba(255, 255, 255, 0.1)
     color: inherit
     text-decoration: none
     transition: transform $transition-fast
+
+    &:first-child
+      padding-left: 0
+      border-left: 0
 
     &:hover
       text-decoration: none
       transform: translateY(-2px)
 
+      strong
+        color: $clr-primary
+
     strong
-      font-family: $font-code
-      font-size: $font-scale-lg
-      font-weight: $font-wt-bold
-      color: $clr-primary
+      font-family: $font-display
+      font-size: clamp(1.5rem, 2.2vw, 2rem)
+      font-weight: 700
+      letter-spacing: -0.04em
+      color: $clr-text
       line-height: 1.1
+      transition: color $transition-fast
 
     span
-      font-size: $font-scale-xs
+      font-size: 11px
+      letter-spacing: 0.06em
       color: $clr-text-secondary
 
   &__actions
     display: flex
     flex-wrap: wrap
-    gap: $space-sm
-    margin-top: $space-xl
+    gap: 10px
+    margin-top: clamp(24px, 3vw, 34px)
 
   &__btn
     display: inline-flex
     align-items: center
     gap: $space-sm
-    height: 40px
-    padding: 0 $space-lg
-    border-radius: $radius-md
+    height: 46px
+    padding: 0 22px
+    border-radius: $radius-full
     font-size: $font-scale-sm
-    font-weight: $font-wt-medium
+    font-weight: 600
     text-decoration: none
     transition: transform $transition-fast, box-shadow $transition-fast, color $transition-fast, border-color $transition-fast, background $transition-fast
 
     svg
       width: 16px
       height: 16px
+      transition: transform $transition-base
 
     &:hover
       text-decoration: none
-      transform: translateY(-1px)
+      transform: translateY(-2px)
+
+      svg
+        transform: translateX(2px)
 
     &--primary
       background: $clr-primary
-      color: $clr-bg
-      box-shadow: 0 0 24px rgba($clr-primary, 0.25)
+      color: #0A0F0B
+      box-shadow: 0 12px 30px -12px rgba($clr-primary, 0.6)
 
       &:hover
-        color: $clr-bg
-        box-shadow: 0 0 36px rgba($clr-primary, 0.45)
+        color: #0A0F0B
+        box-shadow: 0 18px 40px -14px rgba($clr-primary, 0.7)
 
     &--ghost
       border: 1px solid rgba(255, 255, 255, 0.14)
@@ -194,6 +179,81 @@
       color: $clr-text
 
       &:hover
-        border-color: rgba($clr-primary, 0.4)
-        background: rgba($clr-primary, 0.08)
+        border-color: rgba($clr-primary, 0.36)
+        background: rgba($clr-primary, 0.07)
         color: $clr-primary
+
+  // ── 右侧终端卡片（内容来自站点数据） ──
+  &__terminal
+    position: relative
+    z-index: 2
+    border-radius: $radius-lg
+    overflow: hidden
+    border: 1px solid rgba($clr-primary, 0.18)
+    background: linear-gradient(160deg, rgba(5, 9, 6, 0.94), rgba(9, 15, 11, 0.9))
+    font-family: $font-code
+    font-size: 12px
+    box-shadow: 0 32px 64px -28px rgba(0, 0, 0, 0.9), 0 0 0 8px rgba(255, 255, 255, 0.022)
+
+    &::before
+      content: ""
+      position: absolute
+      top: 0
+      left: 22px
+      right: 22px
+      height: 1px
+      background: linear-gradient(90deg, transparent, rgba($clr-primary, 0.7), transparent)
+
+  &__terminal-bar
+    display: flex
+    align-items: center
+    gap: 7px
+    height: 38px
+    padding: 0 18px
+    background: rgba(255, 255, 255, 0.03)
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06)
+
+    i
+      width: 8px
+      height: 8px
+      border-radius: 50%
+
+      &:nth-child(1)
+        background: $clr-primary
+      &:nth-child(2)
+        background: rgba($clr-primary, 0.45)
+      &:nth-child(3)
+        background: rgba($clr-primary, 0.2)
+
+    span
+      margin-left: auto
+      font-size: 10px
+      letter-spacing: 0.08em
+      text-transform: uppercase
+      color: $clr-text-disabled
+
+  &__terminal-body
+    display: grid
+    gap: 4px
+    padding: 20px 20px 22px
+
+  &__terminal-line
+    color: $clr-text-secondary
+    line-height: 1.85
+    overflow-wrap: anywhere
+
+    &--cmd
+      color: $clr-text
+
+  &__prompt
+    margin-right: 10px
+    color: $clr-primary
+
+  &__cursor
+    display: inline-block
+    width: 8px
+    height: 1em
+    margin-left: 3px
+    vertical-align: text-bottom
+    background: $clr-primary
+    animation: ptCursorBlink 1s step-end infinite

@@ -1,5 +1,9 @@
+<%
+  const skipped = (typeof skip !== 'undefined' && Array.isArray(skip)) ? skip : []
+%>
 <% if (theme.sidebar && theme.sidebar.widgets) {
   theme.sidebar.widgets.forEach(function (widget) {
+    if (skipped.indexOf(widget) !== -1) return
     switch (widget) {
       case 'profile': %>
         <%- partial('_partial/widgets/profile', { config: config, theme: theme, site: site }) %>

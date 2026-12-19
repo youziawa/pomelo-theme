@@ -5,25 +5,38 @@
 
 .pt-widget
   margin-bottom: $space-lg
-  padding: $space-lg
+  padding: 22px
   panel()
 
   &__title
     display: flex
     align-items: center
-    gap: $space-sm
-    font-size: $font-scale-base
-    font-weight: $font-wt-semibold
+    gap: 8px
     margin-bottom: $space-md
-    padding-bottom: $space-sm
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06)
-    color: $clr-primary
-    neon-text($clr-primary)
+    padding-bottom: 12px
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07)
+    font-family: $font-code
+    font-size: 11px
+    font-weight: 600
+    letter-spacing: 0.12em
+    line-height: 1.4
+    text-transform: uppercase
+    color: $clr-text
+
+    &::before
+      content: ""
+      width: 6px
+      height: 6px
+      border-radius: 50%
+      background: $clr-primary
+      box-shadow: 0 0 10px rgba($clr-primary, 0.55)
+      flex-shrink: 0
 
     svg
-      width: 16px
-      height: 16px
+      width: 14px
+      height: 14px
       flex-shrink: 0
+      color: $clr-primary
 
   &__list
     display: flex
@@ -35,8 +48,8 @@
       justify-content: space-between
       align-items: center
       gap: $space-sm
-      padding: $space-xs $space-xs
-      margin: 0 (- $space-xs)
+      padding: 7px 8px
+      margin: 0 -8px
       border-radius: $radius-md
       color: $clr-text-secondary
       text-decoration: none
@@ -44,9 +57,12 @@
       transition: color $transition-fast, background $transition-fast
 
       &:hover
-        color: $clr-primary
-        background: $acrylic-cyan-tint
+        color: $clr-text
+        background: rgba($clr-primary, 0.07)
         text-decoration: none
+
+        .pt-widget__date
+          color: $clr-primary
 
   &__post-title
     text-ellipsis()
@@ -54,42 +70,48 @@
     min-width: 0
 
   &__count
-    font-size: $font-scale-xs
+    font-size: 10px
     font-family: $font-code
-    color: $clr-text-disabled
-    background: rgba(255, 255, 255, 0.05)
-    padding: 1px $space-xs
-    border-radius: $radius-sm
+    color: $clr-text-secondary
+    background: rgba(255, 255, 255, 0.055)
+    padding: 2px 7px
+    border-radius: $radius-full
     flex-shrink: 0
 
   &__date
-    font-size: $font-scale-xs
+    font-size: 10px
     font-family: $font-code
     color: $clr-text-disabled
     flex-shrink: 0
+    transition: color $transition-fast
 
 // ── Profile Card ──
 .pt-profile
   text-align: center
+  background:
+    radial-gradient(260px 180px at 50% 0%, rgba($clr-primary, 0.09), transparent 70%),
+    var(--pt-surface-card)
 
   &__avatar
     display: block
-    width: 76px
-    height: 76px
-    margin: 0 auto $space-md
-    border-radius: 50%
-    border: 2px solid rgba($clr-primary, 0.35)
-    box-shadow: 0 0 28px rgba($clr-primary, 0.18)
+    width: 68px
+    height: 68px
+    margin: 2px auto $space-md
+    border-radius: 22px
+    border: 1px solid rgba($clr-primary, 0.32)
+    box-shadow: 0 0 0 6px rgba($clr-primary, 0.045)
     object-fit: cover
 
   &__name
-    font-size: $font-scale-md
-    font-weight: $font-wt-semibold
+    font-size: 1.05rem
+    font-weight: 700
+    letter-spacing: -0.015em
+    color: $clr-text
 
   &__bio
-    font-size: $font-scale-sm
+    font-size: 12px
     color: $clr-text-secondary
-    margin-top: $space-xs
+    margin-top: 4px
 
   &__location
     display: inline-flex
@@ -106,119 +128,60 @@
   &__stats
     display: grid
     grid-template-columns: repeat(3, 1fr)
-    gap: $space-xs
-    margin-top: $space-lg
-    padding-top: $space-md
-    border-top: 1px solid rgba(255, 255, 255, 0.06)
+    gap: 4px
+    margin-top: 18px
+    padding-top: 16px
+    border-top: 1px solid rgba(255, 255, 255, 0.07)
 
     a
       display: grid
       gap: 2px
-      padding: $space-xs
+      padding: 6px 4px
       border-radius: $radius-md
       color: inherit
       text-decoration: none
       transition: background $transition-fast
 
       &:hover
-        background: $acrylic-cyan-tint
+        background: rgba($clr-primary, 0.06)
         text-decoration: none
 
     strong
-      font-family: $font-code
-      font-size: $font-scale-md
-      color: $clr-primary
+      font-family: $font-display
+      font-size: 1.3rem
+      font-weight: 700
+      letter-spacing: -0.03em
+      color: $clr-text
+      line-height: 1.2
 
     span
-      font-size: $font-scale-xs
+      font-size: 11px
       color: $clr-text-secondary
 
   &__links
     display: flex
     justify-content: center
-    gap: $space-sm
-    margin-top: $space-md
+    gap: 8px
+    margin-top: 14px
 
     a
       flex-center()
       width: 34px
       height: 34px
-      border-radius: $radius-md
-      border: 1px solid rgba(255, 255, 255, 0.08)
+      border-radius: 50%
+      border: 1px solid rgba(255, 255, 255, 0.1)
       color: $clr-text-secondary
       transition: all $transition-fast
 
       &:hover
         color: $clr-primary
-        border-color: rgba($clr-primary, 0.35)
+        border-color: rgba($clr-primary, 0.36)
         background: rgba($clr-primary, 0.08)
         text-decoration: none
 
       svg
-        width: 16px
-        height: 16px
-
-// ── GitHub Widget ──
-.pt-gh
-  &__loading,
-  &__error
-    font-size: $font-scale-sm
-    color: $clr-text-disabled
-
-  &__head
-    display: flex
-    align-items: center
-    gap: $space-md
-    margin-bottom: $space-md
-
-  &__avatar
-    width: 48px
-    height: 48px
-    border-radius: 50%
-    border: 2px solid rgba($clr-primary, 0.2)
-    flex-shrink: 0
-
-  &__id
-    min-width: 0
-
-  &__login
-    display: block
-    font-size: $font-scale-sm
-    font-weight: $font-wt-semibold
-    color: $clr-primary
-    text-decoration: none
-    text-ellipsis()
-
-    &:hover
-      text-decoration: underline
-
-  &__bio
-    margin-top: 2px
-    font-size: $font-scale-xs
-    color: $clr-text-secondary
-    line-clamp(2)
-
-  &__stats
-    display: grid
-    grid-template-columns: repeat(2, 1fr)
-    gap: $space-xs
-
-  &__stat
-    padding: $space-sm
-    border-radius: $radius-md
-    background: rgba(255, 255, 255, 0.03)
-    text-align: center
-
-    strong
-      display: block
-      font-family: $font-code
-      font-size: $font-scale-md
-      color: $clr-primary
-      line-height: 1.2
-
-    span
-      font-size: 11px
-      color: $clr-text-disabled
+        width: 15px
+        height: 15px
 
 // ── TOC Widget (文章页侧边栏) ──
 .pt-widget--toc
@@ -238,7 +201,7 @@
 
     a
       display: block
-      padding: 4px $space-sm
+      padding: 5px $space-sm
       border-left: 2px solid transparent
       border-radius: 0 $radius-sm $radius-sm 0
       color: $clr-text-secondary
@@ -246,7 +209,7 @@
       transition: color $transition-fast, border-color $transition-fast, background $transition-fast
 
       &:hover
-        color: $clr-primary
+        color: $clr-text
         text-decoration: none
 
       &.is-active

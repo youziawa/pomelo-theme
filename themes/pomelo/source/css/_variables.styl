@@ -5,42 +5,42 @@
 // 配置缺失或格式不合法时回退到这里的默认值。
 
 // ── Color Palette ──
-$clr-primary        = pt-color('theme_color.primary', '#00FFC8')   // neon cyan
-$clr-accent         = pt-color('theme_color.accent', '#FF0088')    // magenta
-$clr-highlight      = pt-color('theme_color.highlight', '#FFD700') // gold
-$clr-terminal       = pt-color('theme_color.terminal_green', '#00FF41')
-$clr-warning        = pt-color('theme_color.warning', '#FF6B35')
-$clr-info           = pt-color('theme_color.info', '#5BC0EB')
+$clr-primary        = pt-color('theme_color.primary', '#D8FF5F')   // pomelo citrus
+$clr-accent         = pt-color('theme_color.accent', '#FFA07A')    // soft apricot (used sparingly)
+$clr-highlight      = pt-color('theme_color.highlight', '#F3EFE2') // warm paper
+$clr-terminal       = pt-color('theme_color.terminal_green', '#D8FF5F')
+$clr-warning        = pt-color('theme_color.warning', '#FFA07A')
+$clr-info           = pt-color('theme_color.info', '#A8BDAE')
 
-$clr-bg             = pt-color('theme_color.background', '#08080F')
-$clr-bg-elevated    = pt-color('theme_color.background_elevated', '#0E0E18')
-$clr-text           = pt-color('theme_color.text', '#D8D8E0')
-$clr-text-secondary = pt-color('theme_color.text_secondary', '#9A9AB0')
-$clr-text-disabled  = pt-color('theme_color.text_disabled', '#5A5A6E')
+$clr-bg             = pt-color('theme_color.background', '#070A08')
+$clr-bg-elevated    = pt-color('theme_color.background_elevated', '#0B110D')
+$clr-text           = pt-color('theme_color.text', '#F1F3E9')
+$clr-text-secondary = pt-color('theme_color.text_secondary', '#A7B2A8')
+$clr-text-disabled  = pt-color('theme_color.text_disabled', '#657168')
 
 // ── Acrylic Surfaces ──
-$acrylic-surface      = pt-color('theme_color.acrylic_surface', '#161623')
-$acrylic-header-base  = pt-color('theme_color.acrylic_header', '#12121E')
-$acrylic-modal-base   = pt-color('theme_color.acrylic_modal', '#08080F')
+$acrylic-surface      = pt-color('theme_color.acrylic_surface', '#101611')
+$acrylic-header-base  = pt-color('theme_color.acrylic_header', '#0A0F0B')
+$acrylic-modal-base   = pt-color('theme_color.acrylic_modal', '#070A08')
 
-$acrylic-card-opacity   = pt-num('acrylic.card_opacity', 0.8)
-$acrylic-header-opacity = pt-num('acrylic.header_opacity', 0.82)
-$acrylic-drawer-opacity = pt-num('acrylic.drawer_opacity', 0.82)
-$acrylic-modal-opacity  = pt-num('acrylic.modal_opacity', 0.92)
+$acrylic-card-opacity   = pt-num('acrylic.card_opacity', 0.86)
+$acrylic-header-opacity = pt-num('acrylic.header_opacity', 0.86)
+$acrylic-drawer-opacity = pt-num('acrylic.drawer_opacity', 0.94)
+$acrylic-modal-opacity  = pt-num('acrylic.modal_opacity', 0.94)
 
-$acrylic-border        = rgba(255, 255, 255, 0.10)
-$acrylic-border-header = rgba(255, 255, 255, 0.10)
-$acrylic-border-modal  = rgba(255, 255, 255, 0.14)
-$acrylic-highlight-top = rgba(255, 255, 255, 0.08)
-$acrylic-cyan-tint     = rgba($clr-primary, 0.06)
+$acrylic-border        = rgba(255, 255, 255, 0.08)
+$acrylic-border-header = rgba(255, 255, 255, 0.07)
+$acrylic-border-modal  = rgba(255, 255, 255, 0.11)
+$acrylic-highlight-top = rgba(255, 255, 255, 0.07)
+$acrylic-cyan-tint     = rgba($clr-primary, 0.07)
 $acrylic-magenta-tint  = rgba($clr-accent, 0.06)
-$acrylic-green-tint    = rgba($clr-terminal, 0.03)
+$acrylic-green-tint    = rgba($clr-primary, 0.04)
 
 // ── Feature Switches (from _config.yml) ──
 $acrylic-noise = pt-bool('acrylic.noise_texture', true)
 $acrylic-edge  = pt-bool('acrylic.edge_highlight', true)
 $glass-enabled = pt-bool('effects.glassmorphism', true)
-$neon-enabled  = pt-bool('effects.neon_glow', true)
+$neon-enabled  = pt-bool('effects.neon_glow', false)
 
 // ── Typography Scale (1.25 ratio) ──
 $font-base        = 16px
@@ -53,6 +53,7 @@ $font-scale-xl    = 2.5rem    // 40px — hero
 $font-scale-2xl   = 3.25rem   // 52px — hero display
 
 $font-body        = "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Hiragino Sans GB", sans-serif
+$font-display     = "Avenir Next", "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif
 $font-code        = "JetBrains Mono", "Fira Code", "Cascadia Code", "Consolas", monospace
 
 $line-height-body    = 1.8
@@ -74,11 +75,11 @@ $space-2xl  = 48px
 $space-3xl  = 64px
 
 // ── Border Radius ──
-$radius-sm   = 4px
-$radius-md   = 8px
-$radius-lg   = 12px
-$radius-xl   = 16px
-$radius-full = 50%
+$radius-sm   = 6px
+$radius-md   = 10px
+$radius-lg   = 16px
+$radius-xl   = 22px
+$radius-full = 999px
 
 // ── Z-Index Scale ──
 $z-base       = 0
@@ -90,36 +91,36 @@ $z-modal      = 40
 $z-toast      = 50
 
 // ── Acrylic Blur Values ──
-$blur-card   = pt-px('acrylic.card_blur', 20)
-$blur-header = pt-px('acrylic.header_blur', 28)
-$blur-drawer = pt-px('acrylic.drawer_blur', 36)
-$blur-modal  = pt-px('acrylic.modal_blur', 48)
+$blur-card   = pt-px('acrylic.card_blur', 18)
+$blur-header = pt-px('acrylic.header_blur', 24)
+$blur-drawer = pt-px('acrylic.drawer_blur', 32)
+$blur-modal  = pt-px('acrylic.modal_blur', 40)
 
-$saturate-acrylic = pt-percent('acrylic.saturation', 130)
+$saturate-acrylic = pt-percent('acrylic.saturation', 110)
 
 // ── Neon Glow Presets ──
-$glow-primary-sm = 0 0 6px rgba($clr-primary, 0.3)
-$glow-primary-md = 0 0 10px rgba($clr-primary, 0.25), 0 0 40px rgba($clr-primary, 0.1)
-$glow-accent-sm  = 0 0 6px rgba($clr-accent, 0.3)
-$glow-accent-md  = 0 0 10px rgba($clr-accent, 0.25), 0 0 40px rgba($clr-accent, 0.1)
+$glow-primary-sm = 0 0 6px rgba($clr-primary, 0.25)
+$glow-primary-md = 0 0 10px rgba($clr-primary, 0.2), 0 0 40px rgba($clr-primary, 0.08)
+$glow-accent-sm  = 0 0 6px rgba($clr-accent, 0.25)
+$glow-accent-md  = 0 0 10px rgba($clr-accent, 0.2), 0 0 40px rgba($clr-accent, 0.08)
 
 // ── Shadows ──
-$shadow-card       = 0 4px 24px rgba(0, 0, 0, 0.3)
-$shadow-card-hover = 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba($clr-primary, 0.12)
-$shadow-header     = 0 1px 32px rgba(0, 0, 0, 0.4)
-$shadow-modal      = 0 16px 64px rgba(0, 0, 0, 0.6)
+$shadow-card       = 0 1px 0 rgba(255, 255, 255, 0.02), 0 24px 60px -38px rgba(0, 0, 0, 0.85)
+$shadow-card-hover = 0 1px 0 rgba(255, 255, 255, 0.04), 0 34px 76px -36px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba($clr-primary, 0.14)
+$shadow-header     = 0 1px 0 rgba(255, 255, 255, 0.03), 0 14px 44px rgba(0, 0, 0, 0.28)
+$shadow-modal      = 0 28px 90px rgba(0, 0, 0, 0.72)
 
 // ── Transitions ──
 $transition-fast = 150ms ease
 $transition-base = 250ms ease
-$transition-slow = 400ms ease
+$transition-slow = 420ms cubic-bezier(0.16, 1, 0.3, 1)
 $ease-out        = cubic-bezier(0.16, 1, 0.3, 1)
 
 // ── Layout ──
 $max-width-content  = 720px
-$max-width-site     = 1320px
-$sidebar-width      = 300px
-$header-height      = 60px
+$max-width-site     = 1360px
+$sidebar-width      = 328px
+$header-height      = 66px
 
 // ── Breakpoints ──
 $bp-mobile   = 640px

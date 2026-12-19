@@ -17,7 +17,7 @@
       <p class="pt-hero__eyebrow"><%= hero.eyebrow %></p>
     <% } %>
 
-    <h1 class="pt-hero__title"><%= hero.title || config.title %></h1>
+    <h1 class="pt-hero__title"><%= hero.title || config.title %><span class="pt-hero__title-dot" aria-hidden="true">.</span></h1>
 
     <p class="pt-hero__typed<%= typed ? '' : ' is-static' %>" id="pt-typed"><%= lines[0] %></p>
     <script type="application/json" id="pt-hero-lines"><%- JSON.stringify(lines) %></script>

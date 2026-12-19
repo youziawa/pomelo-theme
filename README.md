@@ -1,7 +1,7 @@
 # Pomelo Theme
 
-Pomelo 是一个面向技术博客的 Hexo 主题：深色亚克力质感、青绿与品红点缀、克制的赛博朋克细节。
-它提供首页 Hero 与文章卡片、侧边栏资料卡、本地搜索、相册灯箱、友链、标签云，以及一整套文章阅读增强功能。
+Pomelo 是一个面向技术博客的 Hexo 主题：墨绿亚克力质感、柚子青柠强调色、克制的编辑感排版。
+它提供首页 Hero、GitHub 贡献热力图、文章卡片、侧边栏资料卡、本地搜索、相册灯箱、友链、标签云，以及一整套文章阅读增强功能。
 
 ## 本地运行
 
@@ -18,10 +18,10 @@ npm run deploy   # 部署（hexo-deployer-git）
 
 | 区域 | 功能 |
 |------|------|
-| 全局 | 亚克力材质系统、霓虹配色、环境光晕、粒子背景、网格线、扫描线、噪点 |
-| 页头 | 导航高亮、搜索按钮（`Ctrl K` / `/`）、特效开关、移动端抽屉菜单 |
-| 首页 | Hero（打字机、站点统计、终端卡片）、头条大卡片、双列文章卡片 |
-| 侧边栏 | 资料卡、GitHub 状态（带缓存）、最新文章、标签云、分类列表 |
+| 全局 | 亚克力材质系统、墨绿 + 青柠配色、单色环境光晕、网格线、噪点 |
+| 页头 | 胶囊导航高亮、搜索按钮（`Ctrl K` / `/`）、特效开关、移动端抽屉菜单 |
+| 首页 | Hero（打字机、站点统计、终端卡片）、GitHub 贡献热力图、头条大卡片、双列文章卡片 |
+| 侧边栏 | 资料卡、GitHub 状态（可切换贡献热力图，带缓存）、最新文章、标签云、分类列表 |
 | 文章页 | 面包屑、封面、吸顶目录（滚动高亮）、代码块工具栏、版权声明、上下篇、相关文章 |
 | 页面 | 归档时间轴、分类、标签、友链、相册（筛选 / 搜索 / 灯箱）、关于、404 |
 | 其他 | 本地搜索索引、阅读进度条、回到顶部、页脚运行时间、评论（Waline） |
@@ -31,25 +31,30 @@ npm run deploy   # 部署（hexo-deployer-git）
 ```yaml
 # 颜色与亚克力：构建期注入 CSS，改完重新生成即可生效
 theme_color:
-  primary: "#00FFC8"   # 链接、强调
-  accent: "#FF0088"    # 装饰、hover
-  background: "#08080F"
+  primary: "#D8FF5F"   # 柚子青柠 — 链接、强调
+  accent: "#FFA07A"    # 柔和杏色 — 少量 hover 点缀
+  background: "#070A08"
 acrylic:
-  card_blur: 20        # 模糊度 (px)
-  card_opacity: 0.80   # 面板不透明度
-  saturation: 130
+  card_blur: 18        # 模糊度 (px)
+  card_opacity: 0.86   # 面板不透明度
+  saturation: 110
   noise_texture: true
   edge_highlight: true
 
 effects:               # 每一项都真实生效
-  particles: true
-  ambient: true        # 环境光晕（让亚克力有可模糊的内容）
+  particles: false
+  ambient: true        # 单色环境光晕
   grid_lines: true
-  scanline: true
+  scanline: false
   noise_bg: true
-  neon_glow: true
+  neon_glow: false
   typing_effect: true
   glassmorphism: true  # 关闭后退化为纯色面板
+
+github:                # GitHub 状态与贡献热力图
+  username: youziawa
+  cache_time: 3600     # 浏览器缓存时间（秒）
+  show_heatmap: true   # 首页全宽展示，其余页面显示在侧栏
 
 hero:                  # 首页 Hero
   enable: true

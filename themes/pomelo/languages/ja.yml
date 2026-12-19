@@ -83,6 +83,20 @@ github:
   followers: フォロワー
   following: フォロー中
   gists: Gist
+  last_year: 過去 1 年のコントリビューション
+  graph: コントリビューショングラフ
+  period: 過去 12 か月
+  less: 少
+  more: 多
+  active_days: "{count} 日アクティブ"
+  longest_streak: "最長 {count} 日連続"
+  contribution_unit: コントリビューション
+  contributions_unavailable: コントリビューション情報を取得できません。GitHub で年間グラフを確認してください。
+  load_failed: GitHub 情報を取得できません。しばらくしてから再度お試しください。
+  weekday_mon: 月
+  weekday_wed: 水
+  weekday_fri: 金
+  scroll_hint: 左右にスワイプして 1 年分を表示 →
 
 widget:
   recent_posts: 最新記事

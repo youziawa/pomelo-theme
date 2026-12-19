@@ -1,0 +1,629 @@
+// ===================================
+// Pomelo Theme — GitHub Status & Contribution Calendar
+// ===================================
+// 依赖 _variables / _mixins / _acrylic（由 style.styl 统一引入）
+
+@keyframes ptShimmer
+  0%
+    background-position: 200% 0
+  100%
+    background-position: -200% 0
+
+.pt-widget--github
+  overflow: visible
+  position: relative
+  z-index: $z-card
+
+  > .pt-gh__top
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: $space-md
+    margin-bottom: $space-lg
+    padding-bottom: 14px
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07)
+
+    .pt-widget__title
+      margin-bottom: 0
+      padding-bottom: 0
+      border-bottom: 0
+
+.pt-gh__top-note
+  font-family: $font-code
+  font-size: 10px
+  letter-spacing: 0.14em
+  text-transform: uppercase
+  color: $clr-text-disabled
+  white-space: nowrap
+
+// ── 首页全宽面板 ──
+.pt-widget--github-panel
+  margin-bottom: $space-xl
+  padding: 28px 32px 26px
+  border-radius: $radius-xl
+  background:
+    radial-gradient(480px 260px at 100% 0%, rgba($clr-primary, 0.07), transparent 65%),
+    linear-gradient(140deg, rgba($acrylic-surface, 0.96), rgba($clr-bg-elevated, 0.92))
+  box-shadow: 0 38px 86px -56px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.05)
+  scroll-margin-top: "calc(%s + %s)" % ($header-height $space-lg)
+
+.pt-gh
+  min-width: 0
+
+.pt-gh--panel
+  display: grid
+  grid-template-columns: minmax(220px, 254px) minmax(0, 1fr)
+  gap: 38px
+  align-items: stretch
+
+  .pt-gh__profile
+    display: flex
+    flex-direction: column
+    padding-right: 32px
+    border-right: 1px solid rgba(255, 255, 255, 0.08)
+
+  .pt-gh__head
+    gap: 12px
+    margin-bottom: 22px
+
+  .pt-gh__avatar
+    width: 52px
+    height: 52px
+    border-radius: 16px
+
+  .pt-gh__login
+    font-size: 14px
+
+  .pt-gh__bio
+    margin-top: 4px
+    font-size: 12px
+    line-height: 1.6
+
+  .pt-gh__total
+    margin: 0 0 22px
+
+    strong
+      font-size: clamp(3rem, 5vw, 4.3rem)
+
+  .pt-gh__stats
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+    gap: 8px
+
+  .pt-gh__stat
+    padding: 10px 12px
+    text-align: left
+    border-radius: 10px
+    background: rgba(255, 255, 255, 0.032)
+    border: 1px solid rgba(255, 255, 255, 0.05)
+
+// ── 基础信息 ──
+.pt-gh__head
+  display: flex
+  align-items: center
+  gap: 12px
+  min-width: 0
+  margin-bottom: 18px
+
+.pt-gh__avatar
+  width: 46px
+  height: 46px
+  flex-shrink: 0
+  border-radius: 14px
+  border: 1px solid rgba($clr-primary, 0.34)
+  box-shadow: 0 0 0 4px rgba($clr-primary, 0.06)
+  object-fit: cover
+  background: $clr-bg-elevated
+
+.pt-gh__avatar--fallback
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  font-family: $font-display
+  font-weight: 700
+  font-size: 18px
+  color: $clr-primary
+  background: rgba($clr-primary, 0.1)
+
+.pt-gh__id
+  min-width: 0
+
+.pt-gh__login
+  display: inline-flex
+  align-items: center
+  gap: 4px
+  font-family: $font-code
+  font-size: 13px
+  font-weight: 600
+  color: $clr-text
+  text-decoration: none
+  text-ellipsis()
+
+  &:hover
+    color: $clr-primary
+    text-decoration: none
+
+    .pt-gh__arrow
+      transform: translate(2px, -2px)
+      color: $clr-primary
+
+.pt-gh__arrow
+  display: inline-block
+  font-size: 11px
+  color: $clr-text-disabled
+  transition: transform $transition-fast, color $transition-fast
+
+.pt-gh__bio
+  margin: 3px 0 0
+  font-size: 12px
+  line-height: 1.6
+  color: $clr-text-secondary
+  line-clamp(2)
+
+.pt-gh__total
+  display: flex
+  flex-direction: column
+  gap: 2px
+
+  strong
+    font-family: $font-display
+    font-size: 2.4rem
+    font-weight: 700
+    line-height: 0.95
+    letter-spacing: -0.055em
+    color: $clr-primary
+    font-variant-numeric: tabular-nums
+
+  span
+    font-size: 12px
+    color: $clr-text-secondary
+
+.pt-gh__stats
+  display: grid
+  gap: 6px
+  margin-top: auto
+
+.pt-gh__stat
+  padding: 8px 6px
+  border-radius: 8px
+  text-align: center
+
+  strong
+    display: block
+    font-family: $font-code
+    font-size: 16px
+    font-weight: 600
+    line-height: 1.25
+    color: $clr-text
+    font-variant-numeric: tabular-nums
+
+  span
+    display: block
+    margin-top: 2px
+    font-size: 11px
+    line-height: 1.4
+    color: $clr-text-secondary
+    text-ellipsis()
+
+// ── 贡献热力图 ──
+.pt-gh__graph
+  position: relative
+  display: flex
+  flex-direction: column
+  justify-content: space-between
+  gap: 14px
+  min-width: 0
+  padding-top: 2px
+
+.pt-gh__graph-head
+  display: flex
+  flex-wrap: wrap
+  align-items: center
+  justify-content: space-between
+  gap: 8px 16px
+  font-family: $font-code
+  font-size: 11px
+  color: $clr-text-secondary
+
+.pt-gh__range
+  letter-spacing: 0.02em
+
+.pt-gh__graph-total
+  color: $clr-primary
+  white-space: nowrap
+
+.pt-gh__calendar-scroll
+  overflow-x: auto
+  overflow-y: hidden
+  padding-bottom: 2px
+  hide-scrollbar()
+
+.pt-gh__calendar-inner
+  --pt-gh-gap: 4px
+  min-width: 100%
+
+.pt-gh__months-row,
+.pt-gh__calendar
+  display: grid
+  grid-template-columns: 22px minmax(0, 1fr)
+  column-gap: 10px
+
+.pt-gh__months
+  display: grid
+  grid-template-columns: repeat(var(--pt-gh-weeks), minmax(0, 1fr))
+  column-gap: var(--pt-gh-gap)
+  height: 18px
+  font-family: $font-code
+  font-size: 10px
+  line-height: 1.2
+  letter-spacing: -0.02em
+  color: $clr-text-secondary
+
+  span
+    min-width: 0
+    white-space: nowrap
+
+.pt-gh__calendar
+  align-items: stretch
+
+.pt-gh__weekdays
+  display: grid
+  grid-template-rows: repeat(7, 1fr)
+  row-gap: var(--pt-gh-gap)
+  align-items: center
+  justify-items: end
+  padding-right: 1px
+  font-family: $font-code
+  font-size: 10px
+  line-height: 1
+  color: $clr-text-secondary
+
+.pt-gh__grid
+  display: grid
+  grid-template-columns: repeat(var(--pt-gh-weeks), minmax(0, 1fr))
+  grid-template-rows: repeat(7, auto)
+  grid-auto-flow: column
+  column-gap: var(--pt-gh-gap)
+  row-gap: var(--pt-gh-gap)
+  min-width: 0
+  outline: none
+
+  &:focus-visible
+    outline: 2px solid rgba($clr-primary, 0.55)
+    outline-offset: 6px
+    border-radius: 6px
+
+.pt-gh__cell
+  position: relative
+  display: block
+  width: 100%
+  aspect-ratio: 1 / 1
+  border-radius: 2px
+  background: rgba(255, 255, 255, 0.055)
+  cursor: default
+  transition: background $transition-fast, transform $transition-fast, box-shadow $transition-fast
+
+  &--l1
+    background: rgba($clr-primary, 0.24)
+
+  &--l2
+    background: rgba($clr-primary, 0.46)
+
+  &--l3
+    background: rgba($clr-primary, 0.72)
+
+  &--l4
+    background: $clr-primary
+    box-shadow: 0 0 10px rgba($clr-primary, 0.3)
+
+  &--void
+    visibility: hidden
+
+  &[data-date]:hover,
+  &[data-date]:focus-visible
+    z-index: 2
+    outline: none
+    transform: scale(1.45)
+    box-shadow: 0 0 0 1.5px $clr-bg, 0 0 0 3px $clr-primary
+
+.pt-gh__tip
+  position: absolute
+  z-index: 12
+  left: 0
+  top: 0
+  transform: translate(-50%, -100%)
+  max-width: 260px
+  padding: 6px 10px
+  border-radius: 8px
+  border: 1px solid rgba($clr-primary, 0.3)
+  background: #050806
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55)
+  color: $clr-text
+  font-family: $font-code
+  font-size: 11px
+  line-height: 1.35
+  white-space: nowrap
+  pointer-events: none
+  opacity: 0
+  transition: opacity 120ms ease
+
+  &.is-visible
+    opacity: 1
+
+.pt-gh__footer
+  display: flex
+  flex-wrap: wrap
+  align-items: center
+  justify-content: space-between
+  gap: 10px 18px
+  font-family: $font-code
+  font-size: 11px
+  color: $clr-text-secondary
+
+.pt-gh__summary
+  color: $clr-text-secondary
+
+.pt-gh__legend
+  display: flex
+  align-items: center
+  gap: 4px
+
+.pt-gh__legend-label
+  font-size: 10px
+  color: $clr-text-disabled
+
+.pt-gh__legend-label:first-child
+  margin-right: 3px
+
+.pt-gh__legend-label:last-child
+  margin-left: 3px
+
+.pt-gh__legend-cell
+  width: 10px
+  height: 10px
+  border-radius: 2px
+  background: rgba(255, 255, 255, 0.055)
+
+  &--l1
+    background: rgba($clr-primary, 0.24)
+
+  &--l2
+    background: rgba($clr-primary, 0.46)
+
+  &--l3
+    background: rgba($clr-primary, 0.72)
+
+  &--l4
+    background: $clr-primary
+
+.pt-gh__scroll-hint
+  display: none
+  font-family: $font-code
+  font-size: 10px
+  color: $clr-text-disabled
+  text-align: center
+
+// ── 侧栏紧凑版：网格保留可读尺寸，横向滑动查看全年 ──
+.pt-widget--github:not(.pt-widget--github-panel) > .pt-gh__top
+  margin-bottom: 18px
+  padding-bottom: 12px
+
+.pt-gh--compact
+  display: flex
+  flex-direction: column
+  gap: 16px
+
+  .pt-gh__head
+    margin-bottom: 0
+
+  .pt-gh__total
+    flex-direction: row
+    align-items: baseline
+    gap: 8px
+
+    strong
+      font-size: 2.2rem
+
+  .pt-gh__stats
+    grid-template-columns: repeat(4, minmax(0, 1fr))
+    gap: 4px
+    margin-top: 0
+
+  .pt-gh__stat
+    padding: 7px 2px
+    border-radius: 8px
+    background: rgba(255, 255, 255, 0.032)
+    border: 1px solid rgba(255, 255, 255, 0.05)
+
+    strong
+      font-size: 13px
+
+    span
+      font-size: 10px
+
+  .pt-gh__calendar-inner
+    --pt-gh-gap: 3px
+    min-width: 460px
+
+  .pt-gh__months-row,
+  .pt-gh__calendar
+    grid-template-columns: 20px minmax(0, 1fr)
+    column-gap: 8px
+
+  .pt-gh__graph-head
+    font-size: 10px
+
+  .pt-gh__footer
+    font-size: 10px
+
+  .pt-gh__scroll-hint
+    display: block
+
+// ── 空态 / 错误态 ──
+.pt-gh__state
+  display: flex
+  flex-wrap: wrap
+  align-items: center
+  gap: 12px
+  padding: 18px 20px
+  border-radius: 12px
+  border: 1px dashed rgba(255, 255, 255, 0.12)
+  background: rgba(255, 255, 255, 0.02)
+  color: $clr-text-secondary
+  font-size: 13px
+  line-height: 1.6
+
+  p
+    margin: 0
+
+.pt-gh__state-link
+  display: inline-flex
+  align-items: center
+  padding: 5px 11px
+  border-radius: $radius-full
+  border: 1px solid rgba($clr-primary, 0.3)
+  font-family: $font-code
+  font-size: 11px
+  color: $clr-primary
+  text-decoration: none
+  transition: background $transition-fast, border-color $transition-fast
+
+  &:hover
+    background: rgba($clr-primary, 0.08)
+    border-color: rgba($clr-primary, 0.5)
+    text-decoration: none
+
+.pt-gh__error
+  margin: 0
+  font-size: $font-scale-sm
+  color: $clr-text-disabled
+
+.pt-gh__graph--empty
+  justify-content: center
+  min-height: 150px
+
+// ── 骨架屏 ──
+.pt-gh-skeleton
+  display: grid
+  grid-template-columns: minmax(200px, 250px) minmax(0, 1fr)
+  gap: 36px
+
+.pt-gh-skeleton__profile
+  display: flex
+  flex-direction: column
+  gap: 12px
+
+.pt-gh-skeleton__graph
+  display: flex
+  flex-direction: column
+  gap: 14px
+
+.pt-gh-skeleton__avatar
+  width: 52px
+  height: 52px
+  border-radius: 16px
+
+.pt-gh-skeleton__line
+  width: 78%
+  height: 12px
+  border-radius: 6px
+
+  &--short
+    width: 46%
+
+.pt-gh-skeleton__bar
+  width: 38%
+  height: 12px
+  border-radius: 6px
+
+.pt-gh-skeleton__grid
+  width: 100%
+  height: 108px
+  border-radius: 8px
+
+.pt-gh-skeleton__avatar,
+.pt-gh-skeleton__line,
+.pt-gh-skeleton__bar,
+.pt-gh-skeleton__grid
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.035) 25%, rgba(255, 255, 255, 0.08) 50%, rgba(255, 255, 255, 0.035) 75%)
+  background-size: 200% 100%
+  animation: ptShimmer 1.6s linear infinite
+
+.pt-widget--github:not(.pt-widget--github-panel) .pt-gh-skeleton
+  grid-template-columns: minmax(0, 1fr)
+  gap: 18px
+
+// ── 响应式 ──
+@media (max-width: 1024px)
+  .pt-widget--github-panel
+    padding: 24px
+
+  .pt-gh--panel
+    grid-template-columns: minmax(0, 1fr)
+    gap: 24px
+
+    .pt-gh__profile
+      display: grid
+      grid-template-columns: minmax(0, 1fr) auto
+      align-items: end
+      gap: 14px 24px
+      padding-right: 0
+      padding-bottom: 22px
+      border-right: 0
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08)
+
+    .pt-gh__head
+      margin-bottom: 0
+
+    .pt-gh__total
+      margin: 0
+      align-items: flex-end
+      text-align: right
+
+      strong
+        font-size: 3rem
+
+    .pt-gh__stats
+      grid-column: 1 / -1
+      grid-template-columns: repeat(4, minmax(0, 1fr))
+      margin-top: 0
+
+@media (max-width: 640px)
+  .pt-widget--github-panel
+    padding: 20px 16px 18px
+    margin-bottom: $space-lg
+
+  .pt-widget--github-panel > .pt-gh__top
+    margin-bottom: 18px
+
+  .pt-gh--panel
+    .pt-gh__profile
+      display: flex
+      flex-direction: column
+      align-items: stretch
+      gap: 16px
+
+    .pt-gh__total
+      align-items: flex-start
+      text-align: left
+
+      strong
+        font-size: 2.9rem
+
+    .pt-gh__stats
+      grid-template-columns: repeat(2, minmax(0, 1fr))
+
+    .pt-gh__calendar-inner
+      --pt-gh-gap: 4px
+      min-width: 500px
+
+    .pt-gh__scroll-hint
+      display: block
+
+    .pt-gh__footer
+      flex-direction: column
+      align-items: flex-start
+      gap: 10px
+
+  .pt-gh-skeleton
+    grid-template-columns: minmax(0, 1fr)
+    gap: 18px

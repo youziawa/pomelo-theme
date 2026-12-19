@@ -2,10 +2,17 @@
   const sidebarPos = (theme.sidebar && theme.sidebar.position === 'left') ? 'left' : 'right'
   const featuredEnabled = !(theme.post && theme.post.featured === false)
   const isFirstPage = !page.current || page.current === 1
+  const widgets = (theme.sidebar && Array.isArray(theme.sidebar.widgets)) ? theme.sidebar.widgets : []
+  const github = theme.github || {}
+  const showContributionPanel = isFirstPage && widgets.indexOf('github-status') !== -1 && !!github.username && github.show_heatmap !== false
 %>
 
 <% if (theme.hero && theme.hero.enable !== false && isFirstPage) { %>
   <%- partial('_partial/hero', { config: config, theme: theme, site: site }) %>
+<% } %>
+
+<% if (showContributionPanel) { %>
+  <%- partial('_partial/widgets/github-status', { theme: theme, variant: 'panel' }) %>
 <% } %>
 
 <div class="pt-layout pt-layout--<%= sidebarPos %>-sidebar">
@@ -30,6 +37,11 @@
   </div>
 
   <aside class="pt-layout__sidebar">
-    <%- partial('_partial/sidebar', { config: config, theme: theme, site: site }) %>
+    <%- partial('_partial/sidebar', {
+      config: config,
+      theme: theme,
+      site: site,
+      skip: showContributionPanel ? ['github-status'] : []
+    }) %>
   </aside>
 </div>

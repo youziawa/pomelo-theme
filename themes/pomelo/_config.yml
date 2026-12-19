@@ -49,42 +49,43 @@ search:
 effects_toggle: true
 
 # ── 色彩主题 ──
+# 墨绿基底 + 柚子青柠单一强调色，杏色只做少量点缀。
 theme_color:
-  primary: "#00FFC8" # 霓虹青 — 链接、强调
-  accent: "#FF0088" # 品红 — 装饰、hover
-  highlight: "#FFD700" # 金色 — 重要提示
-  terminal_green: "#00FF41" # 终端绿 — 代码
-  warning: "#FF6B35"
-  info: "#5BC0EB"
-  background: "#08080F" # 深色基底
-  background_elevated: "#0E0E18"
-  text: "#D8D8E0"
-  text_secondary: "#9A9AB0"
-  text_disabled: "#5A5A6E"
-  acrylic_surface: "#161623" # 亚克力卡片底色
-  acrylic_tint: cyber # 预留
+  primary: "#D8FF5F" # 柚子青柠 — 主强调
+  accent: "#FFA07A" # 柔和杏色 — 少量 hover 点缀
+  highlight: "#F3EFE2" # 米白 — 标题与高亮文字
+  terminal_green: "#D8FF5F" # 终端 — 与主强调统一
+  warning: "#FFA07A"
+  info: "#A8BDAE"
+  background: "#070A08" # 墨绿黑基底
+  background_elevated: "#0B110D"
+  text: "#F1F3E9"
+  text_secondary: "#A7B2A8"
+  text_disabled: "#657168"
+  acrylic_surface: "#101611" # 亚克力卡片底色
+  acrylic_tint: citrus # 预留
 
 # ── 亚克力材质 ──
 acrylic:
-  card_blur: 20 # 卡片模糊度 (px)
-  header_blur: 28
-  drawer_blur: 36
-  modal_blur: 48
-  card_opacity: 0.80
-  header_opacity: 0.82
-  modal_opacity: 0.92
-  saturation: 130 # backdrop 饱和度 (%)
+  card_blur: 18 # 卡片模糊度 (px)
+  header_blur: 24
+  drawer_blur: 32
+  modal_blur: 40
+  card_opacity: 0.86
+  header_opacity: 0.86
+  modal_opacity: 0.94
+  saturation: 110 # backdrop 饱和度 (%)
   noise_texture: true # 噪声纹理叠加
   edge_highlight: true # 边框高光（上亮下暗）
 
 # ── 视觉效果 ──
 effects:
-  particles: true # 粒子背景
-  ambient: true # 环境光晕（让亚克力有可模糊的内容）
+  particles: false # 粒子背景
+  ambient: true # 环境光晕（单色克制）
   grid_lines: true # 网格线背景
-  scanline: true # 扫描线
+  scanline: false # 扫描线
   noise_bg: true # 背景噪点纹理
-  neon_glow: true # 标题霓虹发光
+  neon_glow: false # 标题霓虹发光
   typing_effect: true # 首页打字机效果
   glassmorphism: true # 全局亚克力（关闭则退化为纯色面板）
   neon_cursor: false # 预留
@@ -115,7 +116,7 @@ github:
   username: youziawa
   cache_time: 3600 # 浏览器缓存时间（秒）
   show_pinned: false # 预留
-  show_heatmap: false # 预留
+  show_heatmap: true # 贡献热力图（首页显示全宽面板，其余页面显示在侧栏）
 
 # ── 相册 ──
 gallery:

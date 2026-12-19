@@ -1,7 +1,7 @@
 // ===================================
 // Pomelo Theme — Ambient Glow
 // ===================================
-// 纯 CSS 径向渐变光斑：给亚克力提供「可模糊的内容」，不用 filter，移动端也负担得起。
+// 克制的单色环境光：青柠主光 + 深松绿反光，不再堆叠多色光斑。
 
 .pt-ambient
   position: fixed
@@ -9,37 +9,32 @@
   z-index: -2
   overflow: hidden
   pointer-events: none
+  background: $clr-bg
 
   &__blob
     position: absolute
     border-radius: 50%
-    animation: ptDrift 26s ease-in-out infinite alternate
+    animation: ptDrift 30s ease-in-out infinite alternate
     will-change: transform
 
     &--primary
-      width: min(62vw, 760px)
-      height: min(62vw, 760px)
-      top: -20%
-      left: -12%
-      background: radial-gradient(circle, rgba($clr-primary, 0.20) 0%, rgba($clr-primary, 0) 68%)
+      width: min(64vw, 820px)
+      height: min(64vw, 820px)
+      top: -30%
+      left: -18%
+      background: radial-gradient(circle, rgba($clr-primary, 0.13) 0%, rgba($clr-primary, 0.03) 38%, rgba($clr-primary, 0) 68%)
 
     &--accent
-      width: min(56vw, 680px)
-      height: min(56vw, 680px)
-      right: -14%
-      bottom: -22%
-      background: radial-gradient(circle, rgba($clr-accent, 0.18) 0%, rgba($clr-accent, 0) 68%)
-      animation-duration: 32s
-      animation-delay: -9s
+      width: min(58vw, 720px)
+      height: min(58vw, 720px)
+      right: -20%
+      bottom: -30%
+      background: radial-gradient(circle, rgba(52, 96, 70, 0.28) 0%, rgba(52, 96, 70, 0.05) 45%, rgba(52, 96, 70, 0) 70%)
+      animation-duration: 38s
+      animation-delay: -12s
 
     &--violet
-      width: min(46vw, 540px)
-      height: min(46vw, 540px)
-      top: 28%
-      left: 36%
-      background: radial-gradient(circle, rgba(124, 58, 237, 0.15) 0%, rgba(124, 58, 237, 0) 70%)
-      animation-duration: 38s
-      animation-delay: -16s
+      display: none
 
 @media (prefers-reduced-motion: reduce)
   .pt-ambient__blob
