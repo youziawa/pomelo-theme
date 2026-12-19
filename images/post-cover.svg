@@ -1,9 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
-  <rect width="1600" height="900" fill="#10111D"/>
-  <path d="M0 680C210 540 360 820 590 650S920 370 1160 540s280 10 440-130" stroke="#00FFC8" stroke-opacity=".22" stroke-width="2"/>
-  <path d="M0 740C200 620 420 820 650 700s330-360 570-210 250 40 380-60" stroke="#FF0088" stroke-opacity=".16" stroke-width="2"/>
-  <circle cx="1230" cy="220" r="132" stroke="#00FFC8" stroke-opacity=".16" stroke-width="2"/>
-  <circle cx="1230" cy="220" r="76" stroke="#00FFC8" stroke-opacity=".12" stroke-width="2"/>
-  <circle cx="1230" cy="220" r="8" fill="#FF0088" fill-opacity=".72"/>
-  <path d="M96 126h330M96 156h214" stroke="#D8D8E0" stroke-opacity=".18" stroke-width="2"/>
+  <defs>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1210 280) rotate(90) scale(620 820)">
+      <stop stop-color="#D8FF5F" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#D8FF5F" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" stroke="#F1F3E9" stroke-opacity=".055" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#0C1410"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <circle cx="1210" cy="280" r="260" stroke="#D8FF5F" stroke-opacity=".14" stroke-width="2"/>
+  <circle cx="1210" cy="280" r="176" stroke="#D8FF5F" stroke-opacity=".24" stroke-width="2"/>
+  <circle cx="1210" cy="280" r="94" stroke="#D8FF5F" stroke-opacity=".55" stroke-width="3"/>
+  <path d="M1210 186v188M1116 280h188M1144 214l132 132M1276 214 1144 346" stroke="#D8FF5F" stroke-opacity=".26" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="1210" cy="280" r="9" fill="#D8FF5F"/>
+  <path d="M0 690C210 540 360 820 590 650S920 370 1160 540s280 10 440-130" stroke="#D8FF5F" stroke-opacity=".34" stroke-width="2"/>
+  <path d="M0 760C200 640 420 840 650 720s330-360 570-210 250 40 380-60" stroke="#F1F3E9" stroke-opacity=".14" stroke-width="2"/>
+  <circle cx="590" cy="650" r="5" fill="#D8FF5F"/>
+  <circle cx="1160" cy="540" r="5" fill="#F1F3E9"/>
+  <path d="M96 126h330M96 156h214" stroke="#F1F3E9" stroke-opacity=".22" stroke-width="2"/>
 </svg>
