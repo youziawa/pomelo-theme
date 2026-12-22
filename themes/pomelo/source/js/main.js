@@ -286,33 +286,29 @@
       })
     },
 
-    // ── 回到顶部（带进度环） ──
+    // ── 回到顶部：悬浮胶囊 + 底部阅读进度线 ──
     initBackToTop () {
       const i18n = this.i18n
       const btn = doc.createElement('button')
+      const label = i18n.backToTop || 'Back to top'
       btn.type = 'button'
       btn.className = 'pt-back-to-top'
-      btn.setAttribute('aria-label', i18n.backToTop || 'Back to top')
+      btn.setAttribute('aria-label', label)
+      btn.title = label
       btn.innerHTML =
-        '<svg class="pt-back-to-top__ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"></circle></svg>' +
-        '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 15-6-6-6 6"/></svg>'
+        '<span class="pt-back-to-top__icon" aria-hidden="true">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="m5.5 11.5 6.5-6.5 6.5 6.5"></path></svg>' +
+        '</span>' +
+        '<span class="pt-back-to-top__label" aria-hidden="true"></span>' +
+        '<span class="pt-back-to-top__progress" aria-hidden="true"><i></i></span>'
+      btn.querySelector('.pt-back-to-top__label').textContent = label
       doc.body.appendChild(btn)
-
-      const circle = btn.querySelector('circle')
-      const radius = 20
-      const circumference = 2 * Math.PI * radius
-      if (circle) {
-        circle.style.strokeDasharray = String(circumference)
-        circle.style.strokeDashoffset = String(circumference)
-      }
 
       const self = this
       this.scroll.add(function () {
-        const progress = self.scrollProgress()
+        const progress = Math.min(1, Math.max(0, self.scrollProgress()))
         btn.classList.toggle('is-visible', (window.scrollY || 0) > 360)
-        if (circle) {
-          circle.style.strokeDashoffset = String(circumference * (1 - progress))
-        }
+        btn.style.setProperty('--pt-top-progress', progress.toFixed(4))
       })
 
       btn.addEventListener('click', function () {
