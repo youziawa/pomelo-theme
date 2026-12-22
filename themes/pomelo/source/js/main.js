@@ -66,6 +66,7 @@
         'initBackToTop',
         'initFooterRuntime',
         'initEffectsToggle',
+        'initSpotlight',
         'initTypewriter',
         'initReveal',
         'initTocSpy',
@@ -356,6 +357,33 @@
 
       btn.addEventListener('click', function () {
         window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' })
+      })
+    },
+
+    // ── 跟随鼠标的背景柔光（特效开启时生效） ──
+    initSpotlight () {
+      if (!doc.querySelector('.pt-ambient') || reducedMotion()) return
+      let frame = null
+      let pointerX = 0
+      let pointerY = 0
+
+      function apply () {
+        frame = null
+        if (root.classList.contains('pt-fx-off')) return
+        root.style.setProperty('--pt-pointer-x', pointerX + 'px')
+        root.style.setProperty('--pt-pointer-y', pointerY + 'px')
+      }
+
+      window.addEventListener('pointermove', function (event) {
+        if (event.pointerType === 'touch') return
+        pointerX = event.clientX
+        pointerY = event.clientY
+        if (!frame) frame = window.requestAnimationFrame(apply)
+      }, { passive: true })
+
+      window.addEventListener('blur', function () {
+        root.style.removeProperty('--pt-pointer-x')
+        root.style.removeProperty('--pt-pointer-y')
       })
     },
 

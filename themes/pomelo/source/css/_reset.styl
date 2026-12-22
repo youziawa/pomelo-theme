@@ -14,18 +14,20 @@
 // ── HTML / Body ──
 html
   font-size: $font-base
+  background: $clr-bg
   -webkit-text-size-adjust: 100%
   -webkit-font-smoothing: antialiased
   -moz-osx-font-smoothing: grayscale
   scroll-behavior: smooth
   scroll-padding-top: "calc(%s + %s)" % ($header-height $space-md)
 
+// 背景色放在 html 上，body 保持透明，负 z-index 的环境光与粒子层才不会被盖住
 body
   font-family: $font-body
   font-size: $font-scale-base
   line-height: $line-height-body
   color: $clr-text
-  background: $clr-bg
+  background: transparent
   min-height: 100vh
   overflow-x: hidden
   neon-scrollbar($clr-primary)
@@ -50,7 +52,7 @@ body
 
 // ── Grid / Noise / Scanline Background ──
 body.has-grid
-  grid-background(64px, 0.022)
+  grid-background(64px, 0.032)
 
 body.has-noise
   &::after

@@ -18,7 +18,7 @@ npm run deploy   # 部署（hexo-deployer-git）
 
 | 区域 | 功能 |
 |------|------|
-| 全局 | 亚克力材质系统、墨绿 + 青柠配色、单色环境光晕、网格线、噪点 |
+| 全局 | 亚克力材质系统、墨绿 + 青柠配色、环境光晕、粒子连线、鼠标追光、网格线、噪点 |
 | 页头 | 胶囊导航高亮、搜索按钮（`Ctrl K` / `/`）、特效开关、移动端抽屉菜单 |
 | 首页 | Hero（打字机、站点统计、终端卡片）、GitHub 贡献热力图、头条大卡片、双列文章卡片 |
 | 侧边栏 | 资料卡、GitHub 状态（可切换贡献热力图，带缓存）、最新文章、标签云、分类列表 |
@@ -42,8 +42,8 @@ acrylic:
   edge_highlight: true
 
 effects:               # 每一项都真实生效
-  particles: false
-  ambient: true        # 单色环境光晕
+  particles: true      # 单色粒子连线，会轻微避让鼠标
+  ambient: true        # 环境光晕 + 跟随鼠标的柔光
   grid_lines: true
   scanline: false
   noise_bg: true

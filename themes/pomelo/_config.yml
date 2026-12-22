@@ -80,8 +80,8 @@ acrylic:
 
 # ── 视觉效果 ──
 effects:
-  particles: false # 粒子背景
-  ambient: true # 环境光晕（单色克制）
+  particles: true # 单色粒子连线（轻微避让鼠标）
+  ambient: true # 环境光晕 + 跟随鼠标的柔光
   grid_lines: true # 网格线背景
   scanline: false # 扫描线
   noise_bg: true # 背景噪点纹理
