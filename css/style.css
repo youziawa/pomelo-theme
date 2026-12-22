@@ -4020,7 +4020,6 @@ body.pt-no-line-number .pt-post__content .highlight .gutter {
   pointer-events: none;
 }
 .pt-back-to-top {
-  --pt-top-progress: 0;
   position: fixed;
   right: 24px;
   bottom: 24px;
@@ -4076,26 +4075,29 @@ body.pt-no-line-number .pt-post__content .highlight .gutter {
   color: #a7b2a8;
   transition: color 150ms ease;
 }
-.pt-back-to-top__progress {
+.pt-back-to-top__ring {
   position: absolute;
-  left: 22px;
-  right: 22px;
-  bottom: 0;
-  height: 2px;
-  overflow: hidden;
-  border-radius: 2px;
-  background: rgba(255,255,255,0.07);
-  pointer-events: none;
-}
-.pt-back-to-top__progress i {
-  display: block;
+  inset: 0;
   width: 100%;
   height: 100%;
-  border-radius: inherit;
-  background: #d8ff5f;
-  transform: scaleX(var(--pt-top-progress));
-  transform-origin: left center;
-  transition: transform 120ms linear;
+  overflow: visible;
+  pointer-events: none;
+}
+.pt-back-to-top__ring rect {
+  fill: none;
+}
+.pt-back-to-top__ring-track {
+  stroke: rgba(255,255,255,0.09);
+  stroke-width: 1;
+}
+.pt-back-to-top__ring-value {
+  stroke: #d8ff5f;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  filter: drop-shadow(0 0 4px rgba(216,255,95,0.45));
+  transition: stroke-dashoffset 120ms linear, stroke-width 150ms ease;
 }
 .pt-back-to-top.is-visible {
   opacity: 1;
@@ -4120,6 +4122,9 @@ body.pt-no-line-number .pt-post__content .highlight .gutter {
 .pt-back-to-top:hover .pt-back-to-top__label {
   color: #f1f3e9;
 }
+.pt-back-to-top:hover .pt-back-to-top__ring-value {
+  stroke-width: 2.4;
+}
 .pt-back-to-top:active {
   transform: scale(0.97);
 }
@@ -4139,10 +4144,6 @@ body.pt-no-line-number .pt-post__content .highlight .gutter {
     width: 32px;
     height: 32px;
   }
-  .pt-back-to-top__progress {
-    left: 20px;
-    right: 20px;
-  }
 }
 @media (max-width: 420px) {
   .pt-back-to-top {
@@ -4151,10 +4152,6 @@ body.pt-no-line-number .pt-post__content .highlight .gutter {
   }
   .pt-back-to-top__label {
     display: none;
-  }
-  .pt-back-to-top__progress {
-    left: 16px;
-    right: 16px;
   }
 }
 .pt-comments {
