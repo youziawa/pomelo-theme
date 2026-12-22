@@ -286,7 +286,7 @@
       })
     },
 
-    // ── 回到顶部：悬浮胶囊 + 底部阅读进度线 ──
+    // ── 回到顶部：悬浮胶囊 + 外轮廓进度环 ──
     initBackToTop () {
       const i18n = this.i18n
       const btn = doc.createElement('button')
@@ -296,19 +296,62 @@
       btn.setAttribute('aria-label', label)
       btn.title = label
       btn.innerHTML =
+        '<svg class="pt-back-to-top__ring" aria-hidden="true">' +
+          '<rect class="pt-back-to-top__ring-track"></rect>' +
+          '<rect class="pt-back-to-top__ring-value" pathLength="100"></rect>' +
+        '</svg>' +
         '<span class="pt-back-to-top__icon" aria-hidden="true">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="m5.5 11.5 6.5-6.5 6.5 6.5"></path></svg>' +
         '</span>' +
-        '<span class="pt-back-to-top__label" aria-hidden="true"></span>' +
-        '<span class="pt-back-to-top__progress" aria-hidden="true"><i></i></span>'
+        '<span class="pt-back-to-top__label" aria-hidden="true"></span>'
       btn.querySelector('.pt-back-to-top__label').textContent = label
       doc.body.appendChild(btn)
 
+      const ring = btn.querySelector('.pt-back-to-top__ring')
+      const ringTrack = btn.querySelector('.pt-back-to-top__ring-track')
+      const ringValue = btn.querySelector('.pt-back-to-top__ring-value')
+      let currentProgress = 0
+
+      function setProgress (value) {
+        currentProgress = Math.min(1, Math.max(0, value))
+        if (ringValue) {
+          ringValue.style.strokeDashoffset = String(100 * (1 - currentProgress))
+        }
+      }
+
+      // 让圆角矩形进度环始终贴合胶囊（桌面）或圆钮（手机）的真实尺寸
+      function syncRing () {
+        const width = btn.offsetWidth
+        const height = btn.offsetHeight
+        if (!ring || !width || !height) return
+        ring.setAttribute('viewBox', '0 0 ' + width + ' ' + height)
+        const inset = 1
+        const rectWidth = width - inset * 2
+        const rectHeight = height - inset * 2
+        const radius = rectHeight / 2
+        ;[ringTrack, ringValue].forEach(function (rect) {
+          if (!rect) return
+          rect.setAttribute('x', String(inset))
+          rect.setAttribute('y', String(inset))
+          rect.setAttribute('width', String(rectWidth))
+          rect.setAttribute('height', String(rectHeight))
+          rect.setAttribute('rx', String(radius))
+          rect.setAttribute('ry', String(radius))
+        })
+        setProgress(currentProgress)
+      }
+
+      syncRing()
+      if ('ResizeObserver' in window && ring) {
+        try {
+          new window.ResizeObserver(syncRing).observe(btn)
+        } catch (err) {}
+      }
+
       const self = this
       this.scroll.add(function () {
-        const progress = Math.min(1, Math.max(0, self.scrollProgress()))
         btn.classList.toggle('is-visible', (window.scrollY || 0) > 360)
-        btn.style.setProperty('--pt-top-progress', progress.toFixed(4))
+        setProgress(self.scrollProgress())
       })
 
       btn.addEventListener('click', function () {
