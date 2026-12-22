@@ -56,7 +56,6 @@ sidebar:
   position: right # left / right
   widgets:
     - profile
-    - github-status
     - recent-posts
     - tag-cloud
     - category-list
@@ -75,6 +74,8 @@ profile:
 ```
 
 `sidebar.position` 决定侧边栏在左还是在右；桌面端侧边栏会随页面吸顶，窄屏下自动排到内容下方，不会挤压文章和相册网格。页面保持一列时，图片卡片也会随可用宽度调整展示面积。
+
+GitHub 面板只在首页展示，不参与其他页面的侧边栏渲染。
 
 ## 文章页目录
 

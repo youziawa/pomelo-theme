@@ -38,7 +38,7 @@ npm run build
 | --- | --- | --- |
 | `title` | 浏览器标题与站点名 | 使用简短、易记的名称 |
 | `author` | 文章版权署名 | 填写作者或团队名称 |
-| `github.username` | 侧边栏 GitHub 状态 | 填 GitHub 用户名 |
+| `github.username` | 首页 GitHub 贡献面板 | 填 GitHub 用户名 |
 | `menu` | 顶部导航 | 保留常用页面，避免过长 |
 
 ```yaml

@@ -49,7 +49,7 @@ npm run deploy   # 生成并部署到 GitHub Pages
 | 全局 | 工业石墨 + 琥珀配色、亚克力材质、环境光晕、粒子连线、鼠标追光、主次工程网格、噪点、页面切换遮罩 |
 | 页头 | 吸顶页头、工业面板式导航高亮、搜索按钮（`Ctrl K` / `/`）、特效开关、移动端抽屉菜单 |
 | 首页 | Hero（标题、打字机轮播、站点统计、终端卡片）、GitHub 贡献热力图、头条文章卡片、双列文章卡片 |
-| 侧边栏 | 资料卡、最新文章、标签云、分类列表；GitHub 紧凑卡片可选 |
+| 侧边栏 | 资料卡、最新文章、标签云、分类列表（GitHub 面板仅在首页展示） |
 | 文章页 | 面包屑、封面、吸顶目录（滚动高亮）、阅读时间、字数统计、代码块工具栏、版权声明、上下篇、相关文章 |
 | 页面 | 归档时间轴、分类、标签、友链、相册（筛选 / 搜索 / 灯箱）、关于、404 |
 | 搜索 | 构建时生成本地 JSON 索引，支持标题、正文、分类、标签关键词匹配 |
@@ -149,7 +149,6 @@ sidebar:
   position: right       # left / right
   widgets:
     - profile
-    - github-status
     - recent-posts
     - tag-cloud
     - category-list
@@ -181,15 +180,14 @@ github:
   cache_time: 3600      # 浏览器缓存时间（秒）
   show_heatmap: true    # 是否显示贡献热力图
   home_panel: true      # 首页全宽 GitHub 面板
-  sidebar_card: false   # 其他页面侧栏紧凑卡片
 ```
 
-- 默认只在首页显示全宽面板，包含头像、简介、近一年贡献总数、仓库 / 关注数据与 53 周贡献热力图。
+- GitHub 面板只在首页显示，包含头像、简介、近一年贡献总数、仓库 / 关注数据与 53 周贡献热力图；其他页面的侧边栏不会显示 GitHub 提交情况。
 - 热力图支持五级贡献颜色、悬浮日期与次数提示、方向键和 `Home` / `End` 键浏览；窄屏下可横向滑动查看全年。
 - `show_heatmap: false` 时关闭热力图，仅保留头像、贡献总数与统计信息。
 - 用户资料来自 GitHub API，贡献日历来自 `github-contributions-api.jogruber.de`。
 - 数据按 `cache_time` 缓存到 `localStorage`；接口异常时优先回退缓存，否则显示降级提示与 GitHub 跳转链接。
-- 需要侧栏卡片时，将 `sidebar_card` 设为 `true`；首页是否显示全宽面板由 `home_panel` 控制。
+- 首页是否显示 GitHub 面板由 `home_panel` 控制；`sidebar.widgets` 中的 `github-status` 已不再支持。
 
 ### 页脚与备案号
 
