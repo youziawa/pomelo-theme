@@ -85,10 +85,10 @@ acrylic-noise()
 // ── Edge Highlight (top-light, bottom-dark glass illusion) ──
 acrylic-edge-highlight()
   if $acrylic-edge
-    border-top: 1px solid rgba(255, 255, 255, 0.08)
-    border-left: 1px solid rgba(255, 255, 255, 0.05)
-    border-right: 1px solid rgba(255, 255, 255, 0.05)
-    border-bottom: 1px solid rgba(0, 0, 0, 0.3)
+    border-top: 1px solid rgba($clr-highlight, 0.095)
+    border-left: 1px solid rgba($clr-highlight, 0.055)
+    border-right: 1px solid rgba($clr-highlight, 0.055)
+    border-bottom: 1px solid rgba(0, 0, 0, 0.34)
 
 // ── Interactive Lift ──
 acrylic-interactive()
@@ -141,9 +141,11 @@ html.pt-fx-off
   body.has-scanline::before
     display: none
 
-// ── Grid Background ──
-grid-background($size = 40px, $opacity = 0.03)
+// ── Grid Background — 工程图纸式主次网格 ──
+grid-background($size = 40px, $opacity = 0.03, $major = 256px)
   background-image:
-    linear-gradient(rgba($clr-primary, $opacity) 1px, transparent 1px),
-    linear-gradient(90deg, rgba($clr-primary, $opacity) 1px, transparent 1px)
-  background-size: $size $size
+    linear-gradient(rgba($clr-highlight, 0.052) 1px, transparent 1px),
+    linear-gradient(90deg, rgba($clr-highlight, 0.052) 1px, transparent 1px),
+    linear-gradient(rgba($clr-highlight, $opacity) 1px, transparent 1px),
+    linear-gradient(90deg, rgba($clr-highlight, $opacity) 1px, transparent 1px)
+  background-size: $major $major, $major $major, $size $size, $size $size

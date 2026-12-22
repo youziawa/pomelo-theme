@@ -1,7 +1,7 @@
 // ===================================
 // Pomelo Theme — Ambient Glow & Pointer Light
 // ===================================
-// 单色青柠氛围：两团缓慢漂移的环境光 + 跟随鼠标的柔光，不引入额外色相。
+// 工业氛围：琥珀主光 + 冷灰青副光，低饱和、低透明，避免高饱和荧光感。
 
 .pt-ambient
   position: fixed
@@ -10,7 +10,7 @@
   overflow: hidden
   pointer-events: none
   background:
-    radial-gradient(560px circle at var(--pt-pointer-x, 50vw) var(--pt-pointer-y, 20vh), rgba($clr-primary, 0.11) 0%, rgba($clr-primary, 0.035) 36%, rgba($clr-primary, 0) 68%),
+    radial-gradient(560px circle at var(--pt-pointer-x, 50vw) var(--pt-pointer-y, 20vh), rgba($clr-primary, 0.09) 0%, rgba($clr-primary, 0.028) 36%, rgba($clr-primary, 0) 68%),
     $clr-bg
 
   &__blob
@@ -24,14 +24,14 @@
       height: min(72vw, 920px)
       top: -24%
       left: -14%
-      background: radial-gradient(circle, rgba($clr-primary, 0.19) 0%, rgba($clr-primary, 0.055) 38%, rgba($clr-primary, 0) 68%)
+      background: radial-gradient(circle, rgba($clr-primary, 0.16) 0%, rgba($clr-primary, 0.045) 38%, rgba($clr-primary, 0) 68%)
 
     &--accent
       width: min(66vw, 820px)
       height: min(66vw, 820px)
       right: -16%
       bottom: -24%
-      background: radial-gradient(circle, rgba(66, 132, 94, 0.36) 0%, rgba(66, 132, 94, 0.08) 44%, rgba(66, 132, 94, 0) 70%)
+      background: radial-gradient(circle, rgba($clr-info, 0.18) 0%, rgba($clr-info, 0.05) 44%, rgba($clr-info, 0) 70%)
       animation-duration: 36s
       animation-delay: -12s
 

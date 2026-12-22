@@ -4,37 +4,39 @@
 // 颜色与亚克力参数由主题 _config.yml 驱动（见 scripts/stylus.js），
 // 配置缺失或格式不合法时回退到这里的默认值。
 
-// ── Color Palette ──
-$clr-primary        = pt-color('theme_color.primary', '#D8FF5F')   // pomelo citrus
-$clr-accent         = pt-color('theme_color.accent', '#FFA07A')    // soft apricot (used sparingly)
-$clr-highlight      = pt-color('theme_color.highlight', '#F3EFE2') // warm paper
-$clr-terminal       = pt-color('theme_color.terminal_green', '#D8FF5F')
-$clr-warning        = pt-color('theme_color.warning', '#FFA07A')
-$clr-info           = pt-color('theme_color.info', '#A8BDAE')
+// ── Color Palette — Industrial Endfield-inspired ──
+// 中性石墨炭黑打底，暖象牙白阅读，工程琥珀只承担强调，冷灰青做少量信息色。
+$clr-primary        = pt-color('theme_color.primary', '#E8A33D')   // safety amber
+$clr-accent         = pt-color('theme_color.accent', '#C96F45')    // oxidized copper
+$clr-highlight      = pt-color('theme_color.highlight', '#EEE8D8') // warm ivory
+$clr-terminal       = pt-color('theme_color.terminal_green', '#B3C2A7') // industrial sage
+$clr-warning        = pt-color('theme_color.warning', '#C96F45')
+$clr-info           = pt-color('theme_color.info', '#8FA8A3')      // cool steel-teal
+$clr-on-primary     = pt-color('theme_color.on_primary', '#15130E') // dark ink on amber
 
-$clr-bg             = pt-color('theme_color.background', '#070A08')
-$clr-bg-elevated    = pt-color('theme_color.background_elevated', '#0B110D')
-$clr-text           = pt-color('theme_color.text', '#F1F3E9')
-$clr-text-secondary = pt-color('theme_color.text_secondary', '#A7B2A8')
-$clr-text-disabled  = pt-color('theme_color.text_disabled', '#657168')
+$clr-bg             = pt-color('theme_color.background', '#121413')
+$clr-bg-elevated    = pt-color('theme_color.background_elevated', '#181B19')
+$clr-text           = pt-color('theme_color.text', '#ECE8DF')
+$clr-text-secondary = pt-color('theme_color.text_secondary', '#A6ABA1')
+$clr-text-disabled  = pt-color('theme_color.text_disabled', '#6D7169')
 
 // ── Acrylic Surfaces ──
-$acrylic-surface      = pt-color('theme_color.acrylic_surface', '#101611')
-$acrylic-header-base  = pt-color('theme_color.acrylic_header', '#0A0F0B')
-$acrylic-modal-base   = pt-color('theme_color.acrylic_modal', '#070A08')
+$acrylic-surface      = pt-color('theme_color.acrylic_surface', '#1D201E')
+$acrylic-header-base  = pt-color('theme_color.acrylic_header', '#151816')
+$acrylic-modal-base   = pt-color('theme_color.acrylic_modal', '#0F1110')
 
 $acrylic-card-opacity   = pt-num('acrylic.card_opacity', 0.86)
 $acrylic-header-opacity = pt-num('acrylic.header_opacity', 0.86)
 $acrylic-drawer-opacity = pt-num('acrylic.drawer_opacity', 0.94)
 $acrylic-modal-opacity  = pt-num('acrylic.modal_opacity', 0.94)
 
-$acrylic-border        = rgba(255, 255, 255, 0.08)
-$acrylic-border-header = rgba(255, 255, 255, 0.07)
-$acrylic-border-modal  = rgba(255, 255, 255, 0.11)
-$acrylic-highlight-top = rgba(255, 255, 255, 0.07)
-$acrylic-cyan-tint     = rgba($clr-primary, 0.07)
-$acrylic-magenta-tint  = rgba($clr-accent, 0.06)
-$acrylic-green-tint    = rgba($clr-primary, 0.04)
+$acrylic-border        = rgba($clr-highlight, 0.11)
+$acrylic-border-header = rgba($clr-highlight, 0.085)
+$acrylic-border-modal  = rgba($clr-highlight, 0.14)
+$acrylic-highlight-top = rgba($clr-highlight, 0.07)
+$acrylic-cyan-tint     = rgba($clr-primary, 0.08)
+$acrylic-magenta-tint  = rgba($clr-accent, 0.07)
+$acrylic-green-tint    = rgba($clr-terminal, 0.045)
 
 // ── Feature Switches (from _config.yml) ──
 $acrylic-noise = pt-bool('acrylic.noise_texture', true)
@@ -53,7 +55,7 @@ $font-scale-xl    = 2.5rem    // 40px — hero
 $font-scale-2xl   = 3.25rem   // 52px — hero display
 
 $font-body        = "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Hiragino Sans GB", sans-serif
-$font-display     = "Avenir Next", "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif
+$font-display     = "Bahnschrift", "DIN Alternate", "Avenir Next", "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif
 $font-code        = "JetBrains Mono", "Fira Code", "Cascadia Code", "Consolas", monospace
 
 $line-height-body    = 1.8
@@ -75,10 +77,10 @@ $space-2xl  = 48px
 $space-3xl  = 64px
 
 // ── Border Radius ──
-$radius-sm   = 6px
-$radius-md   = 10px
-$radius-lg   = 16px
-$radius-xl   = 22px
+$radius-sm   = 4px
+$radius-md   = 7px
+$radius-lg   = 12px
+$radius-xl   = 16px
 $radius-full = 999px
 
 // ── Z-Index Scale ──
@@ -98,15 +100,15 @@ $blur-modal  = pt-px('acrylic.modal_blur', 40)
 
 $saturate-acrylic = pt-percent('acrylic.saturation', 110)
 
-// ── Neon Glow Presets ──
-$glow-primary-sm = 0 0 6px rgba($clr-primary, 0.25)
-$glow-primary-md = 0 0 10px rgba($clr-primary, 0.2), 0 0 40px rgba($clr-primary, 0.08)
-$glow-accent-sm  = 0 0 6px rgba($clr-accent, 0.25)
-$glow-accent-md  = 0 0 10px rgba($clr-accent, 0.2), 0 0 40px rgba($clr-accent, 0.08)
+// ── Warm Glow Presets (工业指示灯式微光，克制使用) ──
+$glow-primary-sm = 0 0 6px rgba($clr-primary, 0.22)
+$glow-primary-md = 0 0 10px rgba($clr-primary, 0.16), 0 0 40px rgba($clr-primary, 0.06)
+$glow-accent-sm  = 0 0 6px rgba($clr-accent, 0.2)
+$glow-accent-md  = 0 0 10px rgba($clr-accent, 0.16), 0 0 40px rgba($clr-accent, 0.06)
 
 // ── Shadows ──
 $shadow-card       = 0 1px 0 rgba(255, 255, 255, 0.02), 0 24px 60px -38px rgba(0, 0, 0, 0.85)
-$shadow-card-hover = 0 1px 0 rgba(255, 255, 255, 0.04), 0 34px 76px -36px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba($clr-primary, 0.14)
+$shadow-card-hover = 0 1px 0 rgba(255, 255, 255, 0.04), 0 34px 76px -36px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba($clr-primary, 0.16)
 $shadow-header     = 0 1px 0 rgba(255, 255, 255, 0.03), 0 14px 44px rgba(0, 0, 0, 0.28)
 $shadow-modal      = 0 28px 90px rgba(0, 0, 0, 0.72)
 

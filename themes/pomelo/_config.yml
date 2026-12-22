@@ -49,21 +49,24 @@ search:
 effects_toggle: true
 
 # ── 色彩主题 ──
-# 墨绿基底 + 柚子青柠单一强调色，杏色只做少量点缀。
+# 终末地式工业风：中性石墨炭黑 + 暖象牙白 + 工程琥珀 + 冷灰青信息色。
 theme_color:
-  primary: "#D8FF5F" # 柚子青柠 — 主强调
-  accent: "#FFA07A" # 柔和杏色 — 少量 hover 点缀
-  highlight: "#F3EFE2" # 米白 — 标题与高亮文字
-  terminal_green: "#D8FF5F" # 终端 — 与主强调统一
-  warning: "#FFA07A"
-  info: "#A8BDAE"
-  background: "#070A08" # 墨绿黑基底
-  background_elevated: "#0B110D"
-  text: "#F1F3E9"
-  text_secondary: "#A7B2A8"
-  text_disabled: "#657168"
-  acrylic_surface: "#101611" # 亚克力卡片底色
-  acrylic_tint: citrus # 预留
+  primary: "#E8A33D" # 工程琥珀 — 主强调、交互与热力图
+  accent: "#C96F45" # 氧化铜橙 — 次强调，克制使用
+  highlight: "#EEE8D8" # 暖象牙白 — 标题与高亮文字
+  terminal_green: "#B3C2A7" # 工业灰绿 — 终端与运行状态
+  warning: "#C96F45"
+  info: "#8FA8A3" # 冷灰青 — 信息与辅助氛围光
+  background: "#121413" # 石墨炭黑基底
+  background_elevated: "#181B19"
+  text: "#ECE8DF" # 暖白正文
+  text_secondary: "#A6ABA1"
+  text_disabled: "#6D7169"
+  acrylic_surface: "#1D201E" # 亚克力卡片底色
+  acrylic_header: "#151816" # 顶栏底色
+  acrylic_modal: "#0F1110" # 弹窗底色
+  on_primary: "#15130E" # 琥珀底上的深色文字
+  acrylic_tint: industrial # 预留
 
 # ── 亚克力材质 ──
 acrylic:

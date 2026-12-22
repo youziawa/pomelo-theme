@@ -28,7 +28,7 @@
       const rgb = /^rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)/i.exec(raw)
       if (rgb) return rgb[1] + ', ' + rgb[2] + ', ' + rgb[3]
     } catch (err) {}
-    return '216, 255, 95'
+    return '232, 163, 61'
   }
 
   const canvas = doc.createElement('canvas')

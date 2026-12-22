@@ -19,7 +19,7 @@ card_style: text
 
 ### 强调与链接
 
-使用 **加粗** 标记结论，用 *斜体* 表示语气上的补充。链接会保留霓虹青色和下划线偏移，例如 [Hexo 官方文档](https://hexo.io/docs/)。
+使用 **加粗** 标记结论，用 *斜体* 表示语气上的补充。链接会保留工程琥珀色和下划线偏移，例如 [Hexo 官方文档](https://hexo.io/docs/)。
 
 ### 列表
 
@@ -47,8 +47,8 @@ card_style: text
 
 ```js
 const palette = {
-  primary: '#00FFC8',
-  accent: '#FF0088'
+  primary: '#E8A33D',
+  accent: '#C96F45'
 }
 
 document.documentElement.style.setProperty('--primary', palette.primary)
