@@ -8,10 +8,10 @@
 
 <!-- 关键样式：必须在外部样式表之前，让画布从第一帧起就是深色，并提供页面切换的遮罩层 -->
 <style>
-  html { background: #070A08; }
+  html { background: #121413; }
   .pt-page-veil {
     position: fixed; inset: 0; z-index: 9999;
-    background: #070A08;
+    background: #121413;
     pointer-events: none;
     animation: ptVeilOut .28s cubic-bezier(.16, 1, .3, 1) .03s both;
   }
@@ -26,7 +26,7 @@
 <title>用设计 Token 定制 Pomelo 的视觉风格 - Pomelo</title>
 <meta name="description" content="A tech blog powered by Pomelo theme">
 
-<meta name="theme-color" content="#070A08">
+<meta name="theme-color" content="#121413">
 
 
 <meta name="generator" content="Hexo 7.3.0">
@@ -228,7 +228,7 @@
           
             <span class="pt-post__meta-item">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
-              531 字
+              570 字
             </span>
           
 
@@ -242,7 +242,7 @@
           
             <span class="pt-post__meta-item">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
-              更新于 2026-12-18
+              更新于 2026-12-22
             </span>
           
         </div>
@@ -269,14 +269,14 @@
 
       <div class="pt-post__content" id="pt-content" data-copy="true" data-lang="true" data-mac="true"><p>Pomelo 的颜色、间距、圆角、层级和动效都集中在设计 Token 中。定制时优先调整 token，再针对单个组件补充规则，这样不会破坏全站的一致性。</p>
 <h2 id="颜色与材质"><a href="#颜色与材质" class="headerlink" title="颜色与材质"></a>颜色与材质</h2><p>颜色和亚克力参数直接写在主题配置里，重新生成站点后生效，不需要改样式文件：</p>
-<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># themes/pomelo/_config.yml</span></span><br><span class="line"><span class="attr">theme_color:</span></span><br><span class="line">  <span class="attr">primary:</span> <span class="string">&quot;#00FFC8&quot;</span>   <span class="comment"># 主色：链接、焦点、少量强调</span></span><br><span class="line">  <span class="attr">accent:</span> <span class="string">&quot;#FF0088&quot;</span>    <span class="comment"># 品红：hover 点缀，不铺大面积</span></span><br><span class="line">  <span class="attr">background:</span> <span class="string">&quot;#08080F&quot;</span></span><br><span class="line">  <span class="attr">text:</span> <span class="string">&quot;#D8D8E0&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="attr">acrylic:</span></span><br><span class="line">  <span class="attr">card_blur:</span> <span class="number">20</span>        <span class="comment"># 模糊度 (px)</span></span><br><span class="line">  <span class="attr">card_opacity:</span> <span class="number">0.80</span>   <span class="comment"># 面板不透明度</span></span><br><span class="line">  <span class="attr">saturation:</span> <span class="number">130</span></span><br><span class="line">  <span class="attr">noise_texture:</span> <span class="literal">true</span></span><br><span class="line">  <span class="attr">edge_highlight:</span> <span class="literal">true</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># themes/pomelo/_config.yml</span></span><br><span class="line"><span class="attr">theme_color:</span></span><br><span class="line">  <span class="attr">primary:</span> <span class="string">&quot;#E8A33D&quot;</span>   <span class="comment"># 工程琥珀：链接、焦点、少量强调</span></span><br><span class="line">  <span class="attr">accent:</span> <span class="string">&quot;#C96F45&quot;</span>    <span class="comment"># 氧化铜橙：次强调，不铺大面积</span></span><br><span class="line">  <span class="attr">info:</span> <span class="string">&quot;#8FA8A3&quot;</span>      <span class="comment"># 冷灰青：信息与辅助色</span></span><br><span class="line">  <span class="attr">background:</span> <span class="string">&quot;#121413&quot;</span> <span class="comment"># 石墨炭黑</span></span><br><span class="line">  <span class="attr">text:</span> <span class="string">&quot;#ECE8DF&quot;</span>      <span class="comment"># 暖象牙白</span></span><br><span class="line"></span><br><span class="line"><span class="attr">acrylic:</span></span><br><span class="line">  <span class="attr">card_blur:</span> <span class="number">18</span>        <span class="comment"># 模糊度 (px)</span></span><br><span class="line">  <span class="attr">card_opacity:</span> <span class="number">0.86</span>   <span class="comment"># 面板不透明度</span></span><br><span class="line">  <span class="attr">saturation:</span> <span class="number">110</span></span><br><span class="line">  <span class="attr">noise_texture:</span> <span class="literal">true</span></span><br><span class="line">  <span class="attr">edge_highlight:</span> <span class="literal">true</span></span><br></pre></td></tr></table></figure>
 
 <p>这些配置会在构建期注入样式：<code>themes/pomelo/source/css/_variables.styl</code> 里保留的是回退默认值，只有想调整设计体系本身时才需要动它。</p>
 <p>亚克力卡片并不是单纯的半透明背景，它还包含模糊、边框高光和阴影。保持这些层次，主题才能在深色背景中显得干净，而不是浑成一片。</p>
-<h2 id="间距与圆角"><a href="#间距与圆角" class="headerlink" title="间距与圆角"></a>间距与圆角</h2><p>主题以 4px 网格组织间距：<code>$space-sm</code> 是 8px，<code>$space-md</code> 是 16px，<code>$space-lg</code> 是 24px。卡片通常使用 <code>$radius-lg</code>，也就是 12px。</p>
-<figure class="highlight stylus"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="selector-class">.pt-example-panel</span></span><br><span class="line">  <span class="attribute">padding</span>: <span class="variable">$space</span>-lg</span><br><span class="line">  <span class="attribute">border-radius</span>: <span class="variable">$radius</span>-lg</span><br><span class="line">  <span class="attribute">background</span>: <span class="built_in">rgba</span>(<span class="number">22</span>, <span class="number">22</span>, <span class="number">35</span>, <span class="number">0.8</span>)</span><br></pre></td></tr></table></figure>
+<h2 id="间距与圆角"><a href="#间距与圆角" class="headerlink" title="间距与圆角"></a>间距与圆角</h2><p>主题以 4px 网格组织间距：<code>$space-sm</code> 是 8px，<code>$space-md</code> 是 16px，<code>$space-lg</code> 是 24px。工业风倾向于更利落的轮廓，卡片通常使用 <code>$radius-lg</code>，也就是 12px。</p>
+<figure class="highlight stylus"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="selector-class">.pt-example-panel</span></span><br><span class="line">  <span class="attribute">padding</span>: <span class="variable">$space</span>-lg</span><br><span class="line">  <span class="attribute">border-radius</span>: <span class="variable">$radius</span>-lg</span><br><span class="line">  <span class="attribute">background</span>: <span class="built_in">rgba</span>(<span class="number">29</span>, <span class="number">32</span>, <span class="number">30</span>, <span class="number">0.9</span>)</span><br></pre></td></tr></table></figure>
 
-<h2 id="自定义-CSS-的边界"><a href="#自定义-CSS-的边界" class="headerlink" title="自定义 CSS 的边界"></a>自定义 CSS 的边界</h2><p>小范围调整可以通过主题配置的 <code>custom.css</code> 注入；当样式需要复用时，再放到对应的 Stylus 模块中。不要用过强的选择器覆盖组件，也不要把霓虹色铺满整个界面。</p>
+<h2 id="自定义-CSS-的边界"><a href="#自定义-CSS-的边界" class="headerlink" title="自定义 CSS 的边界"></a>自定义 CSS 的边界</h2><p>小范围调整可以通过主题配置的 <code>custom.css</code> 注入；当样式需要复用时，再放到对应的 Stylus 模块中。不要用过强的选择器覆盖组件，也不要把高饱和强调色铺满整个界面。</p>
 <blockquote>
 <p>一个很好用的判断标准是：关闭特效后，页面的内容层级依然清楚吗？如果答案是否定的，应该先调整排版和对比度，而不是继续增加发光。</p>
 </blockquote>
@@ -407,7 +407,7 @@
       <h2 class="pt-post-card__title">用 Markdown 写出层次清晰的文章</h2>
 
       
-        <p class="pt-post-card__excerpt">一篇技术文章不需要很花哨，但需要让读者一眼分清结论、步骤、代码和补充信息。Pomelo 的正文宽度、行高和标题层级都按长文阅读做了约束。 标题与段落 正文建议从二级标题开始，一级标题已经由文章标题承担。段落保持简短，复杂论点拆成小节，读起来会更轻松。 强调与链接 使用 加粗 标记结论，用 斜体 表示语气上的补充。链接会保留霓虹青色和下划线偏移，例如…</p>
+        <p class="pt-post-card__excerpt">一篇技术文章不需要很花哨，但需要让读者一眼分清结论、步骤、代码和补充信息。Pomelo 的正文宽度、行高和标题层级都按长文阅读做了约束。 标题与段落 正文建议从二级标题开始，一级标题已经由文章标题承担。段落保持简短，复杂论点拆成小节，读起来会更轻松。 强调与链接 使用 加粗 标记结论，用 斜体 表示语气上的补充。链接会保留工程琥珀色和下划线偏移，例如…</p>
       
 
       <div class="pt-post-card__meta">
@@ -416,7 +416,7 @@
           <span>约 2 分钟阅读</span>
         
         
-          <span>453 字</span>
+          <span>454 字</span>
         
       </div>
 
