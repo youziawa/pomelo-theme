@@ -91,6 +91,7 @@ html.pt-fx-off body.has-scanline::before {
 }
 html {
   font-size: 16px;
+  background: #070a08;
   -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -102,7 +103,7 @@ body {
   font-size: 1rem;
   line-height: 1.8;
   color: #f1f3e9;
-  background: #070a08;
+  background: transparent;
   min-height: 100vh;
   overflow-x: hidden;
 }
@@ -147,7 +148,7 @@ body::-webkit-scrollbar-thumb:hover {
   font-weight: 600;
 }
 body.has-grid {
-  background-image: linear-gradient(rgba(216,255,95,0.022) 1px, transparent 1px), linear-gradient(90deg, rgba(216,255,95,0.022) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(216,255,95,0.032) 1px, transparent 1px), linear-gradient(90deg, rgba(216,255,95,0.032) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 body.has-noise::after {
@@ -453,37 +454,40 @@ th {
 .pt-ambient {
   position: fixed;
   inset: 0;
-  z-index: -2;
+  z-index: -3;
   overflow: hidden;
   pointer-events: none;
-  background: #070a08;
+  background: radial-gradient(560px circle at var(--pt-pointer-x, 50vw) var(--pt-pointer-y, 20vh), rgba(216,255,95,0.11) 0%, rgba(216,255,95,0.035) 36%, rgba(216,255,95,0) 68%), #070a08;
 }
 .pt-ambient__blob {
   position: absolute;
   border-radius: 50%;
-  animation: ptDrift 30s ease-in-out infinite alternate;
+  animation: ptDrift 28s ease-in-out infinite alternate;
   will-change: transform;
 }
 .pt-ambient__blob--primary {
-  width: 64vw;
-  height: 64vw;
-  top: -30%;
-  left: -18%;
-  background: radial-gradient(circle, rgba(216,255,95,0.13) 0%, rgba(216,255,95,0.03) 38%, rgba(216,255,95,0) 68%);
+  width: 72vw;
+  height: 72vw;
+  top: -24%;
+  left: -14%;
+  background: radial-gradient(circle, rgba(216,255,95,0.19) 0%, rgba(216,255,95,0.055) 38%, rgba(216,255,95,0) 68%);
 }
 .pt-ambient__blob--accent {
-  width: 58vw;
-  height: 58vw;
-  right: -20%;
-  bottom: -30%;
-  background: radial-gradient(circle, rgba(52,96,70,0.28) 0%, rgba(52,96,70,0.05) 45%, rgba(52,96,70,0) 70%);
-  animation-duration: 38s;
+  width: 66vw;
+  height: 66vw;
+  right: -16%;
+  bottom: -24%;
+  background: radial-gradient(circle, rgba(66,132,94,0.36) 0%, rgba(66,132,94,0.08) 44%, rgba(66,132,94,0) 70%);
+  animation-duration: 36s;
   animation-delay: -12s;
 }
 .pt-ambient__blob--violet {
   display: none;
 }
 @media (prefers-reduced-motion: reduce) {
+  .pt-ambient {
+    background: #070a08;
+  }
   .pt-ambient__blob {
     animation: none;
   }
