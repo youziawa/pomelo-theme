@@ -230,7 +230,7 @@
           
             <span class="pt-post__meta-item">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
-              623 字
+              643 字
             </span>
           
 
@@ -244,7 +244,7 @@
           
             <span class="pt-post__meta-item">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
-              更新于 2026-12-18
+              更新于 2026-12-22
             </span>
           
         </div>
@@ -283,12 +283,13 @@
 
 <p>头像和说明不宜过长。卡片的重点是名称、识别图和一句准确的描述，链接会在新标签页打开。保存配置并重新生成站点后，就能在 <code>/friends/</code> 页面看到新增的卡片。</p>
 <h2 id="调整侧边栏"><a href="#调整侧边栏" class="headerlink" title="调整侧边栏"></a>调整侧边栏</h2><p>侧边栏组件通过 <code>sidebar.widgets</code> 排序。推荐从最有信息价值的组件开始：</p>
-<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">sidebar:</span></span><br><span class="line">  <span class="attr">position:</span> <span class="string">right</span> <span class="comment"># left / right</span></span><br><span class="line">  <span class="attr">widgets:</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">profile</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">github-status</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">recent-posts</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">tag-cloud</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">category-list</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">sidebar:</span></span><br><span class="line">  <span class="attr">position:</span> <span class="string">right</span> <span class="comment"># left / right</span></span><br><span class="line">  <span class="attr">widgets:</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">profile</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">recent-posts</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">tag-cloud</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">category-list</span></span><br></pre></td></tr></table></figure>
 
 <p><code>profile</code> 是资料卡：头像、昵称、简介、文章 &#x2F; 分类 &#x2F; 标签数量与社交链接，内容来自 <code>profile</code> 配置：</p>
 <figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">profile:</span></span><br><span class="line">  <span class="attr">enable:</span> <span class="literal">true</span></span><br><span class="line">  <span class="attr">name:</span> <span class="string">Pomelo</span></span><br><span class="line">  <span class="attr">bio:</span> <span class="string">Code</span> <span class="string">&amp;</span> <span class="string">Anime</span> <span class="string">&amp;</span> <span class="string">Cyberpunk</span></span><br><span class="line">  <span class="attr">links:</span></span><br><span class="line">    <span class="attr">github:</span> <span class="string">https://github.com/youziawa</span></span><br><span class="line">    <span class="attr">email:</span> <span class="string">&quot;&quot;</span></span><br></pre></td></tr></table></figure>
 
 <p><code>sidebar.position</code> 决定侧边栏在左还是在右；桌面端侧边栏会随页面吸顶，窄屏下自动排到内容下方，不会挤压文章和相册网格。页面保持一列时，图片卡片也会随可用宽度调整展示面积。</p>
+<p>GitHub 面板只在首页展示，不参与其他页面的侧边栏渲染。</p>
 <h2 id="文章页目录"><a href="#文章页目录" class="headerlink" title="文章页目录"></a>文章页目录</h2><p>文章页右侧是吸顶目录，会随阅读进度高亮当前章节；窄屏下目录会折叠到正文顶部，点开即可查看。目录由文章标题自动生成，无需额外配置：</p>
 <figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">post:</span></span><br><span class="line">  <span class="attr">toc:</span> <span class="literal">true</span></span><br><span class="line">  <span class="attr">related_posts:</span> <span class="literal">true</span> <span class="comment"># 文章底部按共同标签与分类推荐相关文章</span></span><br></pre></td></tr></table></figure>
 </div>
