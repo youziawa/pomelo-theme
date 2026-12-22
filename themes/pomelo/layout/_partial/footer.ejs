@@ -1,3 +1,13 @@
+<%
+  const footer = theme.footer || {}
+  const beian = footer.beian && typeof footer.beian === 'object' ? footer.beian : {}
+  const icp = typeof footer.icp === 'string' ? footer.icp.trim() : ''
+  const police = typeof beian.police === 'string' ? beian.police.trim() : ''
+  const icpLink = typeof beian.icp_link === 'string' && /^https?:\/\//i.test(beian.icp_link) ? beian.icp_link : (icp ? 'https://beian.miit.gov.cn/' : '')
+  const policeLink = typeof beian.police_link === 'string' && /^https?:\/\//i.test(beian.police_link) ? beian.police_link : (police ? 'https://beian.mps.gov.cn/' : '')
+  const policeIcon = typeof beian.police_icon === 'string' ? beian.police_icon.trim() : ''
+  const hasBeian = !!(icp || police)
+%>
 <footer class="pt-footer">
   <div class="pt-footer__inner">
     <div class="pt-footer__brand">
@@ -33,10 +43,27 @@
       <% if (theme.footer && theme.footer.theme_name) { %>
         <span>Theme <a href="https://github.com/youziawa/pomelo-theme" target="_blank" rel="noopener">Pomelo</a></span>
       <% } %>
-
-      <% if (theme.footer && theme.footer.icp) { %>
-        <span><%= theme.footer.icp %></span>
-      <% } %>
     </div>
+
+    <% if (hasBeian) { %>
+      <div class="pt-footer__beian" aria-label="<%= __('beian') %>">
+        <% if (icp) { %>
+          <a class="pt-footer__beian-item" href="<%= icpLink %>" target="_blank" rel="noopener nofollow">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6l-8-3Z"></path><path d="m8.5 12 2.4 2.4 4.6-5"></path></svg>
+            <span><%= icp %></span>
+          </a>
+        <% } %>
+        <% if (police) { %>
+          <a class="pt-footer__beian-item" href="<%= policeLink %>" target="_blank" rel="noopener nofollow">
+            <% if (policeIcon) { %>
+              <img src="<%= url_for(policeIcon) %>" alt="" width="14" height="14" loading="lazy">
+            <% } else { %>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.2 2.8 7.3 7 8.8 4.2-1.5 7-4.6 7-8.8V6l-7-3Z"></path><path d="M12 8v4.5"></path><circle cx="12" cy="15.4" r=".9" fill="currentColor" stroke="none"></circle></svg>
+            <% } %>
+            <span><%= police %></span>
+          </a>
+        <% } %>
+      </div>
+    <% } %>
   </div>
 </footer>

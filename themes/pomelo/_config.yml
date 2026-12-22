@@ -187,10 +187,16 @@ anime:
 # ── 页脚 ──
 footer:
   since: 2024
-  icp: ""
   powered_by: true
   theme_name: true
   runtime: true
+  # 备案信息（留空自动隐藏所属条目）
+  icp: "" # ICP 备案号，例如：粤ICP备XXXXXXXX号
+  beian:
+    icp_link: "https://beian.miit.gov.cn/" # 主备案查询地址，可替换为其他链接
+    police: "" # 公安备案号，例如：粤公网安备 XXXXXXXXXXXXXX 号
+    police_link: "" # 公安备案链接，留空时使用默认地址
+    police_icon: "" # 可选公安备案图标路径，例如 /images/beian.png；留空使用内置图标
 
 # ── CDN / 性能 ──
 cdn:

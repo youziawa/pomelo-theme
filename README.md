@@ -51,6 +51,18 @@ effects:               # 每一项都真实生效
   typing_effect: true
   glassmorphism: true  # 关闭后退化为纯色面板
 
+footer:                # 页脚
+  since: 2024
+  powered_by: true
+  theme_name: true
+  runtime: true
+  icp: ""              # ICP 备案号，留空不显示
+  beian:
+    icp_link: "https://beian.miit.gov.cn/"
+    police: ""         # 公安备案号，留空不显示
+    police_link: ""    # 留空使用默认地址
+    police_icon: ""    # 可选图标路径，留空使用内置图标
+
 github:                # GitHub 状态与贡献热力图
   enable: true         # 总开关
   username: youziawa

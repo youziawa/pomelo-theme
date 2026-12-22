@@ -69,6 +69,41 @@
       &:hover
         color: $clr-primary
 
+  &__beian
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    gap: $space-sm $space-lg
+    padding-top: $space-md
+    border-top: 1px solid rgba(255, 255, 255, 0.04)
+    font-size: 11px
+    line-height: 1.5
+    color: $clr-text-disabled
+
+  &__beian-item
+    display: inline-flex
+    align-items: center
+    gap: 6px
+    color: $clr-text-disabled
+    text-decoration: none
+    transition: color $transition-fast
+
+    svg
+      width: 14px
+      height: 14px
+      flex-shrink: 0
+      opacity: 0.75
+
+    img
+      width: 14px
+      height: 14px
+      flex-shrink: 0
+      object-fit: contain
+
+    &:hover
+      color: $clr-primary
+      text-decoration: none
+
   &__runtime
     font-family: $font-code
     color: $clr-text-secondary

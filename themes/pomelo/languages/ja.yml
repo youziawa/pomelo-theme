@@ -70,6 +70,7 @@ search_hint_close: 閉じる
 loading: 読み込み中
 load_failed: 読み込みに失敗しました
 runtime: 稼働中
+beian: 届出情報
 
 # ── 404 ──
 page_not_found: ページが見つかりません

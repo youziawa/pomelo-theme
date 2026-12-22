@@ -70,6 +70,7 @@ search_hint_close: close
 loading: Loading
 load_failed: Failed to load
 runtime: Running
+beian: Filing information
 
 # ── 404 ──
 page_not_found: Page Not Found

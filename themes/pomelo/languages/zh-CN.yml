@@ -70,6 +70,7 @@ search_hint_close: 关闭
 loading: 加载中
 load_failed: 加载失败
 runtime: 已运行
+beian: 备案信息
 
 # ── 404 ──
 page_not_found: 页面未找到
